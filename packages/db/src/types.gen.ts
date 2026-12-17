@@ -107,6 +107,9 @@ export type Database = {
 "analytics_menu_engineering":
 { Args: { "p_from": string,"p_to": string }; Returns: Json
                            },
+"analytics_order_types":
+{ Args: { "p_from": string,"p_to": string }; Returns: Json
+                           },
 "analytics_overview":
 { Args: { "p_from": string,"p_to": string }; Returns: Json
                            },
@@ -257,6 +260,9 @@ export type Database = {
                            },
 "open_table_session":
 { Args: { "p_token": string }; Returns: Json
+                           },
+"open_takeaway_tab":
+{ Args: { "p_customer_name": string,"p_customer_phone": string,"p_delivery_address": string,"p_idempotency_key": string,"p_kind": Database["public"]['Enums']["tab_kind"] }; Returns: Json
                            },
 "open_till_shift":
 { Args: { "p_device_id": string,"p_opening_float": number }; Returns: Json
@@ -1487,14 +1493,14 @@ isOneToOne: false
                   ]
                 },"tabs": {
                   Row: {
-                    "closed_at": string | null,"covers": number,"created_at": string,"day_session_id": string,"id": string,"idempotency_key": string,"merged_into_tab_id": string | null,"note": string | null,"opened_at": string,"status": Database["public"]['Enums']["tab_status"],"table_id": string | null,"venue_id": string,"waiter_id": string
+                    "closed_at": string | null,"covers": number,"created_at": string,"customer_name": string | null,"customer_phone": string | null,"day_session_id": string,"delivery_address": string | null,"id": string,"idempotency_key": string,"kind": Database["public"]['Enums']["tab_kind"],"merged_into_tab_id": string | null,"note": string | null,"opened_at": string,"status": Database["public"]['Enums']["tab_status"],"table_id": string | null,"ticket_no": number | null,"venue_id": string,"waiter_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "closed_at"?: string | null,"covers"?: number,"created_at"?: string,"day_session_id": string,"id"?: string,"idempotency_key": string,"merged_into_tab_id"?: string | null,"note"?: string | null,"opened_at"?: string,"status"?: Database["public"]['Enums']["tab_status"],"table_id"?: string | null,"venue_id"?: string,"waiter_id": string
+                    "closed_at"?: string | null,"covers"?: number,"created_at"?: string,"customer_name"?: string | null,"customer_phone"?: string | null,"day_session_id": string,"delivery_address"?: string | null,"id"?: string,"idempotency_key": string,"kind"?: Database["public"]['Enums']["tab_kind"],"merged_into_tab_id"?: string | null,"note"?: string | null,"opened_at"?: string,"status"?: Database["public"]['Enums']["tab_status"],"table_id"?: string | null,"ticket_no"?: number | null,"venue_id"?: string,"waiter_id": string
                   }
                   Update: {
-                    "closed_at"?: string | null,"covers"?: number,"created_at"?: string,"day_session_id"?: string,"id"?: string,"idempotency_key"?: string,"merged_into_tab_id"?: string | null,"note"?: string | null,"opened_at"?: string,"status"?: Database["public"]['Enums']["tab_status"],"table_id"?: string | null,"venue_id"?: string,"waiter_id"?: string
+                    "closed_at"?: string | null,"covers"?: number,"created_at"?: string,"customer_name"?: string | null,"customer_phone"?: string | null,"day_session_id"?: string,"delivery_address"?: string | null,"id"?: string,"idempotency_key"?: string,"kind"?: Database["public"]['Enums']["tab_kind"],"merged_into_tab_id"?: string | null,"note"?: string | null,"opened_at"?: string,"status"?: Database["public"]['Enums']["tab_status"],"table_id"?: string | null,"ticket_no"?: number | null,"venue_id"?: string,"waiter_id"?: string
                   }
                   Relationships: [
                     {
@@ -1744,7 +1750,7 @@ isOneToOne: false
                   ]
                 },"v_open_tabs": {
                   Row: {
-                    "covers": number,"day_session_id": string,"discount": number | null,"due": number | null,"opened_at": string,"paid": number | null,"subtotal": number | null,"tab_id": string,"table_id": string | null,"table_label": string | null,"tax": number | null,"total": number | null,"waiter_id": string,"waiter_name": string | null
+                    "covers": number,"customer_name": string | null,"customer_phone": string | null,"day_session_id": string,"delivery_address": string | null,"discount": number | null,"due": number | null,"kind": Database["public"]['Enums']["tab_kind"],"opened_at": string,"paid": number | null,"subtotal": number | null,"tab_id": string,"table_id": string | null,"table_label": string | null,"tax": number | null,"ticket_no": number | null,"total": number | null,"waiter_id": string,"waiter_name": string | null
                   }
                   ComputedFields: never
                   Relationships: [
@@ -1780,7 +1786,7 @@ isOneToOne: false
             [_ in never]: never
           }
           Enums: {
-            "adjustment_kind": "discount_percent"|"discount_amount","cash_movement_kind": "paid_out"|"pay_in"|"drop","guest_order_status": "pending"|"accepted"|"declined","movement_kind": "delivery"|"sale"|"void_return"|"waste"|"count_adjust","payment_method": "cash"|"card","staff_role": "waiter"|"cashier"|"manager"|"owner","stock_unit": "g"|"ml"|"pc","tab_status": "open"|"settled"|"void","waiter_call_reason": "order"|"bill"|"water"|"help"
+            "adjustment_kind": "discount_percent"|"discount_amount","cash_movement_kind": "paid_out"|"pay_in"|"drop","guest_order_status": "pending"|"accepted"|"declined","movement_kind": "delivery"|"sale"|"void_return"|"waste"|"count_adjust","payment_method": "cash"|"card","staff_role": "waiter"|"cashier"|"manager"|"owner","stock_unit": "g"|"ml"|"pc","tab_kind": "dine_in"|"takeaway"|"delivery","tab_status": "open"|"settled"|"void","waiter_call_reason": "order"|"bill"|"water"|"help"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1900,7 +1906,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "adjustment_kind": ["discount_percent", "discount_amount"],"cash_movement_kind": ["paid_out", "pay_in", "drop"],"guest_order_status": ["pending", "accepted", "declined"],"movement_kind": ["delivery", "sale", "void_return", "waste", "count_adjust"],"payment_method": ["cash", "card"],"staff_role": ["waiter", "cashier", "manager", "owner"],"stock_unit": ["g", "ml", "pc"],"tab_status": ["open", "settled", "void"],"waiter_call_reason": ["order", "bill", "water", "help"]
+            "adjustment_kind": ["discount_percent", "discount_amount"],"cash_movement_kind": ["paid_out", "pay_in", "drop"],"guest_order_status": ["pending", "accepted", "declined"],"movement_kind": ["delivery", "sale", "void_return", "waste", "count_adjust"],"payment_method": ["cash", "card"],"staff_role": ["waiter", "cashier", "manager", "owner"],"stock_unit": ["g", "ml", "pc"],"tab_kind": ["dine_in", "takeaway", "delivery"],"tab_status": ["open", "settled", "void"],"waiter_call_reason": ["order", "bill", "water", "help"]
           }
         }
 } as const

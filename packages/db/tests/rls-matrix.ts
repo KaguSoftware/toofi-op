@@ -255,4 +255,19 @@ export const RPC_MATRIX: readonly RpcRule[] = [
     allow: MANAGER_UP,
     note: 'CATEGORY_NOT_FOUND',
   },
+
+  // --- takeaway and delivery orders (20261217211500+) ---
+  {
+    fn: 'open_takeaway_tab',
+    args: {
+      p_kind: 'dine_in',
+      p_customer_name: null,
+      p_customer_phone: null,
+      p_delivery_address: null,
+      p_idempotency_key: 'rls-matrix:open_takeaway_tab',
+    },
+    allow: ALL_STAFF,
+    note: 'INVALID_ORDER_KIND',
+  },
+  { fn: 'analytics_order_types', args: { p_from: '2000-01-02', p_to: '2000-01-01' }, allow: MANAGER_UP, note: 'INVALID_RANGE' },
 ];

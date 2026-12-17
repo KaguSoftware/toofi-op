@@ -468,6 +468,16 @@ export const ERROR_CODE_KEYS = {
     en: 'Pick an icon from the list.',
     ar: 'اختر أيقونة من القائمة.',
   },
+
+  // --- takeaway and delivery orders (20261217211500+) ---
+  INVALID_ORDER_KIND: {
+    en: 'Pick takeaway or delivery.',
+    ar: 'اختر سفري أو توصيل.',
+  },
+  DELIVERY_DETAILS_REQUIRED: {
+    en: 'A delivery needs a phone number and an address.',
+    ar: 'التوصيل يحتاج إلى رقم هاتف وعنوان.',
+  },
 } as const satisfies Record<string, ErrorText>;
 
 export type ErrorCode = keyof typeof ERROR_CODE_KEYS;
