@@ -192,7 +192,7 @@ export type Database = {
 { Args: { "p_count_id": string }; Returns: Json
                            },
 "finish_kitchen_ticket":
-{ Args: { "p_device": string,"p_error"?: string,"p_ticket_id": string }; Returns: Json
+{ Args: { "p_device": string,"p_error": string,"p_ticket_id": string }; Returns: Json
                            },
 "finish_replay":
 { Args: { "p_key": string,"p_result": Json }; Returns: Json
@@ -284,6 +284,9 @@ export type Database = {
                            },
 "open_till_shift":
 { Args: { "p_device_id": string,"p_opening_float": number }; Returns: Json
+                           },
+"owner_range_guard":
+{ Args: { "p_from": string,"p_to": string }; Returns: undefined
                            },
 "panel_headline":
 { Args: { "p_from": string,"p_to": string }; Returns: Json
@@ -408,7 +411,7 @@ export type Database = {
 { Args: { "p_enabled": boolean,"p_table_id": string }; Returns: Json
                            },
 "set_ticket_printer":
-{ Args: { "p_host": string,"p_port"?: number,"p_station": string }; Returns: Json
+{ Args: { "p_host": string,"p_port": number,"p_station": string }; Returns: Json
                            },
 "settle_tab":
 { Args: { "p_amount": number,"p_device_id": string,"p_idempotency_key": string,"p_method": Database["public"]['Enums']["payment_method"],"p_tab_id": string,"p_tendered": number }; Returns: Json
@@ -889,14 +892,14 @@ isOneToOne: false
                   ]
                 },"kitchen_tickets": {
                   Row: {
-                    "attempts": number,"claimed_at": string | null,"claimed_by": string | null,"created_at": string,"customer_name": string | null,"id": string,"last_error": string | null,"lines": Json,"order_id": string,"order_kind": Database["public"]['Enums']["tab_kind"],"placed_at": string,"placed_by": string,"printed_at": string | null,"printed_by": string | null,"reprints": number,"station": Database["public"]['Enums']["print_station"],"tab_id": string,"table_label": string | null,"ticket_no": number | null,"venue_id": string
+                    "attempts": number,"claimed_at": string | null,"claimed_by": string | null,"created_at": string,"customer_name": string | null,"id": string,"last_error": string | null,"lines": NonNullable<Json>,"order_id": string,"order_kind": Database["public"]['Enums']["tab_kind"],"placed_at": string,"placed_by": string,"printed_at": string | null,"printed_by": string | null,"reprints": number,"station": Database["public"]['Enums']["print_station"],"tab_id": string,"table_label": string | null,"ticket_no": number | null,"venue_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "attempts"?: number,"claimed_at"?: string | null,"claimed_by"?: string | null,"created_at"?: string,"customer_name"?: string | null,"id"?: string,"last_error"?: string | null,"lines": Json,"order_id": string,"order_kind"?: Database["public"]['Enums']["tab_kind"],"placed_at": string,"placed_by": string,"printed_at"?: string | null,"printed_by"?: string | null,"reprints"?: number,"station": Database["public"]['Enums']["print_station"],"tab_id": string,"table_label"?: string | null,"ticket_no"?: number | null,"venue_id": string
+                    "attempts"?: number,"claimed_at"?: string | null,"claimed_by"?: string | null,"created_at"?: string,"customer_name"?: string | null,"id"?: string,"last_error"?: string | null,"lines": NonNullable<Json>,"order_id": string,"order_kind"?: Database["public"]['Enums']["tab_kind"],"placed_at": string,"placed_by": string,"printed_at"?: string | null,"printed_by"?: string | null,"reprints"?: number,"station": Database["public"]['Enums']["print_station"],"tab_id": string,"table_label"?: string | null,"ticket_no"?: number | null,"venue_id": string
                   }
                   Update: {
-                    "attempts"?: number,"claimed_at"?: string | null,"claimed_by"?: string | null,"created_at"?: string,"customer_name"?: string | null,"id"?: string,"last_error"?: string | null,"lines"?: Json,"order_id"?: string,"order_kind"?: Database["public"]['Enums']["tab_kind"],"placed_at"?: string,"placed_by"?: string,"printed_at"?: string | null,"printed_by"?: string | null,"reprints"?: number,"station"?: Database["public"]['Enums']["print_station"],"tab_id"?: string,"table_label"?: string | null,"ticket_no"?: number | null,"venue_id"?: string
+                    "attempts"?: number,"claimed_at"?: string | null,"claimed_by"?: string | null,"created_at"?: string,"customer_name"?: string | null,"id"?: string,"last_error"?: string | null,"lines"?: NonNullable<Json>,"order_id"?: string,"order_kind"?: Database["public"]['Enums']["tab_kind"],"placed_at"?: string,"placed_by"?: string,"printed_at"?: string | null,"printed_by"?: string | null,"reprints"?: number,"station"?: Database["public"]['Enums']["print_station"],"tab_id"?: string,"table_label"?: string | null,"ticket_no"?: number | null,"venue_id"?: string
                   }
                   Relationships: [
                     {
@@ -905,15 +908,25 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "orders"
       referencedColumns: ["id"]
-    },
-                    {
+    },{
       foreignKeyName: "kitchen_tickets_tab_id_fkey"
       columns: ["tab_id"]
 isOneToOne: false
       referencedRelation: "tabs"
       referencedColumns: ["id"]
-    },
-                    {
+    },{
+      foreignKeyName: "kitchen_tickets_tab_id_fkey"
+      columns: ["tab_id"]
+isOneToOne: false
+      referencedRelation: "v_floor_status"
+      referencedColumns: ["tab_id"]
+    },{
+      foreignKeyName: "kitchen_tickets_tab_id_fkey"
+      columns: ["tab_id"]
+isOneToOne: false
+      referencedRelation: "v_open_tabs"
+      referencedColumns: ["tab_id"]
+    },{
       foreignKeyName: "kitchen_tickets_venue_id_fkey"
       columns: ["venue_id"]
 isOneToOne: false
@@ -1781,8 +1794,7 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "staff"
       referencedColumns: ["id"]
-    },
-                    {
+    },{
       foreignKeyName: "ticket_printers_venue_id_fkey"
       columns: ["venue_id"]
 isOneToOne: false

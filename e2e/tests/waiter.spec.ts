@@ -74,7 +74,7 @@ test('waiter: open a tab, order, reload, send, transfer, void with the manager P
   expect((await sql('select 1 from tabs t join dining_tables d on d.id = t.table_id where d.label = $1', ['T2'])).length).toBe(1);
 
   // Void the lemonade with the manager PIN.
-  await page.locator('.tab__sent-line', { hasText: 'Fresh Lemonade' }).getByRole('button').click();
+  await page.locator('.tab__sent-line', { hasText: 'Fresh Lemonade' }).getByRole('button', { name: 'Void line' }).click();
   await enterPin(page, ROLES.manager.pin, 'customer changed mind');
   await expect(page.locator('.tab__sent-line[data-voided=true]')).toContainText('Fresh Lemonade');
   const voided = await sql<{ n: string }>('select count(*) n from order_items where voided_at is not null');
