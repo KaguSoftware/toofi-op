@@ -1,0 +1,129 @@
+# Hosted database deploy: apply new migrations and the staff-admin edge function
+# to the hosted Supabase project, then run the hosted checks.
+#
+# Manual only (Actions > db-deploy > Run workflow), from main. "apply" off (the
+# default) is a dry run: it lists the migrations it would apply and changes
+# nothing. seed.sql is never applied (no --include-seed): it holds demo logins.
+#
+# Like operator-release, the commit must be on main with a green CI run there,
+# and every job that reads the database secrets runs in the `production`
+# environment, whose required reviewers approve each run. See docs/GO-LIVE.md.
+#
+# Environment `production`:
+#   secrets   SUPABASE_DB_URL        session pooler connection string, with the password
+#             SUPABASE_ACCESS_TOKEN  personal access token (edge function deploy, settings check)
+#   variables SUPABASE_PROJECT_REF   the project's reference id
+name: db-deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: Apply the migrations (off = dry run, changes nothing)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read # the gate reads the CI runs of this commit
+
+concurrency:
+  group: db-deploy
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    name: CI is green on this commit, on main
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SHA: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Run from main
+        env:
+          REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          if [ "$REF" != "refs/heads/main" ]; then
+            echo "::error title=Not main::Run db-deploy from main, not $REF."
+            exit 1
+          fi
+
+      - name: Wait for a successful CI run (push to main) on this commit
+        run: |
+          set -euo pipefail
+          api="repos/${GITHUB_REPOSITORY}/actions/workflows/ci.yml/runs?head_sha=${SHA}&event=push&branch=main&per_page=20"
+          for _ in $(seq 1 90); do
+            green=$(gh api "${api}&status=success" --jq '.total_count')
+            [ "${green}" != "0" ] && { echo "CI is green on ${SHA:0:8}."; exit 0; }
+            open=$(gh api "${api}" --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+            if [ "${open}" = "0" ]; then
+              echo "::error title=No green CI::${SHA:0:8} has no successful push-to-main CI run and none in progress."
+              exit 1
+            fi
+            sleep 30
+          done
+          echo "::error title=CI still running::gave up waiting for CI on ${SHA:0:8}"
+          exit 1
+
+  deploy:
+    needs: gate
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 30
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+      APPLY: ${{ inputs.apply }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
+        with:
+          version: 3.2.0
+
+      - name: Settings are present
+        run: |
+          set -euo pipefail
+          missing=""
+          [ -n "$SUPABASE_DB_URL" ] || missing="$missing SUPABASE_DB_URL"
+          [ -n "$SUPABASE_ACCESS_TOKEN" ] || missing="$missing SUPABASE_ACCESS_TOKEN"
+          [ -n "$SUPABASE_PROJECT_REF" ] || missing="$missing SUPABASE_PROJECT_REF"
+          if [ -n "$missing" ]; then
+            echo "::error title=Not set up::Missing in the production environment:$missing (docs/GO-LIVE.md)."
+            exit 1
+          fi
+
+      - name: Migrations that would be applied (dry run)
+        working-directory: packages/db
+        run: supabase db push --remote="$SUPABASE_DB_URL" --dry-run --skip-vault --yes
+
+      - name: Apply the migrations (never the seed)
+        if: inputs.apply
+        working-directory: packages/db
+        run: supabase db push --remote="$SUPABASE_DB_URL" --skip-vault --yes
+
+      - name: Deploy the staff-admin edge function
+        if: inputs.apply
+        working-directory: packages/db
+        run: supabase functions deploy staff-admin --remote="$SUPABASE_PROJECT_REF" --use-api --yes
+
+      - name: Hosted checks
+        if: inputs.apply
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: pnpm --filter @rop/db check:hosted

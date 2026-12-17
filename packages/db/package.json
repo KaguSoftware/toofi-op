@@ -20,7 +20,8 @@
     "lint": "eslint .",
     "test": "vitest run",
     "check:error-codes": "node scripts/check-error-codes.mjs",
-    "check:rpc-registry": "node scripts/check-rpc-registry.mjs"
+    "check:rpc-registry": "node scripts/check-rpc-registry.mjs",
+    "check:hosted": "node scripts/check-hosted.mjs"
   },
   "devDependencies": {
     "@rop/config": "workspace:*",
