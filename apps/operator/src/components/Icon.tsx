@@ -1,4 +1,4 @@
-// The app's one icon set: inline SVG on a 24px grid, 1.75 stroke, drawn in currentColor.
+// The app's one icon set: inline SVG on a 24px grid, 1.5 stroke (fine, to sit with Garamond), drawn in currentColor.
 // Decorative by default (aria-hidden); the control around an icon carries the accessible name.
 // Directional icons carry data-mirror so CSS flips them under dir="rtl".
 import type { ReactElement } from 'react';
@@ -208,7 +208,7 @@ export function Icon({
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.75}
+      strokeWidth={1.5}
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"

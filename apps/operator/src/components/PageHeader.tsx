@@ -14,7 +14,7 @@ export interface PageHeaderProps {
   className?: string;
   /** A coloured tile before the title that names the screen at a glance. */
   icon?: IconName;
-  /** Service screens are forest; business and setup screens are terra cotta. */
+  /** Service screens get a burgundy badge; business and setup screens a crimson one. */
   tone?: 'brand' | 'accent';
 }
 

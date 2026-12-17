@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, Outlet } from '@tanstack/react-router';
-import { BrandMark, Button, Icon, Loading, type IconName } from '../components';
+import { BrandMark, BrandWordmark, Button, Icon, Loading, type IconName } from '../components';
 import { useAuth } from '../lib/auth';
 import { productName } from '../lib/brand';
 import { isDesktop } from '../lib/bridge';
@@ -56,7 +56,10 @@ export function RootLayout() {
         {productName && (
           <p className="rop-brand">
             <BrandMark className="rop-brand__mark" />
-            <span className="rop-brand__name">{productName}</span>
+            <span className="rop-brand__name">
+              <BrandWordmark className="rop-brand__word" />
+              <span className="rop-sr-only">{productName}</span>
+            </span>
           </p>
         )}
         {signedIn && (
