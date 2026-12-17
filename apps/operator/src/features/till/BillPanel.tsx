@@ -81,7 +81,7 @@ export function BillPanel({ tabId, role, shiftOpen, onBack, backLabel }: BillPan
     {
       key: 'item',
       header: tr('till.bill.item'),
-      cell: (l) => (l.voided ? <s>{lineName(l)} ({tr('till.bill.voided')})</s> : lineName(l)),
+      cell: (l) => (l.voided ? <s>{lineName(l)} ({tr(l.comp ? 'till.bill.comped' : 'till.bill.voided')})</s> : lineName(l)),
     },
     { key: 'qty', header: tr('till.bill.qty'), align: 'end', cell: (l) => (l.voided ? <s>{l.qty}</s> : l.qty) },
     {

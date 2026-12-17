@@ -85,7 +85,7 @@ async function fetchLines(tabId: string): Promise<SentLine[]> {
   const { data, error } = await supabase
     .from('order_items')
     .select(
-      'id, order_id, name_en, name_ar, unit_price, qty, line_total, note, voided_at, void_reason, created_at,' +
+      'id, order_id, name_en, name_ar, unit_price, qty, line_total, note, voided_at, void_reason, is_comp, created_at,' +
         ' order_item_modifiers(name_en, name_ar, price_delta), orders(placed_at, staff:placed_by(full_name))',
     )
     .eq('tab_id', tabId);
@@ -160,6 +160,7 @@ function TabView({ tabId }: { tabId: string }) {
   const [sheetItem, setSheetItem] = useState<MenuItem | null>(null);
   const [dialog, setDialog] = useState<Dialog>(null);
   const [voidLine, setVoidLine] = useState<SentLine | null>(null);
+  const [compLine, setCompLine] = useState<SentLine | null>(null);
   const [busy, setBusy] = useState(false);
   const [dialogError, setDialogError] = useState<string | null>(null);
   // The tab as it was when payment started: settling takes it off the open list, but its
@@ -276,6 +277,20 @@ function TabView({ tabId }: { tabId: string }) {
     } finally {
       setBusy(false);
       setVoidLine(null);
+    }
+  }
+
+  async function doComp(line: SentLine, reason: string) {
+    setBusy(true);
+    try {
+      await appRpc('comp_item', { p_order_item_id: line.id, p_reason: reason });
+      toast(tr('tab.compedOk'), 'success');
+      refresh();
+    } catch (err) {
+      toast(errorMessage(err, locale), 'error');
+    } finally {
+      setBusy(false);
+      setCompLine(null);
     }
   }
 
@@ -454,7 +469,12 @@ function TabView({ tabId }: { tabId: string }) {
                 </h3>
                 <ul>
                   {o.lines.map((l) => (
-                    <li key={l.id} className="tab__sent-line" data-voided={l.voided_at ? 'true' : undefined}>
+                    <li
+                      key={l.id}
+                      className="tab__sent-line"
+                      data-voided={l.voided_at ? 'true' : undefined}
+                      data-comp={l.is_comp ? 'true' : undefined}
+                    >
                       <div className="tab__sent-head">
                         <span className={l.voided_at ? 'tab__struck' : undefined}>
                           {l.qty} × {localName(locale, l)}
@@ -467,13 +487,18 @@ function TabView({ tabId }: { tabId: string }) {
                       {l.note && <p className="tab__sub">{tr('tab.note', { note: l.note })}</p>}
                       {l.voided_at ? (
                         <p className="tab__sub">
-                          <strong>{tr('tab.voided')}</strong>
+                          <strong>{tr(l.is_comp ? 'tab.comped' : 'tab.voided')}</strong>
                           {l.void_reason ? ` · ${tr('tab.voidReason', { reason: l.void_reason })}` : ''}
                         </p>
                       ) : (
-                        <Button className="tab__void" onClick={() => setVoidLine(l)}>
-                          {tr('tab.voidLine')}
-                        </Button>
+                        <span className="tab__line-actions">
+                          <Button className="tab__void" onClick={() => setVoidLine(l)}>
+                            {tr('tab.voidLine')}
+                          </Button>
+                          <Button className="tab__void tab__comp" onClick={() => setCompLine(l)}>
+                            {tr('tab.compLine')}
+                          </Button>
+                        </span>
                       )}
                     </li>
                   ))}
@@ -612,6 +637,27 @@ function TabView({ tabId }: { tabId: string }) {
             busy={busy}
             onConfirm={(reason) => void doVoid(voidLine, reason)}
             onClose={() => setVoidLine(null)}
+          />
+        ))}
+      {compLine &&
+        (needsManagerPin(role, 'compSentLine') ? (
+          <PinReasonModal
+            open
+            action="comp_item"
+            entityId={compLine.id}
+            title={tr('tab.compTitle', { name: localName(locale, compLine) })}
+            onClose={() => setCompLine(null)}
+            onGranted={({ reason }) => {
+              void doComp(compLine, reason);
+            }}
+          />
+        ) : (
+          <ReasonDialog
+            title={tr('tab.compTitle', { name: localName(locale, compLine) })}
+            confirmLabel={tr('tab.compConfirm')}
+            busy={busy}
+            onConfirm={(reason) => void doComp(compLine, reason)}
+            onClose={() => setCompLine(null)}
           />
         ))}
     </section>

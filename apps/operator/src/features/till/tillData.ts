@@ -37,6 +37,8 @@ export interface BillLine {
   unitPrice: number;
   lineTotal: number;
   voided: boolean;
+  /** Voided because it was given on the house (a comp), not taken back. */
+  comp?: boolean;
 }
 
 export interface BillPayment {
@@ -120,7 +122,7 @@ export async function fetchBill(tabId: string): Promise<Bill> {
     rows(
       supabase
         .from('order_items')
-        .select('id, name_en, name_ar, qty, unit_price, line_total, voided_at')
+        .select('id, name_en, name_ar, qty, unit_price, line_total, voided_at, is_comp')
         .eq('tab_id', tabId)
         .order('created_at', { ascending: true }),
     ),
@@ -153,6 +155,7 @@ export async function fetchBill(tabId: string): Promise<Bill> {
       unitPrice: n(r.unit_price),
       lineTotal: n(r.line_total),
       voided: r.voided_at != null,
+      comp: r.is_comp === true,
     })),
     payments: payRows.map((r) => ({
       id: str(r.id),

@@ -47,6 +47,8 @@ export const CAPABILITY_ROLES = {
   openTab: ALL,
   /** Void a line that was already sent. */
   voidSentLine: MANAGER_UP,
+  /** Give a sent line on the house (a comp): it leaves the bill, its cost stays. */
+  compSentLine: MANAGER_UP,
   /** Take payments, settle, split, open the drawer, run their own till shift. */
   takePayment: CASHIER_UP,
   discount: MANAGER_UP,
@@ -83,6 +85,7 @@ export type Capability = keyof typeof CAPABILITY_ROLES;
 /** The roles that may do a capability only with a manager PIN. */
 export const PIN_CAPABILITY_ROLES: Readonly<Partial<Record<Capability, readonly StaffRole[]>>> = {
   voidSentLine: ['waiter', 'cashier'],
+  compSentLine: ['waiter', 'cashier'],
   discount: ['cashier'],
   refund: ['cashier'],
   cancelTab: ['cashier'],

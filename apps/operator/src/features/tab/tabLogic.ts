@@ -13,6 +13,8 @@ export interface SentLine {
   note: string | null;
   voided_at: string | null;
   void_reason: string | null;
+  /** Given on the house: voided (off the bill) but its cost stays. */
+  is_comp: boolean;
   created_at: string;
   placed_at: string;
   placed_by_name: string | null;

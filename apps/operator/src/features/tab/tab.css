@@ -105,8 +105,11 @@
 .tab__sent-head { display: flex; justify-content: space-between; gap: var(--rop-space-2); }
 .tab__struck { text-decoration: line-through; color: var(--rop-text-muted); }
 .tab__sent-line[data-voided='true'] strong { color: var(--rop-danger); }
+.tab__line-actions { grid-column: 2; grid-row: 1 / span 3; align-self: center; display: flex; flex-direction: column; align-items: stretch; gap: 2px; }
+.tab__sent-line[data-comp='true'] strong { color: var(--rop-olive); }
 .tab__void.rop-btn { grid-column: 2; grid-row: 1 / span 3; align-self: center; border-color: transparent; background: transparent; color: var(--rop-text-muted); font-size: var(--rop-font-sm); padding-inline: var(--rop-space-2); }
 .tab__void.rop-btn:hover { color: var(--rop-danger); background: var(--rop-danger-tint); border-color: transparent; }
+.tab__comp.rop-btn:hover { color: var(--rop-olive); background: var(--rop-panel-selected); }
 .tab__totals { display: grid; grid-template-columns: 1fr auto; gap: 2px 0; margin: var(--rop-space-2) 0 0; padding-block-start: var(--rop-space-2); border-block-start: 1px solid var(--rop-border); font-size: var(--rop-font-sm); }
 .tab__totals dt { color: var(--rop-text-muted); }
 .tab__totals dd { margin: 0; text-align: end; }

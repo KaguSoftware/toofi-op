@@ -12,6 +12,7 @@ const line = (over: Partial<SentLine>): SentLine => ({
   note: null,
   voided_at: null,
   void_reason: null,
+  is_comp: false,
   created_at: '2026-11-20T10:00:00Z',
   placed_at: '2026-11-20T10:00:00Z',
   placed_by_name: 'Sara',

@@ -77,6 +77,7 @@ describe('can / needsManagerPin (SPEC role table)', () => {
   const table: Array<[Capability, StaffRole[], StaffRole[]]> = [
     ['openTab', ['waiter', 'cashier', 'manager', 'owner'], []],
     ['voidSentLine', ['manager', 'owner'], ['waiter', 'cashier']],
+    ['compSentLine', ['manager', 'owner'], ['waiter', 'cashier']],
     ['takePayment', ['cashier', 'manager', 'owner'], []],
     ['discount', ['manager', 'owner'], ['cashier']],
     ['refund', ['manager', 'owner'], ['cashier']],

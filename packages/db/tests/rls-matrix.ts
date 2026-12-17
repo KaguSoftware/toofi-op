@@ -278,4 +278,10 @@ export const RPC_MATRIX: readonly RpcRule[] = [
     allow: MANAGER_UP,
     note: 'ITEM_NOT_FOUND',
   },
+  {
+    fn: 'comp_item',
+    args: { p_order_item_id: NO_ROW, p_reason: 'rls-matrix' },
+    allow: ALL_STAFF,
+    note: 'LINE_NOT_FOUND (waiter and cashier then need a PIN grant)',
+  },
 ];

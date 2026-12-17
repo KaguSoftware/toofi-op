@@ -164,6 +164,9 @@ export type Database = {
 "close_till_shift_for":
 { Args: { "p_counted_cash": number,"p_shift_id": string }; Returns: Json
                            },
+"comp_item":
+{ Args: { "p_order_item_id": string,"p_reason": string }; Returns: Json
+                           },
 "compute_tab_totals":
 { Args: { "p_tab_id": string }; Returns: Json
                            },
@@ -986,14 +989,14 @@ isOneToOne: false
                   ]
                 },"order_items": {
                   Row: {
-                    "created_at": string,"id": string,"line_total": number,"menu_item_id": string,"name_ar": string,"name_en": string,"note": string | null,"order_id": string,"qty": number,"tab_id": string,"tax_rate_bps": number,"unit_price": number,"venue_id": string,"void_authorized_by": string | null,"void_reason": string | null,"voided_at": string | null,"voided_by": string | null
+                    "created_at": string,"id": string,"is_comp": boolean,"line_total": number,"menu_item_id": string,"name_ar": string,"name_en": string,"note": string | null,"order_id": string,"qty": number,"tab_id": string,"tax_rate_bps": number,"unit_price": number,"venue_id": string,"void_authorized_by": string | null,"void_reason": string | null,"voided_at": string | null,"voided_by": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"id"?: string,"line_total": number,"menu_item_id": string,"name_ar": string,"name_en": string,"note"?: string | null,"order_id": string,"qty": number,"tab_id": string,"tax_rate_bps": number,"unit_price": number,"venue_id"?: string,"void_authorized_by"?: string | null,"void_reason"?: string | null,"voided_at"?: string | null,"voided_by"?: string | null
+                    "created_at"?: string,"id"?: string,"is_comp"?: boolean,"line_total": number,"menu_item_id": string,"name_ar": string,"name_en": string,"note"?: string | null,"order_id": string,"qty": number,"tab_id": string,"tax_rate_bps": number,"unit_price": number,"venue_id"?: string,"void_authorized_by"?: string | null,"void_reason"?: string | null,"voided_at"?: string | null,"voided_by"?: string | null
                   }
                   Update: {
-                    "created_at"?: string,"id"?: string,"line_total"?: number,"menu_item_id"?: string,"name_ar"?: string,"name_en"?: string,"note"?: string | null,"order_id"?: string,"qty"?: number,"tab_id"?: string,"tax_rate_bps"?: number,"unit_price"?: number,"venue_id"?: string,"void_authorized_by"?: string | null,"void_reason"?: string | null,"voided_at"?: string | null,"voided_by"?: string | null
+                    "created_at"?: string,"id"?: string,"is_comp"?: boolean,"line_total"?: number,"menu_item_id"?: string,"name_ar"?: string,"name_en"?: string,"note"?: string | null,"order_id"?: string,"qty"?: number,"tab_id"?: string,"tax_rate_bps"?: number,"unit_price"?: number,"venue_id"?: string,"void_authorized_by"?: string | null,"void_reason"?: string | null,"voided_at"?: string | null,"voided_by"?: string | null
                   }
                   Relationships: [
                     {
