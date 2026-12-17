@@ -17,6 +17,7 @@ import { DayScreen } from './features/manage/DayScreen';
 import { MenuScreen } from './features/manage/MenuScreen';
 import { FloorPlanScreen } from './features/manage/FloorPlanScreen';
 import { StaffScreen } from './features/manage/StaffScreen';
+import { CostsScreen } from './features/manage/CostsScreen';
 import { StockScreen } from './features/stock/StockScreen';
 import { OnHandScreen } from './features/stock/OnHandScreen';
 import { ReceiveScreen } from './features/stock/ReceiveScreen';
@@ -64,13 +65,14 @@ const tillRoute = createRoute({
 const shiftRoute = createRoute({ getParentRoute: () => rootRoute, path: '/till/shift', component: ShiftScreen });
 const tillRoutes = [tillRoute, shiftRoute];
 
-// ---- manage: /manage, /manage/day, /manage/menu, /manage/floor, /manage/staff ----
+// ---- manage: /manage, /manage/day, /manage/menu, /manage/floor, /manage/staff, /manage/costs ----
 const manageRoute = createRoute({ getParentRoute: () => rootRoute, path: '/manage', component: ReportsScreen });
 const dayRoute = createRoute({ getParentRoute: () => rootRoute, path: '/manage/day', component: DayScreen });
 const menuRoute = createRoute({ getParentRoute: () => rootRoute, path: '/manage/menu', component: MenuScreen });
 const floorPlanRoute = createRoute({ getParentRoute: () => rootRoute, path: '/manage/floor', component: FloorPlanScreen });
 const staffRoute = createRoute({ getParentRoute: () => rootRoute, path: '/manage/staff', component: StaffScreen });
-const manageRoutes = [manageRoute, dayRoute, menuRoute, floorPlanRoute, staffRoute];
+const costsRoute = createRoute({ getParentRoute: () => rootRoute, path: '/manage/costs', component: CostsScreen });
+const manageRoutes = [manageRoute, dayRoute, menuRoute, floorPlanRoute, staffRoute, costsRoute];
 
 // ---- stock: /stock (layout with sub-nav) and its children ----
 const stockRoute = createRoute({ getParentRoute: () => rootRoute, path: '/stock', component: StockScreen });

@@ -35,6 +35,7 @@ export const ROUTE_ROLES: Readonly<Record<string, readonly StaffRole[]>> = {
   '/manage': MANAGER_UP,
   '/stock': MANAGER_UP,
   '/manage/staff': OWNER,
+  '/manage/costs': OWNER,
 };
 
 /**
@@ -78,6 +79,9 @@ export const CAPABILITY_ROLES = {
   setGuestSwitches: MANAGER_UP,
   /** Replace a table's code: the printed card stops working. */
   replaceTableCode: OWNER,
+  // --- costs and profit ---
+  /** Record expenses, staff wages and hours, and see the profit report. */
+  manageCosts: OWNER,
 } as const satisfies Record<string, readonly StaffRole[]>;
 
 export type Capability = keyof typeof CAPABILITY_ROLES;

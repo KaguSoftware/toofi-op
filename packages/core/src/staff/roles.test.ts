@@ -35,6 +35,7 @@ describe('canAccess (SPEC routes)', () => {
     ['/manage', ['manager', 'owner']],
     ['/stock', ['manager', 'owner']],
     ['/manage/staff', ['owner']],
+    ['/manage/costs', ['owner']],
   ];
 
   for (const [route, allowed] of table) {
@@ -67,7 +68,7 @@ describe('canAccess (SPEC routes)', () => {
 
   it('lists every SPEC route', () => {
     expect(Object.keys(ROUTE_ROLES).sort()).toEqual(
-      ['/floor', '/floor/bills', '/manage', '/manage/staff', '/stock', '/tab', '/till'].sort(),
+      ['/floor', '/floor/bills', '/manage', '/manage/costs', '/manage/staff', '/stock', '/tab', '/till'].sort(),
     );
   });
 });
@@ -95,6 +96,7 @@ describe('can / needsManagerPin (SPEC role table)', () => {
     ['printTableCodes', ['manager', 'owner'], []],
     ['setGuestSwitches', ['manager', 'owner'], []],
     ['replaceTableCode', ['owner'], []],
+    ['manageCosts', ['owner'], []],
   ];
 
   it('covers every capability', () => {

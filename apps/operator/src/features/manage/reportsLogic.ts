@@ -28,8 +28,15 @@ export interface Overview {
   refunds: Pair;
 }
 
-export type ReportTab = 'overview' | 'sales' | 'menu' | 'stock' | 'staff';
-export const REPORT_TABS: readonly ReportTab[] = ['overview', 'sales', 'menu', 'stock', 'staff'];
+export type ReportTab = 'overview' | 'sales' | 'menu' | 'stock' | 'staff' | 'profit';
+export const REPORT_TABS: readonly ReportTab[] = ['overview', 'sales', 'menu', 'stock', 'staff', 'profit'];
+
+/** Tabs only the owner sees: profit counts wages and expenses, which are the owner's alone. */
+export const OWNER_REPORT_TABS: readonly ReportTab[] = ['profit'];
+
+/** The report tabs a viewer sees, in order. */
+export const reportTabsFor = (seesCosts: boolean): readonly ReportTab[] =>
+  seesCosts ? REPORT_TABS : REPORT_TABS.filter((t) => !OWNER_REPORT_TABS.includes(t));
 
 /** Basis points as a percent number: 1780 -> 17.8. */
 export const bpsToPercent = (bps: number): number => bps / 100;

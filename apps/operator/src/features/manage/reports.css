@@ -46,3 +46,12 @@
   .reports__attention li { grid-template-columns: auto minmax(0, 1fr); }
   .reports__attention .rop-btn { grid-column: 2; justify-self: start; }
 }
+
+/* Profit: sales at the top, each cost taken off, the profit on the last line. */
+.profit__lines { inline-size: 100%; max-inline-size: 32rem; border-collapse: collapse; margin-block: var(--rop-space-4); }
+.profit__lines th { text-align: start; font-weight: 500; padding-block: var(--rop-space-2); }
+.profit__lines td { text-align: end; padding-block: var(--rop-space-2); white-space: nowrap; }
+.profit__lines tbody tr + tr { border-block-start: 1px solid var(--rop-border); }
+.profit__lines tfoot tr { border-block-start: 2px solid var(--rop-border-strong); font-size: var(--rop-font-lg); }
+.profit__lines tfoot th, .profit__lines tfoot td { font-weight: 600; }
+.profit__notes { padding-inline-start: var(--rop-space-4); display: grid; gap: var(--rop-space-1); }

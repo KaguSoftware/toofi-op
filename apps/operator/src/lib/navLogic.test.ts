@@ -10,6 +10,7 @@ describe('navFor', () => {
     expect(tos('manager')).toContain('/manage/day');
     expect(tos('manager')).toContain('/stock');
     expect(tos('manager')).not.toContain('/manage/staff');
+    expect(tos('manager')).not.toContain('/manage/costs');
   });
   it('owner sees everything', () => expect(tos('owner')).toContain('/manage/staff'));
   it('nobody signed in sees nothing', () => expect(tos(null)).toEqual([]));
@@ -25,6 +26,7 @@ describe('navGroupsFor', () => {
       ['business', ['/manage', '/manage/day', '/stock']],
       ['setup', ['/manage/menu', '/manage/floor']],
     ]));
+  it('owner also gets costs under business', () => expect(shape('owner')[1]).toEqual(['business', ['/manage', '/manage/day', '/stock', '/manage/costs']]));
   it('owner also gets staff under setup', () => expect(shape('owner')[2]).toEqual(['setup', ['/manage/menu', '/manage/floor', '/manage/staff']]));
   it('every link of the role appears exactly once', () =>
     expect(navGroupsFor('owner').flatMap((g) => g.items)).toEqual(navFor('owner')));

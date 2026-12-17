@@ -18,6 +18,7 @@ const NAV_ICONS: Record<string, IconName> = {
   '/manage': 'reports',
   '/manage/day': 'day',
   '/stock': 'stock',
+  '/manage/costs': 'receipt',
   '/manage/menu': 'menu',
   '/manage/floor': 'floorPlan',
   '/manage/staff': 'staff',

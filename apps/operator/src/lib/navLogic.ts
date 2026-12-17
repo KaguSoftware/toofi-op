@@ -17,6 +17,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { to: '/manage', labelKey: 'nav.manage', group: 'business' },
   { to: '/manage/day', labelKey: 'nav.day', group: 'business' },
   { to: '/stock', labelKey: 'nav.stock', group: 'business' },
+  { to: '/manage/costs', labelKey: 'nav.costs', group: 'business' },
   { to: '/manage/menu', labelKey: 'nav.menu', group: 'setup' },
   { to: '/manage/floor', labelKey: 'nav.floorPlan', group: 'setup' },
   { to: '/manage/staff', labelKey: 'nav.staff', group: 'setup' },

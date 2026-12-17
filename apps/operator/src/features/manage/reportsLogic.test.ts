@@ -5,6 +5,7 @@ import {
   heatGrid,
   parseAttention,
   pointsTrend,
+  reportTabsFor,
   staffViews,
   trend,
   type MenuItemRow,
@@ -139,5 +140,13 @@ describe('heatGrid', () => {
   });
   it('is empty with no activity', () => {
     expect(heatGrid({ days: [1, 1, 1, 1, 1, 1, 1], cells: [] })).toEqual({ hours: [], rows: [], max: 0 });
+  });
+});
+
+describe('reportTabsFor', () => {
+  it('shows profit only to someone who sees costs', () => {
+    expect(reportTabsFor(true)).toContain('profit');
+    expect(reportTabsFor(false)).not.toContain('profit');
+    expect(reportTabsFor(false)).toEqual(['overview', 'sales', 'menu', 'stock', 'staff']);
   });
 });
