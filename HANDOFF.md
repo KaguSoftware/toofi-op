@@ -78,6 +78,8 @@ Demo logins are in the header of `packages/db/supabase/seed.sql`. For example, `
 
 ## Pre-launch checklist (needed before a real restaurant uses it)
 
+The step-by-step version, with who does each step and the scripts and workflows for it, is [`docs/GO-LIVE.md`](docs/GO-LIVE.md): `db-deploy` (migrations and the edge function), `supabase/bootstrap-venue.sql` (the first venue and owner), `check:hosted`, the nightly encrypted `db-backup` and `scripts/restore-drill.sh`.
+
 **Backend / Supabase:**
 - [ ] Create the hosted Supabase project. Apply the migrations (not `seed.sql`). Create the owner account through the `staff-admin` function or the dashboard.
 - [ ] Hosted settings `config.toml` does not carry over:
