@@ -72,4 +72,30 @@ describe('buildReceiptHtml', () => {
     expect(html).not.toContain('Change');
     expect(html).toContain('Card');
   });
+
+  it('prints a delivery with its ticket, customer, phone and address instead of a table', () => {
+    const html = buildReceiptHtml({
+      ...input,
+      tab: {
+        ...input.tab,
+        tableLabel: null,
+        naming: { kind: 'delivery', tableLabel: null, ticketNo: 8, customerName: 'Sara' },
+        customerPhone: '0770 123 4567',
+        deliveryAddress: 'Street 12 <house 4>',
+      },
+    });
+    expect(html).toContain('Delivery 8 · Sara');
+    expect(html).toContain('0770 123 4567');
+    expect(html).toContain('Street 12 &lt;house 4&gt;');
+    expect(html).not.toContain('Table:');
+  });
+
+  it('prints a takeaway with its ticket and no address', () => {
+    const html = buildReceiptHtml({
+      ...input,
+      tab: { ...input.tab, tableLabel: null, naming: { kind: 'takeaway', tableLabel: null, ticketNo: 3, customerName: null }, deliveryAddress: 'x' },
+    });
+    expect(html).toContain('Takeaway 3');
+    expect(html).not.toContain('Deliver to');
+  });
 });

@@ -14,6 +14,7 @@ import { RefundPanel } from './RefundPanel';
 import { SplitPanel, type SplitTarget } from './SplitPanel';
 import { loadSplit, markLinesPaid, pruneSplit, saveSplit, type SplitState } from './splitLogic';
 import { fetchBill, fetchReceiptSettings, type Bill, type BillLine } from './tillData';
+import { tabTitle } from '../../lib/orderKindLogic';
 import { buildReceiptHtml } from './receiptLogic';
 import type { SettleResult } from './tillLogic';
 import './till.css';
@@ -68,7 +69,14 @@ export function BillPanel({ tabId, role, shiftOpen, onBack, backLabel }: BillPan
     const settings = await qc.fetchQuery({ queryKey: QK.tillSettings(), queryFn: fetchReceiptSettings, staleTime: 60_000 });
     const html = buildReceiptHtml({
       settings,
-      tab: { tableLabel: b.tableLabel, openedAt: b.openedAt, closedAt: b.closedAt },
+      tab: {
+        tableLabel: b.tableLabel,
+        naming: b.naming,
+        customerPhone: b.customerPhone,
+        deliveryAddress: b.deliveryAddress,
+        openedAt: b.openedAt,
+        closedAt: b.closedAt,
+      },
       lines: b.lines,
       totals: b.totals,
       payments: b.payments,
@@ -106,7 +114,8 @@ export function BillPanel({ tabId, role, shiftOpen, onBack, backLabel }: BillPan
     },
   ];
 
-  const title = bill.tableLabel ? tr('till.table', { label: bill.tableLabel }) : tr('till.noTable');
+  const title = tabTitle(bill.naming ?? { kind: 'dine_in', tableLabel: bill.tableLabel, ticketNo: null, customerName: null }, tr);
+  const delivery = bill.naming?.kind === 'delivery' ? [bill.customerPhone, bill.deliveryAddress].filter(Boolean) : [];
   const settledAt = bill.closedAt ? formatDateTime(new Date(bill.closedAt), locale) : null;
 
   return (
@@ -117,6 +126,7 @@ export function BillPanel({ tabId, role, shiftOpen, onBack, backLabel }: BillPan
         </h2>
         <Button onClick={onBack}>{backLabel}</Button>
       </header>
+      {delivery.length > 0 && <p className="rop-till-bill__delivery">{delivery.join(' · ')}</p>}
 
       <div className="rop-till-bill__cols">
         <div className="rop-till-bill__main">

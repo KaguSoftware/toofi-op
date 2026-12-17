@@ -93,3 +93,14 @@
 
 /* A guest at this table is calling (QR menu). Amber supports the words "Calling · n min". */
 .floor__calling { align-self: flex-start; }
+
+/* Takeaway and delivery: a section above the tables with its two "new order" buttons. Its tiles
+   are seated tiles named by ticket number, so they read like any open tab. */
+.floor__away-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--rop-space-3); }
+.floor__away-head h2 { margin: 0; }
+.floor__away-actions { display: flex; flex-wrap: wrap; gap: var(--rop-space-2); }
+.floor__away-actions .rop-btn { min-block-size: 3rem; }
+.floor__away-none { margin: var(--rop-space-2) 0 0; color: var(--rop-text-muted); }
+.floor__away-grid { --floor-cols: 4; margin-block-start: var(--rop-space-3); }
+@media (max-width: 64rem) { .floor__away-grid { --floor-cols: 3; } }
+.floor__away-label { display: inline-flex; align-items: center; gap: var(--rop-space-2); }

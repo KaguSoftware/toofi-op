@@ -289,6 +289,17 @@ export function heatGrid(report: WeekdayHour): { hours: number[]; rows: HeatRow[
   };
 }
 
+/** app.analytics_order_types: every kind, in a fixed order, even when it has no orders. */
+export interface OrderTypes {
+  kinds: { kind: 'dine_in' | 'takeaway' | 'delivery'; tabs: number; net: number }[];
+}
+
+/** Each kind with its share of net sales, in percent to one decimal; 0 when nothing was taken. */
+export function orderTypeRows(o: OrderTypes) {
+  const total = o.kinds.reduce((sum, k) => sum + Math.max(k.net, 0), 0);
+  return o.kinds.map((k) => ({ ...k, share: total > 0 ? Math.round((Math.max(k.net, 0) / total) * 1000) / 10 : 0 }));
+}
+
 export interface TableTurns {
   areas: { area_id: string; name_en: string; name_ar: string; tables: number; tabs: number; avg_minutes: number }[];
   tabs: number;

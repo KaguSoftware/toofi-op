@@ -36,6 +36,7 @@ import { ItemSheet, type SheetItem } from './ItemSheet';
 import { PickDialog } from './PickDialog';
 import { ReasonDialog } from './ReasonDialog';
 import { groupSentLines, hasActiveLines, localName, menuItemGroups, type RawItemGroup, type SentLine } from './tabLogic';
+import { isAway, namingOf, tabTitle, type OrderKind } from '../../lib/orderKindLogic';
 import './tab.css';
 
 interface OpenTab {
@@ -44,6 +45,11 @@ interface OpenTab {
   covers: number;
   waiter_name: string | null;
   opened_at: string;
+  kind: OrderKind;
+  ticket_no: number | null;
+  customer_name: string | null;
+  customer_phone: string | null;
+  delivery_address: string | null;
 }
 interface Totals {
   subtotal: number;
@@ -70,7 +76,9 @@ interface MenuItem {
 }
 
 async function fetchOpenTabs(): Promise<OpenTab[]> {
-  const { data, error } = await supabase.from('v_open_tabs').select('tab_id, table_label, covers, waiter_name, opened_at');
+  const { data, error } = await supabase
+    .from('v_open_tabs')
+    .select('tab_id, table_label, covers, waiter_name, opened_at, kind, ticket_no, customer_name, customer_phone, delivery_address');
   if (error) throw error;
   return (data ?? []) as unknown as OpenTab[];
 }
@@ -301,7 +309,7 @@ function TabView({ tabId }: { tabId: string }) {
         <PageHeader
           className="tab__header"
           lead={<BackToFloor />}
-          title={paying.table_label ? tr('tab.table', { label: paying.table_label }) : tr('tab.noTable')}
+          title={tabTitle(namingOf({ ...paying }, paying.table_label), tr)}
           meta={<ShiftBadge open={shiftOpen} />}
         />
         <BillPanel
@@ -361,13 +369,28 @@ function TabView({ tabId }: { tabId: string }) {
       <PageHeader
         className="tab__header"
         lead={<BackToFloor />}
-        title={tab.table_label ? tr('tab.table', { label: tab.table_label }) : tr('tab.noTable')}
+        title={tabTitle(namingOf({ ...tab }, tab.table_label), tr)}
         meta={
           <>
-            <span>
-              <Icon name="person" size={16} />
-              {tr('common.covers.other', { count: tab.covers })}
-            </span>
+            {isAway(tab.kind) ? (
+              <span>
+                <Icon name={tab.kind === 'delivery' ? 'delivery' : 'takeaway'} size={16} />
+                {tr(`orderKind.${tab.kind}`)}
+              </span>
+            ) : (
+              <span>
+                <Icon name="person" size={16} />
+                {tr('common.covers.other', { count: tab.covers })}
+              </span>
+            )}
+            {tab.customer_phone && (
+              <span>
+                <a href={`tel:${tab.customer_phone}`} dir="ltr" aria-label={`${tr('orderKind.phone')}: ${tab.customer_phone}`}>
+                  {tab.customer_phone}
+                </a>
+              </span>
+            )}
+            {tab.delivery_address && <span className="tab__address">{tab.delivery_address}</span>}
             {tab.waiter_name && <span>{tab.waiter_name}</span>}
             <span>
               <Icon name="clock" size={16} />
@@ -597,7 +620,7 @@ function TabView({ tabId }: { tabId: string }) {
           hint={tr('tab.mergeHint')}
           options={(openTabs.data ?? [])
             .filter((t) => t.tab_id !== tabId)
-            .map((t) => ({ value: t.tab_id, label: t.table_label ?? tr('tab.noTable') }))}
+            .map((t) => ({ value: t.tab_id, label: tabTitle(namingOf({ ...t }, t.table_label), tr) }))}
           emptyMessage={tr('tab.noOtherTabs')}
           confirmLabel={tr('tab.mergeConfirm')}
           busy={busy}

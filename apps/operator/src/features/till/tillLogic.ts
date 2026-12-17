@@ -3,6 +3,7 @@
 // The server owns every total; nothing here computes a bill.
 import { localParts, wallTimeToUtc } from '@rop/core';
 import { VENUE_TZ, asciiDigits } from '@rop/i18n';
+import { matchesSearch, type TabNaming } from '../../lib/orderKindLogic';
 
 export const IQD_NOTES = [250, 500, 1000, 5000, 10000, 25000, 50000] as const;
 const BIGGEST_NOTE = 50000;
@@ -194,11 +195,15 @@ export function parseShiftStatus(raw: unknown): ShiftStatus {
   };
 }
 
-/** Keep rows whose table label contains the search text (case and digit-script blind). */
-export function filterByLabel<T extends { tableLabel: string | null }>(rows: readonly T[], search: string): T[] {
-  const q = asciiDigits(search).trim().toLowerCase();
-  if (q === '') return [...rows];
-  return rows.filter((r) => asciiDigits(r.tableLabel ?? '').toLowerCase().includes(q));
+/**
+ * Keep rows whose table label, ticket number or customer name contains the search text
+ * (case and digit-script blind). Rows without a naming are matched by table label alone.
+ */
+export function filterByLabel<T extends { tableLabel: string | null; naming?: Partial<TabNaming> }>(
+  rows: readonly T[],
+  search: string,
+): T[] {
+  return rows.filter((r) => matchesSearch(r.naming ?? { tableLabel: r.tableLabel }, search));
 }
 
 /** Payment key signature: tab, method and amount only. Tendered cash never changes the key. */

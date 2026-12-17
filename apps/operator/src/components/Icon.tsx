@@ -171,6 +171,22 @@ const PATHS = {
       <path d="M10 20a2 2 0 0 0 4 0" />
     </>
   ),
+  // A carry bag: takeaway orders.
+  takeaway: (
+    <>
+      <path d="M5.5 8.5h13l-1 11a1 1 0 0 1-1 .9h-9a1 1 0 0 1-1-.9l-1-11Z" />
+      <path d="M9 10.5V7a3 3 0 0 1 6 0v3.5" />
+    </>
+  ),
+  // A scooter: delivery orders.
+  delivery: (
+    <>
+      <circle cx="6.5" cy="17" r="2.5" />
+      <circle cx="17.5" cy="17" r="2.5" />
+      <path d="M9 17h6l2.5-6.5H20M17.5 10.5 16 5.5h-2.5" />
+      <path d="M3.5 13.5h6l1 3.5" />
+    </>
+  ),
   // --- menu category icons (ticket 07): one per key of CATEGORY_ICONS in @rop/core ---
   catDish: (
     <>
@@ -201,7 +217,7 @@ const PATHS = {
 
 export type IconName = keyof typeof PATHS;
 
-const MIRRORED: ReadonlySet<IconName> = new Set<IconName>(['back', 'forward', 'signOut', 'send']);
+const MIRRORED: ReadonlySet<IconName> = new Set<IconName>(['back', 'forward', 'signOut', 'send', 'delivery']);
 
 export function Icon({
   name,

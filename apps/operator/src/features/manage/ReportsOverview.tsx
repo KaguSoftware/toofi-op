@@ -9,9 +9,11 @@ import {
   ATTENTION_TARGET,
   ATTENTION_TONE,
   heatGrid,
+  orderTypeRows,
   pointsTrend,
   trend,
   type AttentionItem,
+  type OrderTypes,
   type Overview,
   type Pair,
   type ReportTab,
@@ -29,6 +31,7 @@ export function ReportsOverview({ range, ok, onTab }: { range: DateRange; ok: bo
   const overview = useReport<Overview>('analytics_overview', range, ok);
   const heat = useReport<WeekdayHour>('analytics_weekday_hour', range, ok);
   const turns = useReport<TableTurns>('analytics_table_turns', range, ok);
+  const orderTypes = useReport<OrderTypes>('analytics_order_types', range, ok);
 
   const pct = (n: number) => formatPercent(n, locale);
   const trendText = (t: Trend): string =>
@@ -60,6 +63,14 @@ export function ReportsOverview({ range, ok, onTab }: { range: DateRange; ok: bo
     { key: 'tables', header: tr('reports.turns.tables'), align: 'end', cell: (r) => formatNumber(r.tables, locale) },
     { key: 'tabs', header: tr('reports.turns.tabs'), align: 'end', cell: (r) => formatNumber(r.tabs, locale) },
     { key: 'avg', header: tr('reports.turns.avg'), align: 'end', cell: (r) => (r.tabs > 0 ? tr('reports.turns.minutes', { count: r.avg_minutes }) : '–') },
+  ];
+
+  const typeRows = orderTypes.data ? orderTypeRows(orderTypes.data) : undefined;
+  const typeCols: Column<NonNullable<typeof typeRows>[number]>[] = [
+    { key: 'kind', header: tr('reports.orderTypes.kind'), cell: (r) => tr(`orderKind.${r.kind}`) },
+    { key: 'tabs', header: tr('reports.orderTypes.tabs'), align: 'end', cell: (r) => formatNumber(r.tabs, locale) },
+    { key: 'net', header: tr('reports.orderTypes.net'), align: 'end', cell: (r) => <Money amount={r.net} /> },
+    { key: 'share', header: tr('reports.orderTypes.share'), align: 'end', cell: (r) => `${pct(r.share)}%` },
   ];
 
   return (
@@ -208,6 +219,16 @@ export function ReportsOverview({ range, ok, onTab }: { range: DateRange; ok: bo
           <p className="reports__clear">{tr('reports.turns.none')}</p>
         ) : (
           <DataTable columns={turnCols} rows={turns.data?.areas} rowKey={(r) => r.area_id} caption={tr('reports.turns.title')} loading={turns.isPending} />
+        )}
+      </ReportSection>
+
+      <ReportSection title={tr('reports.orderTypes.title')} hint={tr('reports.orderTypes.hint')}>
+        {orderTypes.isError ? (
+          <ErrorState error={orderTypes.error} onRetry={() => void orderTypes.refetch()} />
+        ) : typeRows && typeRows.every((r) => r.tabs === 0 && r.net === 0) ? (
+          <p className="reports__clear">{tr('reports.orderTypes.none')}</p>
+        ) : (
+          <DataTable columns={typeCols} rows={typeRows} rowKey={(r) => r.kind} caption={tr('reports.orderTypes.title')} loading={orderTypes.isPending} />
         )}
       </ReportSection>
     </>

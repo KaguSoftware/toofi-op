@@ -1,6 +1,7 @@
 // Pure: the receipt as a small 80 mm-friendly HTML document. Every figure is a server
 // figure (compute_tab_totals / payments); nothing is recomputed here.
 import { formatDateTime, formatIQD, makeT, type Locale } from '@rop/i18n';
+import { isAway, tabTitle, type TabNaming } from '../../lib/orderKindLogic';
 import { printLogoSvg } from '../../lib/printLogo';
 import type { Method, Totals } from './tillLogic';
 
@@ -13,6 +14,11 @@ export interface ReceiptSettings {
 
 export interface ReceiptTab {
   tableLabel: string | null;
+  /** Takeaway and delivery tabs print their ticket and customer instead of a table. */
+  naming?: TabNaming;
+  /** Printed for a delivery so the driver has them. */
+  customerPhone?: string | null;
+  deliveryAddress?: string | null;
   openedAt: string;
   closedAt: string | null;
 }
@@ -77,6 +83,17 @@ export function buildReceiptHtml(i: ReceiptInput): string {
   const row = (label: string, amount: number, cls = '') =>
     `<tr${cls ? ` class="${cls}"` : ''}><td>${esc(label)}</td><td class="n">${money(amount)}</td></tr>`;
 
+  const away = i.tab.naming && isAway(i.tab.naming.kind) ? i.tab.naming : null;
+  const tabInfo = away
+    ? [
+        `<p><b>${esc(tabTitle(away, tr))}</b></p>`,
+        away.kind === 'delivery' && i.tab.customerPhone ? `<p>${esc(tr('till.receipt.phone'))}: <span dir="ltr">${esc(i.tab.customerPhone)}</span></p>` : '',
+        away.kind === 'delivery' && i.tab.deliveryAddress ? `<p>${esc(tr('till.receipt.address'))}: ${esc(i.tab.deliveryAddress)}</p>` : '',
+      ].join('')
+    : i.tab.tableLabel
+      ? `<p>${esc(tr('till.receipt.table'))}: ${esc(i.tab.tableLabel)}</p>`
+      : '';
+
   const totalRows = [
     totals.discount > 0 ? row(tr('till.receipt.subtotal'), totals.subtotal) : '',
     totals.discount > 0 ? row(tr('till.receipt.discount'), -totals.discount) : '',
@@ -101,7 +118,7 @@ export function buildReceiptHtml(i: ReceiptInput): string {
 <body>
 ${printLogoSvg(locale)}
 ${header ? `<h1>${esc(header)}</h1>` : ''}
-${i.tab.tableLabel ? `<p>${esc(tr('till.receipt.table'))}: ${esc(i.tab.tableLabel)}</p>` : ''}
+${tabInfo}
 <p>${esc(formatDateTime(when, locale))}</p>
 <hr>
 <table>${lines}</table>

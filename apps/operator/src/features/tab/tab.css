@@ -161,3 +161,6 @@
   .basket { flex: none; }
   .basket__lines { max-block-size: 26dvh; }
 }
+
+/* A delivery's address in the tab header wraps instead of stretching the header. */
+.tab__address { white-space: normal; max-inline-size: 40ch; }

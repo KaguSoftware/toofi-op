@@ -39,6 +39,7 @@ import { fetchAreas, fetchStatus } from './floorData';
 import { INBOX_REFETCH_MS, fetchGuestInbox } from '../guest/guestData';
 import { callsByTable, waitedSeconds } from '../guest/guestLogic';
 import { FloorNav } from './FloorNav';
+import { AwayOrders } from './AwayOrders';
 import './floor.css';
 
 export function FloorScreen() {
@@ -127,7 +128,6 @@ export function FloorScreen() {
       />
     );
   }
-  if (groups.length === 0) return <EmptyState message={tr('floor.noAreas')} />;
 
   return (
     <section className="floor">
@@ -171,6 +171,9 @@ export function FloorScreen() {
         </div>
       )}
 
+      <AwayOrders onDayClosed={() => setDayClosed(true)} />
+
+      {groups.length === 0 && <EmptyState message={tr('floor.noAreas')} />}
       {groups.map((g) => (
         <section key={g.area.id} className="floor__area" aria-labelledby={`area-${g.area.id}`}>
           <h2 id={`area-${g.area.id}`}>{locale === 'ar' ? g.area.name_ar : g.area.name_en}</h2>

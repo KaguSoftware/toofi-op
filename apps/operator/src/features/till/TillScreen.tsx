@@ -11,6 +11,7 @@ import { BillPanel } from './BillPanel';
 import { ShiftBadge, useShiftOpen } from './ShiftBadge';
 import { fetchOpenTabs, fetchSettledToday } from './tillData';
 import { filterByLabel } from './tillLogic';
+import { tabTitle } from '../../lib/orderKindLogic';
 import './till.css';
 
 type View = 'open' | 'settled';
@@ -29,7 +30,6 @@ export function TillScreen() {
   const settled = useQuery({ queryKey: QK.tillSettled(), queryFn: fetchSettledToday, enabled: view === 'settled' });
   const shift = useShiftOpen();
 
-  const labelOf = (l: string | null) => (l ? tr('till.table', { label: l }) : tr('till.noTable'));
   const switchView = (v: View) => {
     setView(v);
     setSelected(null);
@@ -39,12 +39,12 @@ export function TillScreen() {
     view === 'open'
       ? filterByLabel(open.data ?? [], search).map((t) => ({
           id: t.tabId,
-          label: t.tableLabel,
+          label: tabTitle(t.naming, tr),
           detail: <Money amount={t.due} />,
         }))
       : filterByLabel(settled.data ?? [], search).map((t) => ({
           id: t.tabId,
-          label: t.tableLabel,
+          label: tabTitle(t.naming, tr),
           detail: <time dateTime={t.closedAt}>{formatTime(new Date(t.closedAt), locale)}</time>,
         }));
   const list = view === 'open' ? open : settled;
@@ -87,7 +87,7 @@ export function TillScreen() {
             {rows.map((r) => (
               <li key={r.id}>
                 <Button aria-pressed={selected === r.id} onClick={() => setSelected(r.id)}>
-                  <strong>{labelOf(r.label)}</strong> {r.detail}
+                  <strong>{r.label}</strong> {r.detail}
                 </Button>
               </li>
             ))}

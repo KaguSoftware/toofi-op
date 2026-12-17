@@ -7,6 +7,7 @@ export const QK = {
   // --- floor ---
   floorAreas: () => ['floor', 'areas'] as const,
   floorStatus: () => ['floor', 'status'] as const,
+  floorAway: () => ['floor', 'away'] as const,
   // --- tab ---
   tabFreeTables: () => ['tab', 'free-tables'] as const,
   tabLines: (tabId: string) => ['tab', tabId, 'lines'] as const,

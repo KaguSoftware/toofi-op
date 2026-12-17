@@ -2,6 +2,7 @@
 // these tables; the totals come from the server (v_open_tabs, compute_tab_totals).
 import { appRpc } from '../../lib/appRpc';
 import { supabase } from '../../lib/supabase';
+import { namingOf, type TabNaming } from '../../lib/orderKindLogic';
 import type { ReceiptSettings } from './receiptLogic';
 import {
   parseCashMovements,
@@ -17,6 +18,8 @@ import {
 export interface OpenTab {
   tabId: string;
   tableLabel: string | null;
+  /** Table, or ticket number and customer for takeaway and delivery. */
+  naming: TabNaming;
   openedAt: string;
   waiterName: string | null;
   total: number;
@@ -26,6 +29,7 @@ export interface OpenTab {
 export interface SettledTab {
   tabId: string;
   tableLabel: string | null;
+  naming: TabNaming;
   closedAt: string;
 }
 
@@ -55,6 +59,10 @@ export interface Bill {
   tabId: string;
   status: 'open' | 'settled' | 'void';
   tableLabel: string | null;
+  /** Missing only for bills built by hand in tests; read as a dine-in tab. */
+  naming?: TabNaming;
+  customerPhone?: string | null;
+  deliveryAddress?: string | null;
   openedAt: string;
   closedAt: string | null;
   lines: BillLine[];
@@ -90,12 +98,13 @@ export async function fetchOpenTabs(): Promise<OpenTab[]> {
   const data = await rows(
     supabase
       .from('v_open_tabs')
-      .select('tab_id, table_label, opened_at, waiter_name, total, due')
+      .select('tab_id, table_label, opened_at, waiter_name, total, due, kind, ticket_no, customer_name')
       .order('opened_at', { ascending: true }),
   );
   return data.map((r) => ({
     tabId: str(r.tab_id),
     tableLabel: str(r.table_label) || null,
+    naming: namingOf(r, str(r.table_label) || null),
     openedAt: str(r.opened_at),
     waiterName: str(r.waiter_name) || null,
     total: n(r.total),
@@ -108,17 +117,22 @@ export async function fetchSettledToday(): Promise<SettledTab[]> {
   const data = await rows(
     supabase
       .from('tabs')
-      .select('id, closed_at, dining_tables(label)')
+      .select('id, closed_at, kind, ticket_no, customer_name, dining_tables(label)')
       .eq('status', 'settled')
       .gte('closed_at', since)
       .order('closed_at', { ascending: false }),
   );
-  return data.map((r) => ({ tabId: str(r.id), tableLabel: labelOf(r.dining_tables), closedAt: str(r.closed_at) }));
+  return data.map((r) => ({
+    tabId: str(r.id),
+    tableLabel: labelOf(r.dining_tables),
+    naming: namingOf(r, labelOf(r.dining_tables)),
+    closedAt: str(r.closed_at),
+  }));
 }
 
 export async function fetchBill(tabId: string): Promise<Bill> {
   const [tabRows, lineRows, payRows, refundRows, totals] = await Promise.all([
-    rows(supabase.from('tabs').select('id, status, opened_at, closed_at, dining_tables(label)').eq('id', tabId)),
+    rows(supabase.from('tabs').select('id, status, opened_at, closed_at, kind, ticket_no, customer_name, customer_phone, delivery_address, dining_tables(label)').eq('id', tabId)),
     rows(
       supabase
         .from('order_items')
@@ -145,6 +159,9 @@ export async function fetchBill(tabId: string): Promise<Bill> {
     tabId,
     status: status === 'settled' ? 'settled' : status === 'void' ? 'void' : 'open',
     tableLabel: labelOf(tab.dining_tables),
+    naming: namingOf(tab, labelOf(tab.dining_tables)),
+    customerPhone: str(tab.customer_phone) || null,
+    deliveryAddress: str(tab.delivery_address) || null,
     openedAt: str(tab.opened_at),
     closedAt: str(tab.closed_at) || null,
     lines: lineRows.map((r) => ({

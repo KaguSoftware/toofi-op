@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  orderTypeRows,
   bpsToPercent,
   groupByClass,
   heatGrid,
@@ -148,5 +149,24 @@ describe('reportTabsFor', () => {
     expect(reportTabsFor(true)).toContain('profit');
     expect(reportTabsFor(false)).not.toContain('profit');
     expect(reportTabsFor(false)).toEqual(['overview', 'sales', 'menu', 'stock', 'staff']);
+  });
+});
+
+describe('orderTypeRows', () => {
+  it('gives each order type its share of net sales', () => {
+    const rows = orderTypeRows({
+      kinds: [
+        { kind: 'dine_in', tabs: 3, net: 30000 },
+        { kind: 'takeaway', tabs: 2, net: 10000 },
+        { kind: 'delivery', tabs: 0, net: 0 },
+      ],
+    });
+    expect(rows.map((r) => r.share)).toEqual([75, 25, 0]);
+    expect(rows[1]).toMatchObject({ kind: 'takeaway', tabs: 2, net: 10000 });
+  });
+  it('shows no shares when nothing was taken, and never a share below zero', () => {
+    expect(orderTypeRows({ kinds: [{ kind: 'dine_in', tabs: 0, net: 0 }] })[0]?.share).toBe(0);
+    const rows = orderTypeRows({ kinds: [{ kind: 'dine_in', tabs: 1, net: -500 }, { kind: 'takeaway', tabs: 1, net: 1000 }] });
+    expect(rows.map((r) => r.share)).toEqual([0, 100]);
   });
 });

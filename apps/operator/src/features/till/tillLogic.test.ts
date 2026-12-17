@@ -197,6 +197,13 @@ describe('filterByLabel', () => {
     expect(filterByLabel(rows, '١٢')).toEqual([{ tableLabel: 'Patio 12' }]);
     expect(filterByLabel(rows, ' ')).toHaveLength(3);
   });
+  it('finds takeaway and delivery orders by ticket number or customer name', () => {
+    const away = { tableLabel: null, naming: { kind: 'takeaway' as const, tableLabel: null, ticketNo: 7, customerName: 'Ali' } };
+    const all = [...rows, away];
+    expect(filterByLabel(all, '7')).toEqual([away]);
+    expect(filterByLabel(all, 'ali')).toEqual([away]);
+    expect(filterByLabel(all, '٧')).toEqual([away]);
+  });
 });
 
 describe('paymentSig and paymentLanded', () => {

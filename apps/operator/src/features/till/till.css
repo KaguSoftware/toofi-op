@@ -31,6 +31,8 @@
 /* The bill */
 .rop-till-bill__head { display: flex; justify-content: space-between; align-items: center; gap: var(--rop-space-3); margin-block-end: var(--rop-space-3); }
 .rop-till-bill__head h2 { margin: 0; font-size: var(--rop-font-xl); }
+/* A delivery bill names who it goes to, under its title. */
+.rop-till-bill__delivery { margin: calc(var(--rop-space-2) * -1) 0 var(--rop-space-3); color: var(--rop-text-muted); overflow-wrap: anywhere; }
 .rop-till-bill__cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--rop-space-4); align-items: start; }
 .rop-till-bill__main { display: grid; gap: var(--rop-space-3); min-inline-size: 0; }
 .rop-till-bill__side { display: grid; gap: var(--rop-space-3); min-inline-size: 0; }
