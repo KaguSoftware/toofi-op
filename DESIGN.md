@@ -51,7 +51,7 @@ All tokens are defined once on `:root` in `packages/tokens/tokens.css`, with `co
 | `--rop-olive`, `--rop-olive-bright`, `--rop-olive-tint`, `--rop-grad-olive` | dark olive-grey `#443F35`; bright on dark | every "good" status (free, paid, day open) |
 | `--rop-copper`, `--rop-copper-tint` | Peach `#ECC0A4` | the brand marks, the current nav link pill, the avatar ring, the selected category underline, ornament highlights |
 | `--rop-zakhrafa-on-dark`, `-rail`, `-strip`, `-motif`, `-corner`, `-rise` | inline SVG `data:` images, all drawn from the identity's ornament | damask on the top bar, ticket band and amount-due plate; the staggered diagonal line down the rail; the strip under each page header; the empty-state medallion; the corner of seated tables; the band on the sign-in panel |
-| `--rop-zakhrafa-page`, `--rop-zakhrafa-page-size` | `#F4E2D5`; 170px | the large soft diamonds behind every screen (a conic gradient on `body::before`, no image file) |
+| `--rop-zakhrafa-page`, `--rop-zakhrafa-page-tile`, `--rop-zakhrafa-page-size` | `#F7E8DD`; one diamond per 220px cell with paper between neighbours | the large soft diamonds behind every screen (an inline SVG tile on `body::before`, no image file) |
 | `--rop-panel`, `-sunk`, `-selected`, `-danger` | raised, surface-2, brand tint and danger tint at `--rop-panel-opacity` (80%) | every surface that lies on the page: panels, tiles, forms, fields, secondary buttons, segmented tracks, notices. `--rop-grad-success` follows the same opacity |
 | `--rop-selected`, `--rop-occupied`, `--rop-ink`, `--rop-accent` | aliases of the brand tokens | older names kept so every screen follows the palette |
 | `--rop-chart` | Wine | chart series |
@@ -246,7 +246,7 @@ Decided on 2026-11-21 (reasoning in `docs/DESIGN-RESEARCH.md`):
 
 | Question | Decision |
 |---|---|
-| Brand | Lilan (ليلان). `brand.config.json` keeps `productName` "Kagu Restaurant" because the installed app's settings folder and installer depend on it; `displayName` "Lilan" is what the window title, rail, menu site and dialogs show. The rail and bar show the Arabic logo and the LILAN wordmark; the app icon is the Arabic logo in peach on burgundy. |
+| Brand | Lilan (ليلان). `brand.config.json` keeps `productName` "Kagu Restaurant" because the installed app's settings folder and installer depend on it; `displayName` "Lilan" is what the window title, rail, menu site and dialogs show. The rail and bar show one logo that follows the language: the Arabic logo in Arabic, the LILAN wordmark in English; the app icon is the Arabic logo in peach on burgundy. |
 | Dark mode | Light first. Dark later, as a per-device setting with a second token set. |
 | Floor-plan visual style | Keep the grid placed by `grid_x` and `grid_y`. Status by fill, label and time, not a drawn map. |
 | Chart palette | One series in forest; red and amber only for values out of range. Categorical and sequential palettes are open until analytics v2 needs them. |
@@ -256,7 +256,7 @@ Decided on 2026-11-21 (reasoning in `docs/DESIGN-RESEARCH.md`):
 | Navigation | An icon rail for roles with several destinations (a bottom tab bar under 64rem), one top bar for waiters. Every screen starts with `PageHeader`. |
 | Visual weight (quieter pass, 2026-11-21) | Ink only for the one primary action; selection by tint and weight; raised paper on a slightly deeper page; tinted state borders; softer chart blue; labels and table headers at weight 500. |
 | Colour, ornament and motion (2026-11-22) | The owner's palette (forest, terra cotta, charcoal, cream) with copper zakhrafa; soft depth; entrances, cascades, pops and a payment checkmark. Its colours and ornament are superseded by the Lilan identity; the motion stays. |
-| Lilan identity (2026-12-17) | The restaurant's real identity: burgundy, wine, crimson and peach on warm paper, EB Garamond, the identity's ornament tone-on-tone (damask bands, staggered rail line, seated-table corner, medallion), large page diamonds, the Arabic logo and LILAN wordmark. Token names kept, values replaced. |
+| Lilan identity (2026-12-17) | The restaurant's real identity: burgundy, wine, crimson and peach on warm paper, EB Garamond, the identity's ornament tone-on-tone (damask bands, staggered rail line, seated-table corner, medallion), large spaced page diamonds, and a logo that follows the language (Arabic logo or LILAN wordmark). Token names kept, values replaced. |
 | Motion and feedback | 150 to 380ms ease-out; a spinner inside busy buttons and beside loading text; reduced motion respected. |
 | Responsive breakpoints | 48, 56, 64, 72 and 80rem, listed in section 5. |
 
@@ -267,7 +267,6 @@ Still open:
 - Own-table emphasis and a time warning on the floor.
 - A full pass on the shift, stock and setup screens.
 - The attention-first reports layout, with analytics v2 (`docs/PLAN.md` item 2.6).
-- Logo and wordmark.
 
 ## 8. Checklist before handing back
 

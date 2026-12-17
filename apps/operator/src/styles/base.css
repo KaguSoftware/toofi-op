@@ -18,8 +18,7 @@ body {
    Fixed, so it stays still while a screen scrolls. Drawn in CSS: no file to load under file://. */
 body::before {
   content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: conic-gradient(from 45deg, var(--rop-zakhrafa-page) 25%, transparent 0 50%, var(--rop-zakhrafa-page) 0 75%, transparent 0)
-    0 0 / var(--rop-zakhrafa-page-size) var(--rop-zakhrafa-page-size);
+  background: var(--rop-zakhrafa-page-tile) 0 0 / var(--rop-zakhrafa-page-size) var(--rop-zakhrafa-page-size);
 }
 @media print { body::before { display: none; } }
 h1 { font-size: var(--rop-font-xl); font-weight: 600; line-height: 1.2; margin-block: 0 var(--rop-space-4); }
@@ -276,9 +275,7 @@ p.rop-state[role='status']::before {
    Both are peach on burgundy. On the icon rail the logo sits alone on a crimson block. */
 .rop-brand { display: flex; align-items: center; gap: var(--rop-space-3); margin: 0; color: var(--rop-copper); white-space: nowrap; }
 .rop-brand__mark { display: block; flex: none; inline-size: auto; block-size: 2.75rem; }
-.rop-mark { fill: currentColor; }
-.rop-brand__name { display: inline-flex; align-items: center; padding-inline-start: var(--rop-space-3); border-inline-start: 1px solid oklch(0.84 0.063 54 / 0.45); }
-.rop-brand__word { display: block; inline-size: auto; block-size: 2.75rem; fill: currentColor; }
+.rop-mark, .rop-wordmark { fill: currentColor; }
 .rop-nav { display: flex; align-items: center; gap: 2px; min-inline-size: 0; overflow-x: auto; flex: 1; scrollbar-width: none; }
 .rop-nav__group { display: contents; }
 .rop-nav__heading, .rop-shell .rop-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
@@ -311,7 +308,7 @@ p.rop-state[role='status']::before {
 .rop-main { flex: 1; min-inline-size: 0; padding: var(--rop-space-4); }
 
 @media (max-width: 47.99rem) {
-  .rop-brand__name, .rop-topbar__who, .rop-topbar__label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .rop-topbar__who, .rop-topbar__label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .rop-topbar__user { margin-inline-end: 0; }
 }
 
@@ -357,7 +354,6 @@ p.rop-state[role='status']::before {
     padding: var(--rop-space-3) var(--rop-space-2); background: var(--rop-terra);
   }
   .rop-shell[data-nav='rail'] .rop-brand__mark { inline-size: 4rem; block-size: auto; }
-  .rop-shell[data-nav='rail'] .rop-brand__name { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .rop-shell[data-nav='rail'] .rop-nav { flex-direction: column; align-items: stretch; gap: var(--rop-space-2); overflow: visible; flex: none; }
   .rop-shell[data-nav='rail'] .rop-nav__group { display: grid; gap: 2px; }
   .rop-shell[data-nav='rail'] .rop-nav__group + .rop-nav__group { padding-block-start: var(--rop-space-2); border-block-start: 1px solid oklch(1 0 0 / 0.12); }

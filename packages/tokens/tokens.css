@@ -95,8 +95,10 @@
   /* Big diamonds behind every screen (the identity's diamond pattern, scaled up so only a few show):
      a peach just deeper than the paper, so it is felt, not read.
      Every surface that lies on the page is a --rop-panel*, all at --rop-panel-opacity, so a trace of it shows through; text stays above 4.5:1. */
-  --rop-zakhrafa-page: oklch(0.924 0.026 58);
-  --rop-zakhrafa-page-size: 170px;
+  --rop-zakhrafa-page: oklch(0.940 0.022 59);
+  /* One soft diamond per 220px cell, with paper between neighbours so they read as spaced out. */
+  --rop-zakhrafa-page-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'%3E%3Cpath fill='%23F7E8DD' d='M110 30 190 110 110 190 30 110Z'/%3E%3C/svg%3E");
+  --rop-zakhrafa-page-size: 220px;
   --rop-panel-opacity: 80%;
   --rop-panel: color-mix(in oklab, var(--rop-raised) var(--rop-panel-opacity), transparent);
   --rop-panel-sunk: color-mix(in oklab, var(--rop-surface-2) var(--rop-panel-opacity), transparent);

@@ -34,7 +34,7 @@ function initials(name: string): string {
 
 export function RootLayout() {
   const { status, staff, signOut } = useAuth();
-  const { tr, toggle } = useLocale();
+  const { tr, toggle, locale } = useLocale();
   // The guest list hides while the idle lock is up; its chime keeps playing.
   const [locked, setLocked] = useState(false);
 
@@ -55,11 +55,13 @@ export function RootLayout() {
       <div className="rop-side">
         {productName && (
           <p className="rop-brand">
-            <BrandMark className="rop-brand__mark" />
-            <span className="rop-brand__name">
-              <BrandWordmark className="rop-brand__word" />
-              <span className="rop-sr-only">{productName}</span>
-            </span>
+            {/* The logo follows the language: the Arabic mark in Arabic, the LILAN wordmark in English. */}
+            {locale === 'ar' ? (
+              <BrandMark className="rop-brand__mark" />
+            ) : (
+              <BrandWordmark className="rop-brand__mark" />
+            )}
+            <span className="rop-sr-only">{productName}</span>
           </p>
         )}
         {signedIn && (
