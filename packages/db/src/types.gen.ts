@@ -119,6 +119,9 @@ export type Database = {
 "analytics_price_changes":
 { Args: { "p_from": string,"p_to": string }; Returns: Json
                            },
+"analytics_profit":
+{ Args: { "p_from": string,"p_to": string }; Returns: Json
+                           },
 "analytics_staff":
 { Args: { "p_from": string,"p_to": string }; Returns: Json
                            },
@@ -172,6 +175,9 @@ export type Database = {
                            },
 "consume_pin_grant":
 { Args: { "p_action": string,"p_entity_id"?: string,"p_value"?: number }; Returns: string
+                           },
+"cost_entries":
+{ Args: { "p_from": string,"p_to": string }; Returns: Json
                            },
 "current_venue":
 { Args: Record<PropertyKey, never>; Returns: string
@@ -300,6 +306,12 @@ export type Database = {
 "record_drawer_open":
 { Args: { "p_reason": string }; Returns: Json
                            },
+"record_expense":
+{ Args: { "p_amount": number,"p_category": Database["public"]['Enums']["expense_category"],"p_idempotency_key": string,"p_note": string,"p_spent_on": string }; Returns: Json
+                           },
+"record_staff_hours":
+{ Args: { "p_idempotency_key": string,"p_minutes": number,"p_note": string,"p_staff_id": string,"p_work_date": string }; Returns: Json
+                           },
 "record_waste":
 { Args: { "p_idempotency_key": string,"p_ingredient_id": string,"p_qty": number,"p_reason": string }; Returns: Json
                            },
@@ -376,6 +388,9 @@ export type Database = {
                            },
 "set_staff_role":
 { Args: { "p_role": Database["public"]['Enums']["staff_role"],"p_staff_id": string }; Returns: undefined
+                           },
+"set_staff_wage":
+{ Args: { "p_hourly_wage": number,"p_idempotency_key": string,"p_staff_id": string }; Returns: Json
                            },
 "set_table_guest_enabled":
 { Args: { "p_enabled": boolean,"p_table_id": string }; Returns: Json
@@ -460,8 +475,14 @@ export type Database = {
 "verify_own_pin":
 { Args: { "p_pin": string }; Returns: Json
                            },
+"void_expense":
+{ Args: { "p_expense_id": string,"p_idempotency_key": string,"p_reason": string }; Returns: Json
+                           },
 "void_item":
 { Args: { "p_order_item_id": string,"p_reason": string }; Returns: Json
+                           },
+"void_staff_hours":
+{ Args: { "p_entry_id": string,"p_idempotency_key": string,"p_reason": string }; Returns: Json
                            },
 "waiter_call_json":
 { Args: { "p_already": boolean,"p_call": Omit<Database["public"]['Tables']["waiter_calls"]['Row'], Database["public"]['Tables']["waiter_calls"]['ComputedFields']> }; Returns: Json
@@ -705,6 +726,38 @@ isOneToOne: false
       columns: ["venue_id"]
 isOneToOne: false
       referencedRelation: "venues"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"expenses": {
+                  Row: {
+                    "amount": number,"category": Database["public"]['Enums']["expense_category"],"created_at": string,"id": string,"idempotency_key": string,"note": string,"recorded_by": string,"spent_on": string,"venue_id": string,"void_reason": string | null,"voided_at": string | null,"voided_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount": number,"category": Database["public"]['Enums']["expense_category"],"created_at"?: string,"id"?: string,"idempotency_key": string,"note"?: string,"recorded_by": string,"spent_on": string,"venue_id"?: string,"void_reason"?: string | null,"voided_at"?: string | null,"voided_by"?: string | null
+                  }
+                  Update: {
+                    "amount"?: number,"category"?: Database["public"]['Enums']["expense_category"],"created_at"?: string,"id"?: string,"idempotency_key"?: string,"note"?: string,"recorded_by"?: string,"spent_on"?: string,"venue_id"?: string,"void_reason"?: string | null,"voided_at"?: string | null,"voided_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "expenses_recorded_by_fkey"
+      columns: ["recorded_by"]
+isOneToOne: false
+      referencedRelation: "staff"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "expenses_venue_id_fkey"
+      columns: ["venue_id"]
+isOneToOne: false
+      referencedRelation: "venues"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "expenses_voided_by_fkey"
+      columns: ["voided_by"]
+isOneToOne: false
+      referencedRelation: "staff"
       referencedColumns: ["id"]
     }
                   ]
@@ -1290,6 +1343,76 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"staff_hours": {
+                  Row: {
+                    "cost": number,"created_at": string,"hourly_wage": number,"id": string,"idempotency_key": string,"minutes": number,"note": string,"recorded_by": string,"staff_id": string,"venue_id": string,"void_reason": string | null,"voided_at": string | null,"voided_by": string | null,"work_date": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "cost": number,"created_at"?: string,"hourly_wage": number,"id"?: string,"idempotency_key": string,"minutes": number,"note"?: string,"recorded_by": string,"staff_id": string,"venue_id"?: string,"void_reason"?: string | null,"voided_at"?: string | null,"voided_by"?: string | null,"work_date": string
+                  }
+                  Update: {
+                    "cost"?: number,"created_at"?: string,"hourly_wage"?: number,"id"?: string,"idempotency_key"?: string,"minutes"?: number,"note"?: string,"recorded_by"?: string,"staff_id"?: string,"venue_id"?: string,"void_reason"?: string | null,"voided_at"?: string | null,"voided_by"?: string | null,"work_date"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "staff_hours_recorded_by_fkey"
+      columns: ["recorded_by"]
+isOneToOne: false
+      referencedRelation: "staff"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "staff_hours_staff_id_fkey"
+      columns: ["staff_id"]
+isOneToOne: false
+      referencedRelation: "staff"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "staff_hours_venue_id_fkey"
+      columns: ["venue_id"]
+isOneToOne: false
+      referencedRelation: "venues"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "staff_hours_voided_by_fkey"
+      columns: ["voided_by"]
+isOneToOne: false
+      referencedRelation: "staff"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"staff_wages": {
+                  Row: {
+                    "created_at": string,"hourly_wage": number,"id": string,"idempotency_key": string,"set_by": string,"staff_id": string,"venue_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"hourly_wage": number,"id"?: string,"idempotency_key": string,"set_by": string,"staff_id": string,"venue_id"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"hourly_wage"?: number,"id"?: string,"idempotency_key"?: string,"set_by"?: string,"staff_id"?: string,"venue_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "staff_wages_set_by_fkey"
+      columns: ["set_by"]
+isOneToOne: false
+      referencedRelation: "staff"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "staff_wages_staff_id_fkey"
+      columns: ["staff_id"]
+isOneToOne: false
+      referencedRelation: "staff"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "staff_wages_venue_id_fkey"
+      columns: ["venue_id"]
+isOneToOne: false
+      referencedRelation: "venues"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"stock_count_lines": {
                   Row: {
                     "count_id": string,"counted": number | null,"created_at": string,"expected": number,"id": string,"ingredient_id": string,"on_hand_at_save": number | null,"venue_id": string
@@ -1801,7 +1924,7 @@ isOneToOne: false
             [_ in never]: never
           }
           Enums: {
-            "adjustment_kind": "discount_percent"|"discount_amount","cash_movement_kind": "paid_out"|"pay_in"|"drop","guest_order_status": "pending"|"accepted"|"declined","movement_kind": "delivery"|"sale"|"void_return"|"waste"|"count_adjust","payment_method": "cash"|"card","staff_role": "waiter"|"cashier"|"manager"|"owner","stock_unit": "g"|"ml"|"pc","tab_kind": "dine_in"|"takeaway"|"delivery","tab_status": "open"|"settled"|"void","waiter_call_reason": "order"|"bill"|"water"|"help"
+            "adjustment_kind": "discount_percent"|"discount_amount","cash_movement_kind": "paid_out"|"pay_in"|"drop","expense_category": "rent"|"utilities"|"salaries"|"supplies"|"maintenance"|"marketing"|"fees"|"other","guest_order_status": "pending"|"accepted"|"declined","movement_kind": "delivery"|"sale"|"void_return"|"waste"|"count_adjust","payment_method": "cash"|"card","staff_role": "waiter"|"cashier"|"manager"|"owner","stock_unit": "g"|"ml"|"pc","tab_kind": "dine_in"|"takeaway"|"delivery","tab_status": "open"|"settled"|"void","waiter_call_reason": "order"|"bill"|"water"|"help"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1921,7 +2044,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "adjustment_kind": ["discount_percent", "discount_amount"],"cash_movement_kind": ["paid_out", "pay_in", "drop"],"guest_order_status": ["pending", "accepted", "declined"],"movement_kind": ["delivery", "sale", "void_return", "waste", "count_adjust"],"payment_method": ["cash", "card"],"staff_role": ["waiter", "cashier", "manager", "owner"],"stock_unit": ["g", "ml", "pc"],"tab_kind": ["dine_in", "takeaway", "delivery"],"tab_status": ["open", "settled", "void"],"waiter_call_reason": ["order", "bill", "water", "help"]
+            "adjustment_kind": ["discount_percent", "discount_amount"],"cash_movement_kind": ["paid_out", "pay_in", "drop"],"expense_category": ["rent", "utilities", "salaries", "supplies", "maintenance", "marketing", "fees", "other"],"guest_order_status": ["pending", "accepted", "declined"],"movement_kind": ["delivery", "sale", "void_return", "waste", "count_adjust"],"payment_method": ["cash", "card"],"staff_role": ["waiter", "cashier", "manager", "owner"],"stock_unit": ["g", "ml", "pc"],"tab_kind": ["dine_in", "takeaway", "delivery"],"tab_status": ["open", "settled", "void"],"waiter_call_reason": ["order", "bill", "water", "help"]
           }
         }
 } as const

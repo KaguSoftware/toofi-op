@@ -285,4 +285,38 @@ export const RPC_MATRIX: readonly RpcRule[] = [
     note: 'LINE_NOT_FOUND (waiter and cashier then need a PIN grant)',
   },
   { fn: 'mark_bill_printed', args: { p_tab_id: NO_ROW }, allow: ALL_STAFF, note: 'TAB_NOT_FOUND' },
+
+  // --- costs and profit (20261217230000); the owner's alone ---
+  {
+    fn: 'record_expense',
+    args: { p_spent_on: '2000-01-01', p_category: 'rent', p_amount: 0, p_note: '', p_idempotency_key: 'rls-matrix:record_expense' },
+    allow: OWNER_ONLY,
+    note: 'INVALID_AMOUNT',
+  },
+  {
+    fn: 'void_expense',
+    args: { p_expense_id: NO_ROW, p_reason: 'rls matrix', p_idempotency_key: 'rls-matrix:void_expense' },
+    allow: OWNER_ONLY,
+    note: 'EXPENSE_NOT_FOUND',
+  },
+  {
+    fn: 'set_staff_wage',
+    args: { p_staff_id: NO_ROW, p_hourly_wage: 1, p_idempotency_key: 'rls-matrix:set_staff_wage' },
+    allow: OWNER_ONLY,
+    note: 'STAFF_NOT_FOUND',
+  },
+  {
+    fn: 'record_staff_hours',
+    args: { p_staff_id: NO_ROW, p_work_date: '2000-01-01', p_minutes: 60, p_note: '', p_idempotency_key: 'rls-matrix:record_staff_hours' },
+    allow: OWNER_ONLY,
+    note: 'STAFF_NOT_FOUND',
+  },
+  {
+    fn: 'void_staff_hours',
+    args: { p_entry_id: NO_ROW, p_reason: 'rls matrix', p_idempotency_key: 'rls-matrix:void_staff_hours' },
+    allow: OWNER_ONLY,
+    note: 'HOURS_NOT_FOUND',
+  },
+  { fn: 'cost_entries', args: { p_from: '2000-01-02', p_to: '2000-01-01' }, allow: OWNER_ONLY, note: 'INVALID_RANGE' },
+  { fn: 'analytics_profit', args: { p_from: '2000-01-02', p_to: '2000-01-01' }, allow: OWNER_ONLY, note: 'INVALID_RANGE' },
 ];

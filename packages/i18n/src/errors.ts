@@ -484,6 +484,36 @@ export const ERROR_CODE_KEYS = {
     en: 'An item is sold out today. Take it off the order and try again.',
     ar: 'أحد الأصناف نفد اليوم. احذفه من الطلب وحاول مرة أخرى.',
   },
+
+  // --- costs and profit (20261217230000) ---
+  DATE_IN_FUTURE: {
+    en: 'That date is in the future. Pick today or an earlier day.',
+    ar: 'هذا التاريخ في المستقبل. اختر اليوم أو يوماً سابقاً.',
+  },
+  NOTE_REQUIRED: {
+    en: 'Write a short note to say what this was for.',
+    ar: 'اكتب ملاحظة قصيرة توضّح سبب هذا المصروف.',
+  },
+  EXPENSE_NOT_FOUND: {
+    en: 'This expense is no longer here. Refresh the list.',
+    ar: 'هذا المصروف لم يعد موجوداً. حدّث القائمة.',
+  },
+  ENTRY_ALREADY_VOIDED: {
+    en: 'This entry was already cancelled.',
+    ar: 'هذا القيد أُلغي مسبقاً.',
+  },
+  INVALID_MINUTES: {
+    en: 'Enter between 1 minute and 24 hours.',
+    ar: 'أدخل مدة بين دقيقة واحدة و24 ساعة.',
+  },
+  WAGE_NOT_SET: {
+    en: 'Set an hourly wage for this person first.',
+    ar: 'حدّد أجر الساعة لهذا الموظف أولاً.',
+  },
+  HOURS_NOT_FOUND: {
+    en: 'This hours entry is no longer here. Refresh the list.',
+    ar: 'قيد الساعات هذا لم يعد موجوداً. حدّث القائمة.',
+  },
 } as const satisfies Record<string, ErrorText>;
 
 export type ErrorCode = keyof typeof ERROR_CODE_KEYS;
