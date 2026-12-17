@@ -105,6 +105,7 @@ Demo logins are in the header of `packages/db/supabase/seed.sql`. For example, `
 
 **On site:**
 - [ ] Test the real receipt printer (ESC/POS over network, port 9100) and the till PCs.
+- [ ] Kitchen and bar printers: give each a fixed address on the restaurant network, enter them in Manage → Tickets, check which categories print at the bar (Manage → Menu), then send a test order. Keep at least one till app open during service: the tills print the tickets.
 - [ ] Kiosk policy on the till PCs.
 - [ ] Error tracking (renderer, main process, edge function) and uptime alerts.
 - [ ] A written procedure for internet outages, since there is no offline mode.

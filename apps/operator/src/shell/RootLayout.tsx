@@ -7,6 +7,8 @@ import { isDesktop } from '../lib/bridge';
 import { useLocale } from '../lib/i18n';
 import { navGroupsFor, navLayoutFor } from '../lib/navLogic';
 import { GuestInbox } from '../features/guest/GuestInbox';
+import { PrinterAlert } from '../features/tickets/PrinterAlert';
+import { useTicketPrinter } from '../features/tickets/useTicketPrinter';
 import { IdleLock } from './IdleLock';
 import { KioskControls } from './KioskControls';
 import { OfflineBanner } from './OfflineBanner';
@@ -21,8 +23,15 @@ const NAV_ICONS: Record<string, IconName> = {
   '/manage/costs': 'receipt',
   '/manage/menu': 'menu',
   '/manage/floor': 'floorPlan',
+  '/manage/tickets': 'print',
   '/manage/staff': 'staff',
 };
+
+/** Prints kitchen and bar tickets on this till; renders nothing. */
+function TicketPrinter() {
+  useTicketPrinter();
+  return null;
+}
 
 /** Up to two initials for the account mark. */
 function initials(name: string): string {
@@ -119,8 +128,10 @@ export function RootLayout() {
       </div>
       <main id="main" className="rop-main" tabIndex={-1}>
         <OfflineBanner />
+        {signedIn && <PrinterAlert />}
         <Outlet />
       </main>
+      {signedIn && <TicketPrinter />}
       {signedIn && <GuestInbox hidden={locked} />}
       {signedIn && <IdleLock onLockedChange={setLocked} />}
     </div>

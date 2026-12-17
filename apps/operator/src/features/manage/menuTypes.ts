@@ -6,6 +6,8 @@ export interface Cat {
   is_active: boolean;
   /** A key of CATEGORY_ICONS. */
   icon: string;
+  /** Where its dishes print when sent: the kitchen or the bar printer. */
+  print_station: 'kitchen' | 'bar';
 }
 export interface Item {
   id: string;

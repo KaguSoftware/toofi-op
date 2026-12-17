@@ -78,6 +78,8 @@ Today `drawer_events` stores a reason but no amount, and `expected_cash` is open
 
 ### 1.2 Kitchen tickets (L)
 
+**Built (2026-12-17), simpler than planned below:** two fixed stations (`print_station` enum `kitchen | bar`) on `menu_categories.print_station`; printers in `ticket_printers`, set by a manager in Manage → Tickets rather than in `station.json`; a deferred trigger on `orders` writes one `kitchen_tickets` row per station, so `add_items` and guest orders need no change; every signed-in desktop till claims (`app.claim_kitchen_tickets`, 15 s lease) and prints through the raster path, then calls `app.finish_kitchen_ticket`; `app.ticket_print_status` drives a warning bar on every screen after a minute; managers reprint from Manage → Tickets. Not built: void tickets, per-item station override, ticket language as a venue setting (the till's language is used, with the other language small under each line).
+
 The tab screen says "Send to kitchen" but nothing reaches the kitchen. This is the largest item.
 
 Constraint: waiter tablets run in a browser and cannot open a socket to a LAN printer. Only the Electron shell can print. So one Electron station (normally the till PC) acts as the print station, and tickets go through a durable queue so that none is lost or printed twice.

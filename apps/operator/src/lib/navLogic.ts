@@ -20,6 +20,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { to: '/manage/costs', labelKey: 'nav.costs', group: 'business' },
   { to: '/manage/menu', labelKey: 'nav.menu', group: 'setup' },
   { to: '/manage/floor', labelKey: 'nav.floorPlan', group: 'setup' },
+  { to: '/manage/tickets', labelKey: 'nav.tickets', group: 'setup' },
   { to: '/manage/staff', labelKey: 'nav.staff', group: 'setup' },
 ];
 

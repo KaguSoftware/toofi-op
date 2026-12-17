@@ -13,11 +13,13 @@ import { missingPhotoCount } from './photoLogic';
 import { ModifiersPanel, TaxPanel } from './ModifiersPanel';
 import { selectRows, useRun } from './shared';
 import type { Cat, Group, Item, Link, Mod, Tax } from './menuTypes';
+import { setCategoryStation } from '../tickets/ticketData';
+import { STATIONS, type Station } from '../tickets/ticketLogic';
 import './manage.css';
 
 async function fetchMenu() {
   const [cats, items, taxes, groups, mods, links] = await Promise.all([
-    selectRows<Cat>('menu_categories', 'id, name_en, name_ar, sort, is_active, icon', { order: 'sort' }),
+    selectRows<Cat>('menu_categories', 'id, name_en, name_ar, sort, is_active, icon, print_station', { order: 'sort' }),
     selectRows<Item>('menu_items', 'id, category_id, name_en, name_ar, price, tax_group_id, is_active, sort, photo_path, sold_out_at', { order: 'sort' }),
     selectRows<Tax>('tax_groups', 'id, name, rate_bps', { order: 'name' }),
     selectRows<Group>('modifier_groups', 'id, name_en, name_ar, min_select, max_select', { order: 'name_en' }),
@@ -79,6 +81,7 @@ function CategoriesPanel({ data }: { data: MenuData }) {
       ),
     },
     { key: 'active', header: tr('manage.menu.status'), cell: (c) => tr(c.is_active ? 'manage.active' : 'manage.inactive') },
+    { key: 'station', header: tr('tickets.menu.printsAt'), cell: (c) => tr(`tickets.station.${c.print_station}`) },
     {
       key: 'order',
       header: tr('manage.menu.order'),
@@ -134,6 +137,8 @@ function CategoryDialog({ cat, nextSort, onClose }: { cat: Cat | null; nextSort:
   const [nameEn, setEn] = useState(cat?.name_en ?? '');
   const [nameAr, setAr] = useState(cat?.name_ar ?? '');
   const [icon, setIcon] = useState(cat?.icon ?? CATEGORY_ICONS[0]);
+  // New categories print in the kitchen unless the choice says otherwise.
+  const [station, setStation] = useState<Station>(cat?.print_station ?? 'kitchen');
   const [tried, setTried] = useState(false);
   const errors = validateNames({ nameEn, nameAr });
   async function save() {
@@ -150,6 +155,7 @@ function CategoryDialog({ cat, nextSort, onClose }: { cat: Cat | null; nextSort:
       if (icon !== (cat?.icon ?? CATEGORY_ICONS[0])) {
         await appRpc('set_menu_category_icon', { p_category_id: cat?.id ?? id, p_icon: icon });
       }
+      if (station !== (cat?.print_station ?? 'kitchen')) await setCategoryStation(cat?.id ?? id, station);
       return id;
     }, 'manage.saved');
     if (r.ok) onClose();
@@ -159,6 +165,12 @@ function CategoryDialog({ cat, nextSort, onClose }: { cat: Cat | null; nextSort:
       <TextField label={tr('manage.nameEn')} value={nameEn} onChange={setEn} error={tried ? errors.nameEn : null} dir="ltr" />
       <TextField label={tr('manage.nameAr')} value={nameAr} onChange={setAr} error={tried ? errors.nameAr : null} dir="rtl" />
       <IconPicker value={icon} onChange={setIcon} />
+      <SelectField
+        label={tr('tickets.menu.printsAt')}
+        value={station}
+        onChange={(v) => setStation(v as Station)}
+        options={STATIONS.map((s) => ({ value: s, label: tr(`tickets.station.${s}`) }))}
+      />
     </EditDialog>
   );
 }

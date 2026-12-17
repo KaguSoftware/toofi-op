@@ -1,0 +1,19 @@
+/* Kitchen and bar tickets: the printer warning bar and the tickets screen. */
+.tickets-alert {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--rop-space-2) var(--rop-space-3);
+  margin-block-end: var(--rop-space-3); padding: var(--rop-space-3) var(--rop-space-4);
+  border: 1px solid var(--rop-danger-border); border-radius: var(--rop-radius); background: var(--rop-panel-danger);
+}
+.tickets-alert > .rop-icon { color: var(--rop-danger); flex: none; }
+.tickets-alert__text { flex: 1 1 16rem; display: grid; gap: var(--rop-space-1); }
+.tickets-alert__text p { margin: 0; }
+.tickets-alert__error { color: var(--rop-text-muted); font-size: var(--rop-font-sm); }
+.tickets-alert__link { text-decoration: none; }
+
+.tickets__printers { display: grid; gap: var(--rop-space-4); grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+.tickets__printer { display: grid; gap: var(--rop-space-2); align-content: start; }
+.tickets__printer h3 { margin: 0; display: flex; align-items: center; gap: var(--rop-space-2); }
+.tickets__addr { display: grid; grid-template-columns: 1fr 6.5rem; gap: var(--rop-space-2); align-items: start; }
+.tickets__addr input { direction: ltr; }
+.tickets__status { margin: 0; color: var(--rop-text-muted); font-size: var(--rop-font-sm); }
+.tickets__lines { margin: 0; padding: 0; list-style: none; font-size: var(--rop-font-sm); }

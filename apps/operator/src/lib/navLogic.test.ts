@@ -24,10 +24,10 @@ describe('navGroupsFor', () => {
     expect(shape('manager')).toEqual([
       ['service', ['/floor', '/till/shift']],
       ['business', ['/manage', '/manage/day', '/stock']],
-      ['setup', ['/manage/menu', '/manage/floor']],
+      ['setup', ['/manage/menu', '/manage/floor', '/manage/tickets']],
     ]));
   it('owner also gets costs under business', () => expect(shape('owner')[1]).toEqual(['business', ['/manage', '/manage/day', '/stock', '/manage/costs']]));
-  it('owner also gets staff under setup', () => expect(shape('owner')[2]).toEqual(['setup', ['/manage/menu', '/manage/floor', '/manage/staff']]));
+  it('owner also gets staff under setup', () => expect(shape('owner')[2]).toEqual(['setup', ['/manage/menu', '/manage/floor', '/manage/tickets', '/manage/staff']]));
   it('every link of the role appears exactly once', () =>
     expect(navGroupsFor('owner').flatMap((g) => g.items)).toEqual(navFor('owner')));
   it('nobody signed in gets no groups', () => expect(navGroupsFor(null)).toEqual([]));

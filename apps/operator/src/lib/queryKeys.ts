@@ -25,6 +25,10 @@ export const QK = {
   manage: (...parts: readonly (string | number)[]) => ['manage', ...parts] as const,
   // --- stock ---
   stock: (...parts: readonly (string | number)[]) => ['stock', ...parts] as const,
+  // --- kitchen and bar tickets: under 'till' so a new ticket's realtime signal refetches them ---
+  ticketStatus: () => ['till', 'ticketStatus'] as const,
+  ticketsRecent: () => ['till', 'tickets'] as const,
+  ticketPrinters: () => ['till', 'ticketPrinters'] as const,
   // --- guest (QR menu calls and orders) ---
   guestInbox: () => ['guest', 'inbox'] as const,
 } as const;
