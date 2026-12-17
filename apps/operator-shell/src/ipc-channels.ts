@@ -7,6 +7,8 @@ export const IPC = {
   saveStation: 'rop:save-station',
   /** invoke: render the receipt HTML and send it to the station's printer. */
   print: 'rop:print',
+  /** invoke: render a kitchen or bar ticket and send it to that station's network printer. */
+  printTicket: 'rop:print-ticket',
   /** invoke: quit to desktop (the renderer checked the manager PIN). */
   quitApp: 'rop:quit-app',
   /** invoke: leave kiosk (the renderer checked the manager PIN). */

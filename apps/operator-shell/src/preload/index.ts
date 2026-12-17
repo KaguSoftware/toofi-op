@@ -14,6 +14,7 @@ const rop: RopBridge = {
   getStation: () => ipcRenderer.sendSync(IPC.getStation) as StationInfo,
   saveStation: (req) => ipcRenderer.invoke(IPC.saveStation, req),
   print: (job) => ipcRenderer.invoke(IPC.print, job),
+  printTicket: (job) => ipcRenderer.invoke(IPC.printTicket, job),
   quitApp: () => ipcRenderer.invoke(IPC.quitApp),
   exitFullscreen: () => ipcRenderer.invoke(IPC.exitFullscreen),
 

@@ -42,6 +42,14 @@ export interface PrintJob {
   html: string;
 }
 
+/** A kitchen or bar ticket: the printer comes from the server, not station.json. */
+export interface TicketPrintJob {
+  /** The ticket as a self-contained HTML document, rendered to a bitmap in main. */
+  html: string;
+  /** Private IPv4 and TCP port of the station's 80mm network printer. */
+  printer: { host: string; port: number };
+}
+
 export interface PrintResult {
   ok: boolean;
   error?: 'no-printer' | 'not-configured' | string;
@@ -62,6 +70,8 @@ export interface RopBridge {
   /** First run only: writes station.json, then the app relaunches. */
   saveStation(req: StationSetupRequest): Promise<StationSetupResult | Rejected>;
   print(job: PrintJob): Promise<PrintResult | Rejected>;
+  /** Print a kitchen or bar ticket on the given network printer. */
+  printTicket(job: TicketPrintJob): Promise<PrintResult | Rejected>;
   /** Quit to desktop. The renderer must have verified a manager PIN first. */
   quitApp(): Promise<LeaveResult>;
   /** Drop kiosk until the next sign-in. The renderer must have verified a manager PIN first. */

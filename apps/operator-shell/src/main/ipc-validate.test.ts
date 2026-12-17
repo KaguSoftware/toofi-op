@@ -6,7 +6,26 @@ import {
   isPrivateIpv4,
   validatePrintJob,
   validateStationSetup,
+  validateTicketPrintJob,
 } from './ipc-validate';
+
+describe('validateTicketPrintJob', () => {
+  it('accepts a ticket for a LAN printer and keeps only known fields', () => {
+    expect(
+      validateTicketPrintJob({ html: '<p>x</p>', printer: { host: '192.168.1.30', port: 9100, x: 1 }, kind: 'x' }),
+    ).toEqual({ html: '<p>x</p>', printer: { host: '192.168.1.30', port: 9100 } });
+  });
+  it('refuses a public or malformed printer, a bad port and missing html', () => {
+    const job = (printer: unknown, html: unknown = 'x') => () => validateTicketPrintJob({ html, printer });
+    expect(job({ host: '8.8.8.8', port: 9100 })).toThrow(/private/);
+    expect(job({ host: 'printer.local', port: 9100 })).toThrow(IpcValidationError);
+    expect(job({ host: '10.0.0.5', port: 0 })).toThrow(/port/);
+    expect(job({ host: '10.0.0.5', port: '9100' })).toThrow(/port/);
+    expect(job(null)).toThrow(/printer/);
+    expect(job({ host: '10.0.0.5', port: 9100 }, 42)).toThrow(/html/);
+    expect(job({ host: '10.0.0.5', port: 9100 }, 'x'.repeat(MAX_PRINT_HTML_BYTES + 1))).toThrow(/exceeds/);
+  });
+});
 
 describe('validatePrintJob', () => {
   it('accepts a receipt and keeps only known fields', () => {

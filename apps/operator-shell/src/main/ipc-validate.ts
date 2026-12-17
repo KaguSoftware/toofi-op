@@ -1,4 +1,4 @@
-import type { PrintJob, StationSetupRequest } from '../bridge-types';
+import type { PrintJob, StationSetupRequest, TicketPrintJob } from '../bridge-types';
 
 /**
  * Runtime validation for everything crossing the IPC boundary. TypeScript
@@ -67,6 +67,23 @@ export function validatePrintJob(value: unknown): PrintJob {
   if (!(PRINT_KINDS as readonly string[]).includes(kind)) fail(`unknown print kind '${kind}'`);
   const html = requireString(raw.html, 'html', MAX_PRINT_HTML_BYTES);
   return { kind: kind as PrintJob['kind'], html };
+}
+
+function requirePort(value: unknown, field: string): number {
+  if (typeof value !== 'number' || !Number.isInteger(value) || value < 1 || value > 65535) {
+    fail(`${field} must be 1-65535`);
+  }
+  return value as number;
+}
+
+/** A kitchen or bar ticket and the LAN printer it goes to (from ticket_printers). */
+export function validateTicketPrintJob(value: unknown): TicketPrintJob {
+  const raw = requireObject(value, 'ticket job');
+  const html = requireString(raw.html, 'html', MAX_PRINT_HTML_BYTES);
+  const printer = requireObject(raw.printer, 'printer');
+  const host = requireString(printer.host, 'printer.host', 15);
+  if (!isPrivateIpv4(host)) fail('printer.host must be a private (LAN) IPv4 address');
+  return { html, printer: { host, port: requirePort(printer.port, 'printer.port') } };
 }
 
 /** What the first-run screen sends: an id and, optionally, the till's printer. */

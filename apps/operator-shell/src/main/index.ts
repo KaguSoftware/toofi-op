@@ -6,7 +6,13 @@ import type { LeaveResult, PrintResult } from '../bridge-types';
 import { brand, supabaseUrl } from '../brand';
 import { IPC } from '../ipc-channels';
 import { completeFirstRun } from './first-run';
-import { IpcValidationError, guardIpc, validatePrintJob, validateStationSetup } from './ipc-validate';
+import {
+  IpcValidationError,
+  guardIpc,
+  validatePrintJob,
+  validateStationSetup,
+  validateTicketPrintJob,
+} from './ipc-validate';
 import { printReceiptHtml } from './print/print-receipt';
 import { canTrade, loadStation } from './station';
 import { startUpdater, type UpdaterHandle } from './updater';
@@ -392,6 +398,48 @@ if (gotTheLock) {
             console.error('[print]', error);
             return { ok: false, error: String(error) };
           }
+        }
+      });
+
+      // Kitchen and bar tickets: the renderer claimed them from the server, which also
+      // names each station's printer. One job at a time per printer, so two tickets
+      // never interleave on one connection.
+      const printerQueues = new Map<string, Promise<unknown>>();
+      ipcMain.handle(IPC.printTicket, async (_e, job: unknown): Promise<PrintResult | { error: string }> => {
+        let validated;
+        try {
+          validated = validateTicketPrintJob(job);
+        } catch (error) {
+          if (error instanceof IpcValidationError) {
+            console.error('[ipc:printTicket]', error.message);
+            return { error: error.message };
+          }
+          throw error;
+        }
+        if (!canTrade(station)) return { ok: false, error: 'not-configured' };
+        const { html, printer } = validated;
+        const key = `${printer.host}:${printer.port}`;
+        const run = async (): Promise<PrintResult> => {
+          try {
+            await printReceiptHtml(html, printer);
+            return { ok: true };
+          } catch (error) {
+            // One retry: thermal printers drop the first connection after idling.
+            try {
+              await printReceiptHtml(html, printer);
+              return { ok: true };
+            } catch {
+              console.error('[printTicket]', error);
+              return { ok: false, error: String(error) };
+            }
+          }
+        };
+        const next = (printerQueues.get(key) ?? Promise.resolve()).then(run, run);
+        printerQueues.set(key, next);
+        try {
+          return await next;
+        } finally {
+          if (printerQueues.get(key) === next) printerQueues.delete(key);
         }
       });
 

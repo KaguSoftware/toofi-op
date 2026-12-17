@@ -3,7 +3,7 @@
 // browser there is no bridge, so getBridge() returns a no-op mock and isDesktop() is false.
 import type { RopBridge } from './bridge-types';
 
-export type { RopBridge, StationInfo, PrintJob, PrintResult, LeaveResult } from './bridge-types';
+export type { RopBridge, StationInfo, PrintJob, PrintResult, LeaveResult, TicketPrintJob } from './bridge-types';
 
 /** True inside the Electron shell. Evaluated per call: tests set window.rop. */
 export function isDesktop(): boolean {
@@ -16,6 +16,7 @@ export const browserMock: RopBridge = {
   getStation: () => ({ stationId: '', mode: 'till', configured: true, appVersion: 'browser' }),
   saveStation: async () => ({ error: 'not-in-desktop-app' }),
   print: async () => ({ error: 'not-in-desktop-app' }),
+  printTicket: async () => ({ error: 'not-in-desktop-app' }),
   quitApp: async () => ({ ok: true }),
   exitFullscreen: async () => ({ ok: true }),
   onFullscreenState: noop,
