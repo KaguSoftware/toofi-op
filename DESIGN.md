@@ -1,6 +1,6 @@
 # DESIGN.md: the Kagu Restaurant interface
 
-For anyone changing how the app looks. The direction is **charcoal, forest and terra cotta on warm cream, with Arabic geometric ornament**: Charcoal Ink (#1C1C1E) frames the app (rail and bars, header doorplates, the selected category, the ticket band, the amount-due plate, toasts) and sets the text; Deep Forest (#1E3A2F) marks seated tables and selection; Terra Cotta (#B84C2E) is the action colour; Warm Cream (#F2E9D8) is the page. Small details alternate copper (#C98A5E) and olive, and **the only greens are forest and olive**: good news (free tables, paid, day open) is olive. The zakhrafa is an eight-point-star lattice, an ornament strip under every page header, and a doorplate badge for page icons (a charcoal rounded square in a thin olive or copper double frame). The brand mark is a date-palm sprig with a terra cotta bud in a double copper frame (`BrandMark.tsx`). Depth comes from soft shadows and motion from short transform and opacity moves. `PRODUCT.md` holds the why; the palette is the owner's choice of 2026-11-22. The brand name is a placeholder (strings live in `brand.config.json`).
+For anyone changing how the app looks. The direction is **the Lilan identity: wine and burgundy on warm peach paper, with the identity's own ornament**. Burgundy (#470B16) frames the app (rail and bars, header doorplates, the ticket band, the amount-due plate, toasts); Wine (#68111E) marks seated tables and selection; Crimson (#7C1326) is the action colour; Peach (#ECC0A4) is the light accent on dark (the current nav link, the brand mark, ornament highlights); Brown (#684037) carries quiet text and the header strip; the page is warm paper (#FAF0E8) under large soft diamonds. The ornament is the identity's fleur-shaped motif, used tone-on-tone: a damask on dark bands, a staggered diagonal line of it down the rail, one motif in the corner of seated tables, and a medallion for empty states. The brand marks are the Arabic logo and the LILAN wordmark from the identity (`BrandMark.tsx`). Depth comes from soft shadows and motion from short transform and opacity moves. `PRODUCT.md` holds the why; the identity is the owner's of 2026-12-17. Token names (`terra`, `charcoal`, `copper`, `olive`) are kept from the earlier palette so no screen changes; only their values follow Lilan.
 
 ## 1. Purpose and ground rules
 
@@ -37,42 +37,42 @@ All tokens are defined once on `:root` in `packages/tokens/tokens.css`, with `co
 | Token | Value | Used by |
 |---|---|---|
 | `--rop-space-1` to `--rop-space-6` | 0.25, 0.5, 1, 1.5, 2, 3rem | gaps and padding |
-| `--rop-radius-sm`, `--rop-radius`, `--rop-radius-lg` | 0.375, 0.5, 0.75rem | pills; buttons, inputs, tiles; panels, tables on the floor, dialogs |
+| `--rop-radius-sm`, `--rop-radius`, `--rop-radius-lg`, `-xl` | 0.375, 0.625, 0.875, 1.125rem | pills; buttons, inputs, tiles; panels, tables on the floor, dialogs |
 | `--rop-target` | 3rem (48px) | minimum size of every control |
-| `--rop-font-xs` to `--rop-font-display` | 0.8125, 0.875, 1, 1.25, 1.625, 2, 2.75rem | fixed scale; the display step is only for amount due, change and pad totals |
-| `--rop-font-family` | IBM Plex Sans, IBM Plex Sans Arabic, system | everything; tabular figures are on globally |
-| `--rop-leading` | 1.5, and 1.7 under `:lang(ar)` | body line height |
-| `--rop-bg`, `--rop-raised`, `--rop-surface`, `--rop-surface-2` | Warm Cream `oklch(0.937 0.025 83)` and lighter and deeper steps | page; tiles, buttons, inputs, panels; quiet and recessed fills |
-| `--rop-border`, `--rop-border-hover`, `--rop-border-strong` | cream to sage | hairlines; hover; input boundary (3:1) |
-| `--rop-text`, `--rop-text-muted` | Charcoal Ink `oklch(0.227 0.004 286)`; sage `oklch(0.45 0.02 160)` | body; meta and hints (4.5:1 or better) |
-| `--rop-brand`, `-hover`, `-deep`, `-ink`, `-tint`, `-tint-2`, `--rop-on-brand`, `--rop-on-brand-muted`, `--rop-grad-brand` | Deep Forest `oklch(0.322 0.04 167)`; its tints lean olive-cream, never mint | seated tables, selected rows, in-basket tiles, the forest text on cream |
-| `--rop-terra`, `-ink`, `-tint`, `--rop-on-terra`, `--rop-grad-terra` | Terra Cotta `oklch(0.554 0.147 36)` | primary buttons, counts (basket, item quantity), focus ring, header tiles on business and setup screens |
-| `--rop-charcoal`, `--rop-grad-charcoal`, `--rop-on-charcoal`, `--rop-on-charcoal-muted`, `--rop-shadow-charcoal`, `--rop-grad-rail` | Charcoal Ink `oklch(0.227 0.004 286)` | the app's frame and the dark details listed above |
-| `--rop-olive`, `--rop-olive-bright`, `--rop-olive-tint`, `--rop-grad-olive` | `oklch(0.46 0.09 120)`; bright `0.72 0.1 118` on dark | half of the small details (logo leaves, service badges, current-item underlines, quantity badges, every second ornament star) and every "good" status |
-| `--rop-copper`, `--rop-copper-tint` | `oklch(0.687 0.097 55)` | ornament lines, the brand mark outline, the current nav link's underline, your own tables |
-| `--rop-zakhrafa-on-dark`, `-strip`, `-star` | inline SVG `data:` images | the star lattice on forest surfaces, the header ornament strip, the empty-state star |
-| `--rop-zakhrafa-page` | `oklch(0.885 0.032 82)` | the woven eight-fold star pattern behind every screen (`packages/tokens/zakhrafa-page.svg`, fixed on `body::before`) |
+| `--rop-font-xs` to `--rop-font-display` | 0.875, 0.9375, 1.0625, 1.3125, 1.75, 2.125, 2.875rem | fixed scale (a serif reads smaller, so each step is a little larger); the display step is only for amount due, change and pad totals |
+| `--rop-font-family` | EB Garamond, Noto Naskh Arabic, Garamond, serif | everything; lining tabular figures are on globally. The identity's Arabic face, Rawasi Display, replaces Noto Naskh Arabic once its licensed files arrive from TAQ Studio |
+| `--rop-leading` | 1.45, and 1.75 under `:lang(ar)` | body line height |
+| `--rop-bg`, `--rop-raised`, `--rop-surface`, `--rop-surface-2` | paper `#FAF0E8`, raised `#FFF9F4`, deeper steps `#F6E6DA` and `#F2DCCD` | page; tiles, buttons, inputs, panels; quiet and recessed fills |
+| `--rop-border`, `--rop-border-hover`, `--rop-border-strong` | peach to brown | hairlines; hover; input boundary (3:1) |
+| `--rop-text`, `--rop-text-muted` | deep wine `#3A0A12`; Brown `#684037` | body; meta and hints (4.5:1 or better) |
+| `--rop-brand`, `-hover`, `-deep`, `-ink`, `-tint`, `-tint-2`, `--rop-on-brand`, `--rop-on-brand-muted`, `--rop-grad-brand` | Wine `#68111E`; tints lean peach | seated tables, selected rows, in-basket tiles, the wine text on paper |
+| `--rop-terra`, `-ink`, `-tint`, `--rop-on-terra`, `--rop-grad-terra` | Crimson `#7C1326` | primary buttons, counts (basket, item quantity), focus ring, the brand block at the top of the rail |
+| `--rop-charcoal`, `--rop-grad-charcoal`, `--rop-on-charcoal`, `--rop-on-charcoal-muted`, `--rop-shadow-charcoal`, `--rop-grad-rail` | Burgundy `#470B16` | the app's frame and the dark details listed above |
+| `--rop-olive`, `--rop-olive-bright`, `--rop-olive-tint`, `--rop-grad-olive` | dark olive-grey `#443F35`; bright on dark | every "good" status (free, paid, day open) |
+| `--rop-copper`, `--rop-copper-tint` | Peach `#ECC0A4` | the brand marks, the current nav link pill, the avatar ring, the selected category underline, ornament highlights |
+| `--rop-zakhrafa-on-dark`, `-rail`, `-strip`, `-motif`, `-corner`, `-rise` | inline SVG `data:` images, all drawn from the identity's ornament | damask on the top bar, ticket band and amount-due plate; the staggered diagonal line down the rail; the strip under each page header; the empty-state medallion; the corner of seated tables; the band on the sign-in panel |
+| `--rop-zakhrafa-page`, `--rop-zakhrafa-page-size` | `#F4E2D5`; 170px | the large soft diamonds behind every screen (a conic gradient on `body::before`, no image file) |
 | `--rop-panel`, `-sunk`, `-selected`, `-danger` | raised, surface-2, brand tint and danger tint at `--rop-panel-opacity` (80%) | every surface that lies on the page: panels, tiles, forms, fields, secondary buttons, segmented tracks, notices. `--rop-grad-success` follows the same opacity |
 | `--rop-selected`, `--rop-occupied`, `--rop-ink`, `--rop-accent` | aliases of the brand tokens | older names kept so every screen follows the palette |
-| `--rop-chart` | forest `oklch(0.42 0.06 165)` | chart series |
+| `--rop-chart` | Wine | chart series |
 | `--rop-success*`, `--rop-grad-success` | aliases of olive | free, paid, in range; the payment and day-open confirmations (no other green) |
 | `--rop-warning*`, `--rop-on-warning` | amber `oklch(0.79 0.14 78)` | waiting, low, open 90 minutes or more |
-| `--rop-danger*` | crimson `oklch(0.5 0.19 15)` | void, shortage, destructive action, errors; kept apart from terra cotta by hue and by always being outlined except in a confirm dialog |
-| `--rop-shadow-sm`, `-md`, `-lg`, `-brand`, `-terra`, `-success` | forest-tinted soft shadows | resting tiles and buttons; panels and hover lift; dialogs and toasts; coloured surfaces |
-| `--rop-scrim` | forest at 50% | dialog backdrop |
+| `--rop-danger*` | brick red `#B3321A` | void, shortage, destructive action, errors; kept apart from crimson by hue and by always being outlined except in a confirm dialog |
+| `--rop-shadow-sm`, `-md`, `-lg`, `-brand`, `-terra`, `-success` | wine-tinted soft shadows | resting tiles and buttons; panels and hover lift; dialogs and toasts; coloured surfaces |
+| `--rop-scrim` | burgundy at 50% | dialog backdrop |
 | `--rop-ease`, `--rop-fast`, `--rop-base`, `--rop-slow` | ease-out quint; 150, 240, 380ms | feedback, state changes, entrances |
 | `--rop-rail`, `--rop-bar`, `--rop-tabbar`, `--rop-chrome` | 6.25rem; 4rem; 4.25rem; block space the shell takes | icon rail width; top bar height; tablet bottom bar height; full-height screens subtract `--rop-chrome` from the viewport |
 
 Rules that come with the tokens:
 
-- **Terra cotta is the action colour, used once per screen.** Only the primary action (Send, Take payment, Save, Open the day) is terra cotta. A button that only prepares that action is secondary. A disabled primary drops to a recessed `--rop-surface-2` slot.
-- **Forest is structure and selection.** The rail and bars, seated tables, selected category chips, the selected till row and the amount-due plate are forest. The current nav link is a cream pill with a copper underline. Horizontal option sets use the `.rop-segmented` track, the chosen option raised with a shadow.
-- **Ornament is copper and quiet.** The lattice sits at low opacity on forest surfaces (the rail and top bar are plain); the strip under each page header fades out at both ends. Never put ornament behind text that must be read quickly, except as a faint corner motif. The one exception is the page pattern: it stays within 0.06 lightness of the cream.
+- **Crimson (`--rop-terra`) is the action colour, used once per screen.** Only the primary action (Send, Take payment, Save, Open the day) is crimson. A button that only prepares that action is secondary. A disabled primary drops to a recessed `--rop-surface-2` slot.
+- **Wine and burgundy are structure and selection.** The rail and bars, seated tables, the selected till row and the amount-due plate are wine or burgundy. The current nav link is a peach pill with wine text. Horizontal option sets use the `.rop-segmented` track, the chosen option raised with a shadow.
+- **Ornament is tone-on-tone and quiet.** On dark surfaces it is one shade lighter than the surface; on paper the header strip is brown at reduced opacity. Never put ornament behind text that must be read quickly, except as the corner motif on seated tables. The page diamonds stay within a few lightness steps of the paper.
 - **Data never sits bare on the page.** Every table, figure, chart, form, filter and note is on a `--rop-panel*` surface, all at one opacity (`--rop-panel-opacity`, 80%). Solid: dialogs and toasts (they cover content), the rail and bars, the raised chip in a segmented track, and the dark or saturated state fills (seated tables, amount-due plate, primary buttons), where light text needs the full fill for contrast.
 - **State borders are tinted.** Banners, notices and the variance pill use the `*-tint` fill with the matching `*-border`. Danger buttons are outlined, and solid crimson only in a dialog footer where they confirm.
 - **Row actions in tables are ghost buttons** with no resting shadow.
-- **Focus:** a 3px terra cotta ring everywhere, except on forest surfaces (rail, bars, seated tables), where it turns copper so it keeps 3:1.
-- **Contrast on colour:** text on the terra cotta and forest gradients is checked at both ends of the gradient (4.5:1 or better); badges on forest use a darkening glass, never a lightening one.
+- **Focus:** a 3px crimson ring everywhere, except on dark surfaces (rail, bars, seated tables), where it turns peach so it keeps 3:1.
+- **Contrast on colour:** text on the crimson and wine gradients is checked at both ends of the gradient (4.5:1 or better); badges on dark use a darkening glass, never a lightening one.
 - **Tables** keep their natural width (`min-inline-size: max-content`) and scroll inside their panel on small screens instead of squeezing controls.
 - **Phones:** the floor drops floor-plan placement and flows tables two to a row.
 - **Depth:** tiles and buttons rest on `--rop-shadow-sm`; panels on `-md`; dialogs and toasts on `-lg`. Tappable tiles lift on hover (pointer devices only) and squeeze on press.
@@ -94,8 +94,8 @@ All in `apps/operator/src/components/`, exported from `index.ts`.
 | Component | Props | Classes | States and behaviour to preserve |
 |---|---|---|---|
 | `Button` | `variant` (`primary`, `secondary` default, `danger`), `busy`, native button props | `rop-btn rop-btn--{variant}` | `busy` sets `aria-busy="true"`, drops `onClick` and shows a spinner. `disabled` renders at 0.45 opacity, `not-allowed`; a disabled primary is a recessed slot instead. Default `type="button"`. Min 3rem square. Toggles use `aria-pressed` and stay `secondary`: never switch the variant to `primary` to show a pressed state. |
-| `Icon` | `name` (`IconName`), `size?` (24) | `rop-icon`, `data-mirror` | The one icon set: inline SVG, 24px grid, 1.75 stroke, `currentColor`, `aria-hidden`. The control around it carries the name. Directional icons (back, forward, sign out, send) mirror under `dir="rtl"`. Add icons to `PATHS` in `Icon.tsx`; never add an icon font or a second set. |
-| `PageHeader` | `title`, `meta?`, `actions?`, `lead?`, `children?`, `className?`, `icon?`, `tone?` (`brand` olive doorplate, `accent` copper doorplate) | `rop-page-head`, `__row`, `__title`, `__meta`, `__actions` | The top of every screen: the `h1`, one quiet status line (counts, shift or day status, who), the screen's own actions at the inline end, a `lead` such as a back link, and a sub-navigation row as `children`. |
+| `Icon` | `name` (`IconName`), `size?` (24) | `rop-icon`, `data-mirror` | The one icon set: inline SVG, 24px grid, 1.5 stroke (a fine line to sit with the serif), `currentColor`, `aria-hidden`. The control around it carries the name. Directional icons (back, forward, sign out, send) mirror under `dir="rtl"`. Add icons to `PATHS` in `Icon.tsx`; never add an icon font or a second set. |
+| `PageHeader` | `title`, `meta?`, `actions?`, `lead?`, `children?`, `className?`, `icon?`, `tone?` (`brand` burgundy doorplate, `accent` crimson doorplate) | `rop-page-head`, `__row`, `__title`, `__meta`, `__actions` | The top of every screen: the `h1`, one quiet status line (counts, shift or day status, who), the screen's own actions at the inline end, a `lead` such as a back link, and a sub-navigation row as `children`. |
 | Badges and dots | markup only | `rop-badge[data-tone=success\|warning\|danger\|ink]`, `rop-dot` | Small status labels. The text always states the status; the tone only supports it. |
 | Ghost and icon buttons | `className` on `Button` | `rop-btn--ghost`, `rop-btn--icon` | Ghost: no box until hovered. Icon: square, no padding; always give it an `aria-label`. |
 | `.rop-segmented` | class on a `role="group"`, `role="tablist"` or `nav` wrapper | `rop-segmented` | Children are `.rop-btn` (with `aria-pressed` or `aria-selected`) or links (with `aria-current="page"`). Do not give the wrapper its own `display` or `gap` in feature CSS. |
@@ -204,7 +204,7 @@ What the screens do (AR is the same CSS mirrored by `dir`, not separate styles):
 `apps/operator/index.html` (filled by the Vite plugin) sets: `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src <supabase>`.
 
 - **No Google Fonts, CDN fonts, external stylesheets or external scripts.** Bundle fonts locally (`@font-face` with files in the build, or `data:`).
-- The fonts are IBM Plex Sans and IBM Plex Sans Arabic from the `@fontsource` packages, imported at the top of `main.tsx` and emitted into the build as local `woff2` files (weights 400, 500, 600; about 205 KB in total; `font-display: swap`).
+- The fonts are EB Garamond and Noto Naskh Arabic from the `@fontsource` packages, imported through `@rop/tokens/fonts.css` and emitted into the build as local `woff2` files (weights 400, 500, 600, 700; `font-display: swap`). Rawasi Display, the identity's Arabic face, is commercial: add its licensed files to `packages/tokens` and put it first for Arabic when TAQ Studio supplies them.
 - Images must be same-origin or `data:`.
 
 ### Performance (low-end Android tablets for waiters)
@@ -246,16 +246,17 @@ Decided on 2026-11-21 (reasoning in `docs/DESIGN-RESEARCH.md`):
 
 | Question | Decision |
 |---|---|
-| Brand | "Kagu Restaurant" as a placeholder, set as plain text in the rail and bar. Logo and bilingual wordmark are still open. |
+| Brand | Lilan (ليلان). `brand.config.json` keeps `productName` "Kagu Restaurant" because the installed app's settings folder and installer depend on it; `displayName` "Lilan" is what the window title, rail, menu site and dialogs show. The rail and bar show the Arabic logo and the LILAN wordmark; the app icon is the Arabic logo in peach on burgundy. |
 | Dark mode | Light first. Dark later, as a per-device setting with a second token set. |
 | Floor-plan visual style | Keep the grid placed by `grid_x` and `grid_y`. Status by fill, label and time, not a drawn map. |
 | Chart palette | One series in forest; red and amber only for values out of range. Categorical and sequential palettes are open until analytics v2 needs them. |
 | Density: till vs tablets | Same components; the till uses side-by-side panes, waiter screens use larger tiles. No density token yet. |
 | Status colours | Success, warning, danger and information, each with a tint. |
-| Typography | IBM Plex Sans with IBM Plex Sans Arabic, fixed scale, tabular figures, Western digits in both languages. |
+| Typography | EB Garamond with Noto Naskh Arabic (Rawasi Display once licensed), fixed scale, lining tabular figures, Western digits in both languages. |
 | Navigation | An icon rail for roles with several destinations (a bottom tab bar under 64rem), one top bar for waiters. Every screen starts with `PageHeader`. |
 | Visual weight (quieter pass, 2026-11-21) | Ink only for the one primary action; selection by tint and weight; raised paper on a slightly deeper page; tinted state borders; softer chart blue; labels and table headers at weight 500. |
-| Colour, ornament and motion (2026-11-22) | The owner's palette (forest, terra cotta, charcoal, cream) with copper zakhrafa; soft forest-tinted depth; entrances, cascades, pops and a payment checkmark. Supersedes the quieter pass. |
+| Colour, ornament and motion (2026-11-22) | The owner's palette (forest, terra cotta, charcoal, cream) with copper zakhrafa; soft depth; entrances, cascades, pops and a payment checkmark. Its colours and ornament are superseded by the Lilan identity; the motion stays. |
+| Lilan identity (2026-12-17) | The restaurant's real identity: burgundy, wine, crimson and peach on warm paper, EB Garamond, the identity's ornament tone-on-tone (damask bands, staggered rail line, seated-table corner, medallion), large page diamonds, the Arabic logo and LILAN wordmark. Token names kept, values replaced. |
 | Motion and feedback | 150 to 380ms ease-out; a spinner inside busy buttons and beside loading text; reduced motion respected. |
 | Responsive breakpoints | 48, 56, 64, 72 and 80rem, listed in section 5. |
 
@@ -281,7 +282,7 @@ Still open:
 
 The diner's phone, not the staff app. Everything above about the staff app (rail, kit, light only) does not apply here; the tokens do. The look was chosen by the owner on 2026-11-26 ("white rows with green ornament"); the measurements, colours and states are in `.scratch/qr-menu/design.md`, and this section is the summary a designer needs. Screenshots: `docs/screenshots/guest/` (`menu-*`, `menu-with-order-*`, `order-*`, `call-*`, in `light`, `dark`, `ar-light` and `ar-dark`). `pnpm e2e` regenerates them.
 
-**Tokens.** `@rop/tokens` holds every `--rop-*` value. The staff app imports `tokens.css` and `fonts.css`; the guest site also imports `guest.css`, which adds the dish row card, the row ornament green and its opacity, the charcoal border, and the **dark set** under `prefers-color-scheme: dark` (page `#18181A` family, converted to OKLCH like the rest). The guest site follows the phone's light or dark setting and has no switch. The staff app stays light only. No raw hex in guest CSS or TSX.
+**Tokens.** `@rop/tokens` holds every `--rop-*` value. The staff app imports `tokens.css` and `fonts.css`; the guest site also imports `guest.css`, which adds the dish row card, the row ornament green and its opacity, the charcoal border, and the **dark set** under `prefers-color-scheme: dark` (a deep burgundy page `#22090D` family, converted to OKLCH like the rest). The guest site follows the phone's light or dark setting and has no switch. The staff app stays light only. No raw hex in guest CSS or TSX.
 
 **Language.** Arabic unless the phone asks for English or the guest chose (`rop-locale` cookie, one button in the top bar). Layout mirrors by logical properties. Western digits in both languages; prices are plain numbers in the rows and carry the currency only in the order total.
 
