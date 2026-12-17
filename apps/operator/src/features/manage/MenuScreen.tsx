@@ -18,7 +18,7 @@ import './manage.css';
 async function fetchMenu() {
   const [cats, items, taxes, groups, mods, links] = await Promise.all([
     selectRows<Cat>('menu_categories', 'id, name_en, name_ar, sort, is_active, icon', { order: 'sort' }),
-    selectRows<Item>('menu_items', 'id, category_id, name_en, name_ar, price, tax_group_id, is_active, sort, photo_path', { order: 'sort' }),
+    selectRows<Item>('menu_items', 'id, category_id, name_en, name_ar, price, tax_group_id, is_active, sort, photo_path, sold_out_at', { order: 'sort' }),
     selectRows<Tax>('tax_groups', 'id, name, rate_bps', { order: 'name' }),
     selectRows<Group>('modifier_groups', 'id, name_en, name_ar, min_select, max_select', { order: 'name_en' }),
     selectRows<Mod>('modifiers', 'id, group_id, name_en, name_ar, price_delta, is_active', { order: 'name_en' }),
@@ -200,7 +200,11 @@ function ItemsPanel({ data }: { data: MenuData }) {
     { key: 'name', header: tr('manage.menu.name'), cell: (i) => nameOf(i) },
     { key: 'cat', header: tr('manage.menu.category'), cell: (i) => catName.get(i.category_id) ?? '' },
     { key: 'price', header: tr('manage.menu.price'), align: 'end', cell: (i) => <Money amount={i.price} /> },
-    { key: 'active', header: tr('manage.menu.status'), cell: (i) => tr(i.is_active ? 'manage.active' : 'manage.inactive') },
+    {
+      key: 'active',
+      header: tr('manage.menu.status'),
+      cell: (i) => tr(!i.is_active ? 'manage.inactive' : i.sold_out_at ? 'manage.menu.soldOut' : 'manage.active'),
+    },
     {
       key: 'order',
       header: tr('manage.menu.order'),
@@ -224,6 +228,14 @@ function ItemsPanel({ data }: { data: MenuData }) {
             busy={busy}
             onToggle={() => void run(() => appRpc('set_menu_item_active', { p_id: i.id, p_active: !i.is_active }))}
           />
+          {i.is_active && (
+            <Button
+              busy={busy}
+              onClick={() => void run(() => appRpc('set_menu_item_sold_out', { p_item_id: i.id, p_sold_out: !i.sold_out_at }))}
+            >
+              {tr(i.sold_out_at ? 'manage.menu.backInStock' : 'manage.menu.markSoldOut')}
+            </Button>
+          )}
         </span>
       ),
     },

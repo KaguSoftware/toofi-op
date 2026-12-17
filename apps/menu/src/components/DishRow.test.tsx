@@ -41,6 +41,16 @@ describe('DishRow', () => {
     expect(screen.queryAllByRole('button')).toHaveLength(0);
     expect(screen.getByText('Hummus')).toBeTruthy();
   });
+  it('sold out: says so in place of the price, with no plus; a minus stays for any already in the order', () => {
+    row({ soldOut: true });
+    expect(screen.getByText('Sold out')).toBeTruthy();
+    expect(screen.queryByText('4,000')).toBeNull();
+    expect(screen.queryAllByRole('button')).toHaveLength(0);
+    cleanup();
+    row({ soldOut: true, qty: 1 });
+    expect(screen.getAllByRole('button')).toHaveLength(1);
+    expect(screen.getByRole('button', { name: 'Remove one Hummus' })).toBeTruthy();
+  });
   it('keeps the same ornament whether or not the dish is in the order', () => {
     const { container, rerender } = row();
     expect(container.querySelectorAll('.row__orn svg')).toHaveLength(1);

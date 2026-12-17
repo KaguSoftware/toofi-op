@@ -2,7 +2,7 @@
  * `app.guest_menu()` read defensively into the shape the guest UI renders, with photo URLs
  * built here on the server. Shape (spec.md, plus ticket 02's `icon` and `photo_path`):
  * {venue: {name}, categories: [{id, name_en, name_ar, sort, icon, items: [{id, name_en, name_ar,
- * price, sort, photo_path, modifier_groups: [{id, name_en, name_ar, min_select, max_select,
+ * price, sort, photo_path, sold_out, modifier_groups: [{id, name_en, name_ar, min_select, max_select,
  * modifiers: [{id, name_en, name_ar, price_delta}]}]}]}]}
  */
 import { PHOTO_BUCKET_PATH } from './securityLogic';
@@ -30,6 +30,8 @@ export interface GuestItem {
   /** Display only: a mirror of the menu. The server prices every order itself. */
   price: number;
   photoUrl: string | null;
+  /** Marked sold out by a manager: shown, but it can't be ordered. */
+  soldOut: boolean;
   modifierGroups: GuestModifierGroup[];
 }
 
@@ -86,6 +88,7 @@ export function parseGuestMenu(data: unknown, supabaseUrl: string): GuestMenu | 
         nameAr: str(i.name_ar),
         price: int(i.price),
         photoUrl: photoUrl(supabaseUrl, i.photo_path),
+        soldOut: i.sold_out === true,
         modifierGroups: rows(i.modifier_groups).map((g) => ({
           id: str(g.id),
           nameEn: str(g.name_en),

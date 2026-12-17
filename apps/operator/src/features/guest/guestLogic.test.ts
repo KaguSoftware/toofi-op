@@ -147,7 +147,7 @@ describe('nextChime (the re-chime rule)', () => {
 
 describe('acceptFailure', () => {
   it('reads a menu change as "a dish is no longer available"', () => {
-    for (const code of ['ITEM_NOT_AVAILABLE', 'MODIFIER_NOT_ALLOWED', 'MODIFIER_SELECTION_INVALID', 'INVALID_PRICE']) {
+    for (const code of ['ITEM_NOT_AVAILABLE', 'ITEM_SOLD_OUT', 'MODIFIER_NOT_ALLOWED', 'MODIFIER_SELECTION_INVALID', 'INVALID_PRICE']) {
       expect(acceptFailure(code)).toBe('menu');
     }
   });

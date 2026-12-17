@@ -18,7 +18,7 @@ vi.mock('./photoUpload', () => ({
 import { ItemPhoto } from './ItemPhoto';
 import type { Item } from './menuTypes';
 
-const base: Item = { id: 'i1', category_id: 'c', name_en: 'Hummus', name_ar: 'حمص', price: 5000, tax_group_id: 't', is_active: true, sort: 1, photo_path: null };
+const base: Item = { id: 'i1', category_id: 'c', name_en: 'Hummus', name_ar: 'حمص', price: 5000, tax_group_id: 't', is_active: true, sort: 1, photo_path: null, sold_out_at: null };
 
 function setup(item: Item) {
   render(

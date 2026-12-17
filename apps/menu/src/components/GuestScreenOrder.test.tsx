@@ -44,9 +44,9 @@ const extras: GroupView = {
     { id: 'pickle', name: 'Pickle', delta: 0, deltaText: '' },
   ],
 };
-const KEBAB = { id: 'kebab', name: 'Lamb Kebab', price: '15,000', unitPrice: 15000, photoUrl: null, groups: [side, extras] };
-const HUMMUS = { id: 'hummus', name: 'Hummus', price: '4,000', unitPrice: 4000, photoUrl: 'https://img.example/h.webp', groups: [] };
-const TABBOULEH = { id: 'tabbouleh', name: 'Tabbouleh', price: '5,000', unitPrice: 5000, photoUrl: null, groups: [] };
+const KEBAB = { id: 'kebab', name: 'Lamb Kebab', price: '15,000', unitPrice: 15000, photoUrl: null, soldOut: false, groups: [side, extras] };
+const HUMMUS = { id: 'hummus', name: 'Hummus', price: '4,000', unitPrice: 4000, photoUrl: 'https://img.example/h.webp', soldOut: false, groups: [] };
+const TABBOULEH = { id: 'tabbouleh', name: 'Tabbouleh', price: '5,000', unitPrice: 5000, photoUrl: null, soldOut: false, groups: [] };
 const MENU: MenuView = {
   venueName: 'Kagu Restaurant',
   sections: [

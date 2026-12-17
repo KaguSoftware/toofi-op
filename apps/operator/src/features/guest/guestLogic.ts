@@ -131,7 +131,7 @@ export function nextChime(
   return { chime, next: { seen, lastChimeMs: chime ? nowMs : prev.lastChimeMs } };
 }
 
-const MENU_CHANGED = new Set(['ITEM_NOT_AVAILABLE', 'MODIFIER_NOT_ALLOWED', 'MODIFIER_SELECTION_INVALID', 'INVALID_PRICE']);
+const MENU_CHANGED = new Set(['ITEM_NOT_AVAILABLE', 'ITEM_SOLD_OUT', 'MODIFIER_NOT_ALLOWED', 'MODIFIER_SELECTION_INVALID', 'INVALID_PRICE']);
 const GONE = new Set(['GUEST_ORDER_NOT_PENDING', 'GUEST_ORDER_EXPIRED', 'GUEST_ORDER_NOT_FOUND']);
 
 /**

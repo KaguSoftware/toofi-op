@@ -11,8 +11,8 @@ const menu: GuestMenu = {
       nameAr: 'مقبلات',
       icon: 'mezze',
       items: [
-        { id: 'i1', nameEn: 'Hummus', nameAr: 'حمص', price: 4000, photoUrl: 'https://x/p.webp', modifierGroups: [] },
-        { id: 'i2', nameEn: 'Tabbouleh', nameAr: '', price: 25000, photoUrl: null, modifierGroups: [] },
+        { id: 'i1', nameEn: 'Hummus', nameAr: 'حمص', price: 4000, photoUrl: 'https://x/p.webp', soldOut: false, modifierGroups: [] },
+        { id: 'i2', nameEn: 'Tabbouleh', nameAr: '', price: 25000, photoUrl: null, soldOut: false, modifierGroups: [] },
       ],
     },
   ],
@@ -22,7 +22,7 @@ describe('toMenuView', () => {
   it('picks the guest language, and shows a plain number with a thousands separator', () => {
     const en = toMenuView(menu, 'en');
     expect(en.sections[0]?.name).toBe('Mezze');
-    expect(en.sections[0]?.items[0]).toEqual({ id: 'i1', name: 'Hummus', price: '4,000', unitPrice: 4000, photoUrl: 'https://x/p.webp', groups: [] });
+    expect(en.sections[0]?.items[0]).toEqual({ id: 'i1', name: 'Hummus', price: '4,000', unitPrice: 4000, photoUrl: 'https://x/p.webp', soldOut: false, groups: [] });
     const ar = toMenuView(menu, 'ar');
     expect(ar.sections[0]?.name).toBe('مقبلات');
     expect(ar.sections[0]?.items[0]?.name).toBe('حمص');
@@ -52,6 +52,7 @@ describe('toMenuView', () => {
               nameAr: 'كباب',
               price: 15000,
               photoUrl: null,
+              soldOut: false,
               modifierGroups: [
                 {
                   id: 'g1',

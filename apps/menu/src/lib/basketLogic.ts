@@ -131,8 +131,11 @@ export function indexMenu(menu: MenuView | null): MenuIndex {
   return map;
 }
 
-/** `unavailable`: the dish left the menu. `options`: a choice is gone or no longer fits its group. */
-export type LineProblem = 'unavailable' | 'options' | null;
+/**
+ * `unavailable`: the dish left the menu. `soldOut`: it is on the menu but sold out for now.
+ * `options`: a choice is gone or no longer fits its group.
+ */
+export type LineProblem = 'unavailable' | 'soldOut' | 'options' | null;
 
 export interface LineView {
   id: string;
@@ -177,8 +180,8 @@ export function resolveLines(lines: readonly BasketLine[], index: MenuIndex): Li
       icon,
       optionNames: chosen.map((o) => o.name),
       unitPrice,
-      lineTotal: ok ? unitPrice * l.qty : 0,
-      problem: ok ? null : 'options',
+      lineTotal: ok && !dish.soldOut ? unitPrice * l.qty : 0,
+      problem: dish.soldOut ? 'soldOut' : ok ? null : 'options',
     };
   });
 }

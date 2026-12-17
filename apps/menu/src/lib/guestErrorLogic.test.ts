@@ -16,6 +16,7 @@ describe('guestResultOf', () => {
     ['ITEMS_REQUIRED', 'limit'],
     ['TOO_MANY_REQUESTS', 'limit'],
     ['ITEM_NOT_AVAILABLE', 'stale-menu'],
+    ['ITEM_SOLD_OUT', 'stale-menu'],
     ['MODIFIER_NOT_ALLOWED', 'stale-menu'],
     ['MODIFIER_SELECTION_INVALID', 'stale-menu'],
     ['INVALID_PRICE', 'stale-menu'],

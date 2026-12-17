@@ -64,6 +64,8 @@ interface MenuItem {
   name_en: string;
   name_ar: string;
   price: number;
+  /** Set while a manager has marked the dish sold out; the item stays on screen, greyed. */
+  sold_out_at: string | null;
   menu_item_modifier_groups: RawItemGroup[];
 }
 
@@ -106,7 +108,7 @@ async function fetchMenu(): Promise<{ categories: Category[]; items: MenuItem[] 
   const items = await supabase
     .from('menu_items')
     .select(
-      'id, category_id, name_en, name_ar, price, menu_item_modifier_groups(modifier_groups(id, name_en, name_ar, min_select, max_select, modifiers(id, name_en, name_ar, price_delta, is_active)))',
+      'id, category_id, name_en, name_ar, price, sold_out_at, menu_item_modifier_groups(modifier_groups(id, name_en, name_ar, min_select, max_select, modifiers(id, name_en, name_ar, price_delta, is_active)))',
     )
     .eq('is_active', true)
     .order('sort');
@@ -401,17 +403,19 @@ function TabView({ tabId }: { tabId: string }) {
           <div className="tab__items rop-cascade" role="tabpanel" key={currentCategory?.id}>
             {items.map((i) => {
               const qty = inBasket.get(i.id) ?? 0;
+              const soldOut = i.sold_out_at !== null;
               return (
                 <button
                   key={i.id}
                   type="button"
                   className="tab__item"
                   data-in-basket={qty > 0 ? 'true' : undefined}
-                  disabled={sendCheck !== null}
+                  data-sold-out={soldOut ? 'true' : undefined}
+                  disabled={sendCheck !== null || soldOut}
                   onClick={() => pickItem(i)}
                 >
                   <span className="tab__item-name">{localName(locale, i)}</span>
-                  <Money amount={i.price} />
+                  {soldOut ? <span className="tab__item-sold-out">{tr('tab.soldOut')}</span> : <Money amount={i.price} />}
                   {qty > 0 && (
                     <span key={qty} className="tab__item-qty" aria-label={`${tr('tab.qty')}: ${qty}`}>
                       {qty}

@@ -53,7 +53,7 @@ export function OrderSheet({ copy, locale, tableLabel, lines, totals, note, send
               <div className="line__text">
                 <span className="line__name">{line.name || copy.order.line.unavailable}</span>
                 {line.optionNames.length > 0 && <span className="line__options">{line.optionNames.join(' · ')}</span>}
-                {line.problem && <span className="line__problem">{line.problem === 'unavailable' ? copy.order.line.unavailable : copy.order.line.options}</span>}
+                {line.problem && <span className="line__problem">{copy.order.line[line.problem]}</span>}
               </div>
               {line.problem ? (
                 <button type="button" className="line__remove" disabled={sending} aria-label={fill(copy.order.line.removeLabel, { name: line.name })} onClick={() => onRemove(line.id)}>

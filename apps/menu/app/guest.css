@@ -99,6 +99,8 @@
 .row__text { position: relative; flex: 1; min-inline-size: 0; display: flex; flex-direction: column; gap: 2px; }
 .row__name { font-size: var(--rop-font); font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
 .row__price { font-size: 0.9375rem; font-weight: 500; }
+.row[data-sold-out='true'] .row__photo { opacity: 0.55; }
+.row__sold-out { font-size: var(--rop-font-sm); font-weight: 600; color: var(--rop-danger); }
 .row__controls { position: relative; flex: none; display: flex; align-items: center; gap: 2px; }
 .row__qty { flex: none; min-inline-size: 1.5rem; text-align: center; font-size: var(--rop-font); font-weight: 600; color: var(--rop-olive); }
 

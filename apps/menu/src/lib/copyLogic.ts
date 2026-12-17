@@ -24,7 +24,7 @@ export function guestCopy(locale: Locale) {
       orderEmpty: tr('guest.bar.orderEmpty'),
       callAgain: tr('guest.bar.callAgain'),
     },
-    item: { add: tr('guest.item.add'), remove: tr('guest.item.remove') },
+    item: { add: tr('guest.item.add'), remove: tr('guest.item.remove'), soldOut: tr('guest.item.soldOut') },
     notice: { scanAgain: tr('guest.notice.scanAgain'), closed: tr('guest.notice.closed') },
     strip: { callWaiting: tr('guest.strip.callWaiting'), callAnswered: tr('guest.strip.callAnswered') },
     call: {
@@ -67,6 +67,7 @@ export function guestCopy(locale: Locale) {
       fix: tr('guest.order.fix'),
       line: {
         unavailable: tr('guest.order.line.unavailable'),
+        soldOut: tr('guest.order.line.soldOut'),
         options: tr('guest.order.line.options'),
         remove: tr('guest.order.line.remove'),
         removeLabel: tr('guest.order.line.removeLabel'),

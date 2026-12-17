@@ -478,6 +478,12 @@ export const ERROR_CODE_KEYS = {
     en: 'A delivery needs a phone number and an address.',
     ar: 'التوصيل يحتاج إلى رقم هاتف وعنوان.',
   },
+
+  // --- owner controls: sold out, comps, bill printed (20261217213000+) ---
+  ITEM_SOLD_OUT: {
+    en: 'An item is sold out today. Take it off the order and try again.',
+    ar: 'أحد الأصناف نفد اليوم. احذفه من الطلب وحاول مرة أخرى.',
+  },
 } as const satisfies Record<string, ErrorText>;
 
 export type ErrorCode = keyof typeof ERROR_CODE_KEYS;

@@ -27,6 +27,7 @@ export interface DishView {
   /** The same price as a number, for the basket's mirrored totals. */
   unitPrice: number;
   photoUrl: string | null;
+  soldOut: boolean;
   /** Empty for a dish with nothing to choose. */
   groups: GroupView[];
 }
@@ -61,6 +62,7 @@ export function toMenuView(menu: GuestMenu, locale: Locale): MenuView {
         price: formatNumber(i.price, locale),
         unitPrice: i.price,
         photoUrl: i.photoUrl,
+        soldOut: i.soldOut,
         groups: i.modifierGroups.map((g) => ({
           id: g.id,
           name: pick(locale, g.nameEn, g.nameAr),

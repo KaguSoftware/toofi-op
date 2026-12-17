@@ -371,6 +371,7 @@ export function GuestScreen({ copy, locale, venueName, menuState, menu, initialS
                       icon={section.icon}
                       qty={quantities[item.id] ?? 0}
                       hasOptions={item.groups.length > 0}
+                      soldOut={item.soldOut}
                       readOnly={ordersOff}
                       onAdd={addDish}
                       onRemove={removeDish}

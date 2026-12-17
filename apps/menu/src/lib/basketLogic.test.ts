@@ -56,8 +56,8 @@ const MENU: MenuView = {
       name: 'Mezze',
       icon: 'mezze',
       items: [
-        { id: 'hummus', name: 'Hummus', price: '4,000', unitPrice: 4000, photoUrl: 'https://x/h.webp', groups: [] },
-        { id: 'kebab', name: 'Kebab', price: '15,000', unitPrice: 15000, photoUrl: null, groups: [side, extras] },
+        { id: 'hummus', name: 'Hummus', price: '4,000', unitPrice: 4000, photoUrl: 'https://x/h.webp', soldOut: false, groups: [] },
+        { id: 'kebab', name: 'Kebab', price: '15,000', unitPrice: 15000, photoUrl: null, soldOut: false, groups: [side, extras] },
       ],
     },
   ],
@@ -184,6 +184,15 @@ describe('resolveLines and totalsOf', () => {
   });
   it('marks a dish that is no longer on the menu', () => {
     expect(resolveLines([line('gone', 1)], index)[0]).toMatchObject({ problem: 'unavailable', lineTotal: 0 });
+  });
+  it('marks a dish that is still on the menu but sold out, and keeps it out of the total', () => {
+    const soldOut = indexMenu({
+      ...MENU,
+      sections: MENU.sections.map((s) => ({ ...s, items: s.items.map((d) => (d.id === 'hummus' ? { ...d, soldOut: true } : d)) })),
+    });
+    const views = resolveLines([line('hummus', 2)], soldOut);
+    expect(views[0]).toMatchObject({ name: 'Hummus', problem: 'soldOut', lineTotal: 0 });
+    expect(totalsOf(views).canSend).toBe(false);
   });
   it('marks a line whose option is gone, or whose choices no longer fit the groups', () => {
     expect(resolveLines([line('kebab', 1, ['rice', 'old'])], index)[0]?.problem).toBe('options');

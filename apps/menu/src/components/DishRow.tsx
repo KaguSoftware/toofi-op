@@ -21,17 +21,19 @@ interface Props {
   hasOptions?: boolean;
   /** Ordering is switched off: the row is only a menu entry, with no controls. */
   readOnly?: boolean;
+  /** Sold out for now: the row says so in place of the plus button (a minus stays for any already in the order). */
+  soldOut?: boolean;
   onAdd?: (id: string) => void;
   onRemove?: (id: string) => void;
 }
 
 /** A solid card: photo (or the no-photo tile), name, price, the fixed ornament, the controls at the inline end. */
 // memo: the screen re-renders every second while a countdown shows; the rows must not.
-export const DishRow = memo(function DishRow({ copy, id, name, price, photoUrl, icon, qty = 0, hasOptions = false, readOnly = false, onAdd, onRemove }: Props) {
+export const DishRow = memo(function DishRow({ copy, id, name, price, photoUrl, icon, qty = 0, hasOptions = false, readOnly = false, soldOut = false, onAdd, onRemove }: Props) {
   const [photoFailed, setPhotoFailed] = useState(false);
   const inOrder = qty > 0;
   return (
-    <li className="row">
+    <li className="row" data-sold-out={soldOut ? 'true' : undefined}>
       <div className="row__orn" aria-hidden="true">
         <RowOrnament />
       </div>
@@ -46,7 +48,7 @@ export const DishRow = memo(function DishRow({ copy, id, name, price, photoUrl, 
       )}
       <div className="row__text">
         <span className="row__name">{name}</span>
-        <bdi className="row__price">{price}</bdi>
+        {soldOut ? <span className="row__sold-out">{copy.item.soldOut}</span> : <bdi className="row__price">{price}</bdi>}
       </div>
       {!readOnly && (
         <div className="row__controls">
@@ -58,15 +60,17 @@ export const DishRow = memo(function DishRow({ copy, id, name, price, photoUrl, 
               <bdi className="row__qty">{qty}</bdi>
             </>
           )}
-          <button
-            type="button"
-            className={inOrder ? 'round round--plus round--filled' : 'round round--plus'}
-            aria-label={fill(hasOptions ? copy.order.options.choose : copy.item.add, { name })}
-            aria-haspopup={hasOptions ? 'dialog' : undefined}
-            onClick={() => onAdd?.(id)}
-          >
-            <Icon name="plus" size={20} />
-          </button>
+          {!soldOut && (
+            <button
+              type="button"
+              className={inOrder ? 'round round--plus round--filled' : 'round round--plus'}
+              aria-label={fill(hasOptions ? copy.order.options.choose : copy.item.add, { name })}
+              aria-haspopup={hasOptions ? 'dialog' : undefined}
+              onClick={() => onAdd?.(id)}
+            >
+              <Icon name="plus" size={20} />
+            </button>
+          )}
         </div>
       )}
     </li>

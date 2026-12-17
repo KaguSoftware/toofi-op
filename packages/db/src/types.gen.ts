@@ -350,6 +350,9 @@ export type Database = {
 "set_menu_item_photo":
 { Args: { "p_item_id": string,"p_photo_path": string }; Returns: Json
                            },
+"set_menu_item_sold_out":
+{ Args: { "p_item_id": string,"p_sold_out": boolean }; Returns: Json
+                           },
 "set_modifier_active":
 { Args: { "p_active": boolean,"p_id": string }; Returns: undefined
                            },
@@ -867,14 +870,14 @@ isOneToOne: false
                   ]
                 },"menu_items": {
                   Row: {
-                    "category_id": string,"created_at": string,"id": string,"is_active": boolean,"name_ar": string,"name_en": string,"photo_path": string | null,"price": number,"sort": number,"tax_group_id": string,"venue_id": string
+                    "category_id": string,"created_at": string,"id": string,"is_active": boolean,"name_ar": string,"name_en": string,"photo_path": string | null,"price": number,"sold_out_at": string | null,"sold_out_by": string | null,"sort": number,"tax_group_id": string,"venue_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "category_id": string,"created_at"?: string,"id"?: string,"is_active"?: boolean,"name_ar": string,"name_en": string,"photo_path"?: string | null,"price": number,"sort"?: number,"tax_group_id": string,"venue_id"?: string
+                    "category_id": string,"created_at"?: string,"id"?: string,"is_active"?: boolean,"name_ar": string,"name_en": string,"photo_path"?: string | null,"price": number,"sold_out_at"?: string | null,"sold_out_by"?: string | null,"sort"?: number,"tax_group_id": string,"venue_id"?: string
                   }
                   Update: {
-                    "category_id"?: string,"created_at"?: string,"id"?: string,"is_active"?: boolean,"name_ar"?: string,"name_en"?: string,"photo_path"?: string | null,"price"?: number,"sort"?: number,"tax_group_id"?: string,"venue_id"?: string
+                    "category_id"?: string,"created_at"?: string,"id"?: string,"is_active"?: boolean,"name_ar"?: string,"name_en"?: string,"photo_path"?: string | null,"price"?: number,"sold_out_at"?: string | null,"sold_out_by"?: string | null,"sort"?: number,"tax_group_id"?: string,"venue_id"?: string
                   }
                   Relationships: [
                     {
@@ -882,6 +885,12 @@ isOneToOne: false
       columns: ["category_id"]
 isOneToOne: false
       referencedRelation: "menu_categories"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "menu_items_sold_out_by_fkey"
+      columns: ["sold_out_by"]
+isOneToOne: false
+      referencedRelation: "staff"
       referencedColumns: ["id"]
     },{
       foreignKeyName: "menu_items_tax_group_id_fkey"

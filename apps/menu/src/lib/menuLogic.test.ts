@@ -50,6 +50,17 @@ describe('parseGuestMenu', () => {
     expect(JSON.stringify(parseGuestMenu(raw, URL_))).not.toContain('9000');
   });
 
+  it('reads the sold-out flag, and treats anything but true as on sale', () => {
+    const cat = raw.categories[0]!;
+    const [first, ...rest] = cat.items;
+    const marked = { ...raw, categories: [{ ...cat, items: [{ ...first!, sold_out: true }, ...rest] }] };
+    const items = parseGuestMenu(marked, URL_)?.categories[0]?.items;
+    expect(items?.[0]?.soldOut).toBe(true);
+    expect(items?.[1]?.soldOut).toBe(false);
+    const odd = { ...raw, categories: [{ ...cat, items: [{ ...first!, sold_out: 'yes' }] }] };
+    expect(parseGuestMenu(odd, URL_)?.categories[0]?.items[0]?.soldOut).toBe(false);
+  });
+
   it('defaults a missing icon (a stack without ticket 02) to dish', () => {
     const { icon: _icon, ...noIcon } = raw.categories[0]!;
     expect(parseGuestMenu({ ...raw, categories: [noIcon] }, URL_)?.categories[0]?.icon).toBe('dish');

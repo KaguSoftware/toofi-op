@@ -26,11 +26,11 @@ const MENU: MenuView = {
       name: 'Mezze',
       icon: 'mezze',
       items: [
-        { id: 'hummus', name: 'Hummus', price: '4,000', unitPrice: 4000, photoUrl: 'https://img.example/h.webp', groups: [] },
-        { id: 'tabbouleh', name: 'Tabbouleh', price: '5,000', unitPrice: 5000, photoUrl: null, groups: [] },
+        { id: 'hummus', name: 'Hummus', price: '4,000', unitPrice: 4000, photoUrl: 'https://img.example/h.webp', soldOut: false, groups: [] },
+        { id: 'tabbouleh', name: 'Tabbouleh', price: '5,000', unitPrice: 5000, photoUrl: null, soldOut: false, groups: [] },
       ],
     },
-    { id: 'grills', name: 'Grills', icon: 'grill', items: [{ id: 'kebab', name: 'Lamb Kebab', price: '15,000', unitPrice: 15000, photoUrl: null, groups: [] }] },
+    { id: 'grills', name: 'Grills', icon: 'grill', items: [{ id: 'kebab', name: 'Lamb Kebab', price: '15,000', unitPrice: 15000, photoUrl: null, soldOut: false, groups: [] }] },
   ],
 };
 

@@ -270,4 +270,12 @@ export const RPC_MATRIX: readonly RpcRule[] = [
     note: 'INVALID_ORDER_KIND',
   },
   { fn: 'analytics_order_types', args: { p_from: '2000-01-02', p_to: '2000-01-01' }, allow: MANAGER_UP, note: 'INVALID_RANGE' },
+
+  // --- owner controls: sold out, comps, bill printed (20261217213000+) ---
+  {
+    fn: 'set_menu_item_sold_out',
+    args: { p_item_id: NO_ROW, p_sold_out: true },
+    allow: MANAGER_UP,
+    note: 'ITEM_NOT_FOUND',
+  },
 ];

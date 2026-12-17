@@ -18,6 +18,8 @@ export interface Item {
   sort: number;
   /** The object's path in the menu-photos bucket, or null. */
   photo_path: string | null;
+  /** Set while the dish is marked sold out: still on the menu, but it can't be ordered. */
+  sold_out_at: string | null;
 }
 export interface Tax {
   id: string;
