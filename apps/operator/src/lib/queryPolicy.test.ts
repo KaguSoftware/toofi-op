@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { QK } from './queryKeys';
-import { shouldPersistQuery } from './queryPolicy';
+import { PERSISTED_PREFIXES, shouldPersistQuery } from './queryPolicy';
 
 const q = (queryKey: readonly unknown[], status = 'success') => ({ queryKey, state: { status } });
 
@@ -21,5 +21,12 @@ describe('shouldPersistQuery', () => {
   });
   it('skips queries that did not succeed', () => {
     expect(shouldPersistQuery(q(QK.floorStatus(), 'error'))).toBe(false);
+  });
+});
+
+describe('PERSISTED_PREFIXES', () => {
+  it('names exactly the areas that are saved, so their cache is kept as long as the saved copy', () => {
+    for (const prefix of PERSISTED_PREFIXES) expect(shouldPersistQuery(q([...prefix, 'x']))).toBe(true);
+    expect(PERSISTED_PREFIXES.map((p) => p[0]).sort()).toEqual(['floor', 'menu', 'tab']);
   });
 });

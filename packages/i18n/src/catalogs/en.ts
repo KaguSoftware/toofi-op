@@ -79,6 +79,14 @@ const enLiteral = {
     quitTitle: 'Quit the app',
     loadingSession: 'Checking your session…',
   },
+  // --- offline banner (no connection to the server) ---
+  offline: {
+    title: 'No internet connection.',
+    bodySaved: 'You are seeing the floor and menu as last loaded at {time}. Orders and payments can’t be sent until the connection is back.',
+    body: 'Orders and payments can’t be sent until the connection is back.',
+    back: 'The connection is back.',
+    nothingSaved: 'This till has no saved copy of this screen yet. It loads when the connection is back.',
+  },
   floor: {
     title: 'Floor',
     sections: 'Floor views',

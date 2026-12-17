@@ -307,6 +307,20 @@ p.rop-state[role='status']::before {
 .rop-topbar__btn.rop-btn:hover { background: oklch(1 0 0 / 0.1); color: var(--rop-on-brand); box-shadow: none; }
 .rop-main { flex: 1; min-inline-size: 0; padding: var(--rop-space-4); }
 
+/* Offline banner: stays at the top of the screen while the server can't be reached. A state notice,
+   so it takes the warning tint and border like every other notice; the words carry the message. */
+.rop-offline-region:empty { margin: 0; }
+.rop-offline-region { position: sticky; inset-block-start: 0; z-index: 6; margin-block-end: var(--rop-space-3); }
+.rop-offline {
+  display: flex; align-items: center; gap: var(--rop-space-3);
+  padding: var(--rop-space-2) var(--rop-space-3); border-radius: var(--rop-radius);
+  background: var(--rop-warning-tint); box-shadow: inset 0 0 0 1px var(--rop-warning-border), var(--rop-shadow-md);
+  color: var(--rop-on-warning);
+}
+.rop-offline p { margin: 0; }
+.rop-offline strong { font-weight: 600; }
+.rop-offline .rop-icon { flex: none; color: var(--rop-warning-ink); }
+
 @media (max-width: 47.99rem) {
   .rop-topbar__who, .rop-topbar__label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .rop-topbar__user { margin-inline-end: 0; }

@@ -9,6 +9,7 @@ import { navGroupsFor, navLayoutFor } from '../lib/navLogic';
 import { GuestInbox } from '../features/guest/GuestInbox';
 import { IdleLock } from './IdleLock';
 import { KioskControls } from './KioskControls';
+import { OfflineBanner } from './OfflineBanner';
 
 /** One icon per destination; the label under it carries the name. */
 const NAV_ICONS: Record<string, IconName> = {
@@ -116,6 +117,7 @@ export function RootLayout() {
         </header>
       </div>
       <main id="main" className="rop-main" tabIndex={-1}>
+        <OfflineBanner />
         <Outlet />
       </main>
       {signedIn && <GuestInbox hidden={locked} />}
