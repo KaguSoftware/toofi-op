@@ -108,8 +108,13 @@ export function FloorScreen() {
     }
   }
 
-  if (areas.isPending || status.isPending) return <Loading />;
-  const failed = areas.error ?? status.error;
+  if (areas.isPending || status.isPending) {
+    // Offline with nothing saved yet: the reads wait for the connection instead of failing.
+    const waiting = areas.fetchStatus === 'paused' || status.fetchStatus === 'paused';
+    return waiting ? <EmptyState message={tr('offline.nothingSaved')} /> : <Loading />;
+  }
+  // A failed refetch keeps the last floor on screen (the offline banner says so); only a floor never loaded shows the error.
+  const failed = areas.data && status.data ? null : (areas.error ?? status.error);
   if (failed) {
     return (
       <ErrorState

@@ -297,8 +297,12 @@ function TabView({ tabId }: { tabId: string }) {
       </section>
     );
   }
-  if (openTabs.isPending || lines.isPending) return <Loading />;
-  const failed = openTabs.error ?? lines.error;
+  if (openTabs.isPending || lines.isPending) {
+    const waiting = openTabs.fetchStatus === 'paused' || lines.fetchStatus === 'paused';
+    return waiting ? <EmptyState message={tr('offline.nothingSaved')} /> : <Loading />;
+  }
+  // As on the floor: a failed refetch keeps the last copy on screen.
+  const failed = openTabs.data && lines.data ? null : (openTabs.error ?? lines.error);
   if (failed) {
     return (
       <ErrorState
@@ -376,8 +380,8 @@ function TabView({ tabId }: { tabId: string }) {
           <h2 id="menu-title" className="rop-sr-only">
             {tr('tab.menu')}
           </h2>
-          {menu.isPending && <Loading />}
-          {menu.error && <ErrorState error={menu.error} onRetry={() => void menu.refetch()} />}
+          {menu.isPending && (menu.fetchStatus === 'paused' ? <EmptyState message={tr('offline.nothingSaved')} /> : <Loading />)}
+          {menu.error && !menu.data && <ErrorState error={menu.error} onRetry={() => void menu.refetch()} />}
           {menu.data && categories.length === 0 && <EmptyState message={tr('tab.noMenu')} />}
           <div className="tab__categories" role="tablist" aria-label={tr('tab.categories')}>
             {categories.map((c) => (

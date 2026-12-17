@@ -1,10 +1,21 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import type { MessageKey } from '@rop/i18n';
+import { isTransportFailure } from '@rop/core';
 import { supabase } from './supabase';
 import { clearIdleState } from './idleLogic';
-import { staffFromRow, type StaffInfo } from './authLogic';
+import { clearCachedStaff, readCachedStaff, staffFromRow, writeCachedStaff, type StaffInfo } from './authLogic';
+import { reportRequestError, reportRequestOk, useOffline } from './connection';
 import type { AuthStatus } from './navLogic';
+
+/** Runs `fn` on localStorage, or returns null where storage is blocked. */
+function withStorage<T>(fn: (store: Storage) => T): T | null {
+  try {
+    return fn(window.localStorage);
+  } catch {
+    return null;
+  }
+}
 
 interface AuthValue {
   status: AuthStatus;
@@ -24,19 +35,43 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [staff, setStaff] = useState<StaffInfo | null>(null);
   const [message, setMessage] = useState<MessageKey | null>(null);
 
+  // The staff row came from this device's saved copy because the server could not be reached.
+  const [staffFromDevice, setStaffFromDevice] = useState(false);
+  // Bumped to read the staff row again from the server once the connection returns.
+  const [recheck, setRecheck] = useState(0);
+  const offline = useOffline();
+
   useEffect(() => {
-    void supabase.auth.getSession().then(({ data }) => setUserId(data.session?.user.id ?? null));
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+    void supabase.auth.getSession().then(({ data, error }) => {
+      if (data.session) {
+        setUserId(data.session.user.id);
+        return;
+      }
+      // A session that expired while there was no internet could not be renewed, but it is not
+      // signed out: keep the last person on this till so the saved floor and menu stay readable.
+      // The renewal runs again by itself once the connection returns.
+      const kept = error && isTransportFailure(error) ? withStorage((s) => readCachedStaff(s)) : null;
+      setUserId(kept?.id ?? null);
+    });
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      // The first session is read above, where "no internet" can be told apart from "signed out".
+      if (event === 'INITIAL_SESSION') return;
       setUserId(session?.user.id ?? null);
     });
     return () => data.subscription.unsubscribe();
   }, []);
+
+  useEffect(() => {
+    if (staffFromDevice && !offline) setRecheck((n) => n + 1);
+  }, [staffFromDevice, offline]);
 
   // Load the staff row after the session is known (never inside onAuthStateChange: it would deadlock).
   useEffect(() => {
     if (userId === undefined) return;
     if (userId === null) {
       setStaff(null);
+      setStaffFromDevice(false);
+      withStorage(clearCachedStaff);
       qc.clear(); // a shared tablet must not show the previous person's cached data
       return;
     }
@@ -49,14 +84,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         .maybeSingle();
       if (cancelled) return;
       if (error) {
+        reportRequestError(error);
+        // No internet: carry on as the same person from the saved row, and check it again once back online.
+        const kept = isTransportFailure(error) ? withStorage((s) => readCachedStaff(s, userId)) : null;
+        if (kept) {
+          setStaff(kept);
+          setStaffFromDevice(true);
+          return;
+        }
         setMessage('errors.network');
         await supabase.auth.signOut();
         return;
       }
+      reportRequestOk();
       const result = staffFromRow(data);
+      setStaffFromDevice(false);
       if ('staff' in result) {
         setStaff(result.staff);
+        withStorage((s) => writeCachedStaff(s, result.staff));
       } else {
+        withStorage(clearCachedStaff);
         setMessage(result.problem === 'inactive' ? 'auth.inactive' : 'auth.noStaff');
         await supabase.auth.signOut();
       }
@@ -64,7 +111,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, [userId, qc]);
+  }, [userId, qc, recheck]);
 
   const signIn = useCallback(async (email: string, password: string) => {
     setMessage(null);
@@ -74,12 +121,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signOut = useCallback(async () => {
     setMessage(null);
-    try {
-      clearIdleState(localStorage);
-    } catch {
-      /* storage blocked */
+    withStorage(clearIdleState);
+    withStorage(clearCachedStaff);
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      // Without internet the server can't be told, so sign this device out on its own.
+      await supabase.auth.signOut({ scope: 'local' });
+      setUserId(null);
     }
-    await supabase.auth.signOut();
   }, []);
 
   const value = useMemo<AuthValue>(() => {

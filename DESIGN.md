@@ -222,7 +222,7 @@ What the screens do (AR is the same CSS mirrored by `dir`, not separate styles):
 | Loading | every query screen | `Loading`: centred muted text, `role="status"` | Skeletons are fine; keep the status role. |
 | Empty | tabs, menu, tables, lists, `DataTable` | `EmptyState`: centred muted text, optional action | Needs a clear next step. |
 | Error | all reads | `ErrorState`: red text, h2, translated reason, Retry, `role="alert"` | Errors are text codes with EN and AR copy. |
-| Offline or network error | any call that never reaches the server | `ErrorState` or error toast with the `errors.network` text | There is **no global offline banner**. Designing one needs new markup in `RootLayout`. |
+| Offline | every screen, while the server can't be reached (the browser has no network, or a read failed in transport) | `OfflineBanner` in `RootLayout`: `rop-offline` (warning tint and border, offline icon, `role="status"`), sticky at the top of the screen. It says when the floor and menu on screen were last loaded and that orders and payments can't be sent. While the Wi-Fi is up it asks the open screen again every 15 s; a "The connection is back" toast when a read gets through. | The floor, open tabs and the menu stay on screen from the copy saved on the device (24 hours, `PERSIST_MAX_AGE_MS`); a failed refetch never replaces them with an error. A screen with no saved copy says so instead of loading forever. A till that starts without internet keeps the last person signed in from the saved staff row and checks it again once back online. A single write that fails still shows `errors.network`. Nothing is queued: there is no offline ordering. |
 | Field error | forms | `rop-field__error` under the field plus `aria-invalid` | |
 | Busy | any `Button` | `aria-busy`, 60% opacity | Needs a spinner or label change. |
 | Disabled | buttons, `tab__item` while sending | 60% opacity, `not-allowed` | Stay legible. |
@@ -262,7 +262,7 @@ Decided on 2026-11-21 (reasoning in `docs/DESIGN-RESEARCH.md`):
 
 Still open:
 
-- Skeleton loading states and a global offline banner (new markup in `RootLayout`).
+- Skeleton loading states.
 - A phone bottom bar for the owner; today the bar's nav scrolls sideways.
 - Own-table emphasis and a time warning on the floor.
 - A full pass on the shift, stock and setup screens.
