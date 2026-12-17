@@ -25,6 +25,7 @@ const NAV_ICONS: Record<string, IconName> = {
   '/manage/floor': 'floorPlan',
   '/manage/tickets': 'print',
   '/manage/staff': 'staff',
+  '/manage/activity': 'clock',
 };
 
 /** Prints kitchen and bar tickets on this till; renders nothing. */

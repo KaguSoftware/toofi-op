@@ -16,6 +16,7 @@ import { ReportsScreen } from './features/manage/ReportsScreen';
 import { DayScreen } from './features/manage/DayScreen';
 import { MenuScreen } from './features/manage/MenuScreen';
 import { FloorPlanScreen } from './features/manage/FloorPlanScreen';
+import { ActivityScreen } from './features/manage/ActivityScreen';
 import { StaffScreen } from './features/manage/StaffScreen';
 import { CostsScreen } from './features/manage/CostsScreen';
 import { TicketsScreen } from './features/tickets/TicketsScreen';
@@ -74,7 +75,8 @@ const floorPlanRoute = createRoute({ getParentRoute: () => rootRoute, path: '/ma
 const staffRoute = createRoute({ getParentRoute: () => rootRoute, path: '/manage/staff', component: StaffScreen });
 const costsRoute = createRoute({ getParentRoute: () => rootRoute, path: '/manage/costs', component: CostsScreen });
 const ticketsRoute = createRoute({ getParentRoute: () => rootRoute, path: '/manage/tickets', component: TicketsScreen });
-const manageRoutes = [manageRoute, dayRoute, menuRoute, floorPlanRoute, ticketsRoute, staffRoute, costsRoute];
+const activityRoute = createRoute({ getParentRoute: () => rootRoute, path: '/manage/activity', component: ActivityScreen });
+const manageRoutes = [manageRoute, dayRoute, menuRoute, floorPlanRoute, ticketsRoute, staffRoute, costsRoute, activityRoute];
 
 // ---- stock: /stock (layout with sub-nav) and its children ----
 const stockRoute = createRoute({ getParentRoute: () => rootRoute, path: '/stock', component: StockScreen });
