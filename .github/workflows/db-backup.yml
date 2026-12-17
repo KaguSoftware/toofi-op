@@ -1,0 +1,112 @@
+# Nightly off-site backup of the hosted database.
+#
+# Supabase keeps its own daily backups (and point-in-time recovery when that
+# add-on is on), but inside the same account. This job keeps a second copy
+# somewhere else: an S3-compatible bucket (Cloudflare R2, Backblaze B2, AWS S3).
+#
+# The dump is the one Supabase documents for moving to a new project: roles,
+# schema and data (logins included), as three SQL files. It is encrypted with
+# `age` on the runner BEFORE it leaves it, to a public key whose private half
+# only the owner holds. This repo is public, so a backup is NEVER uploaded as an
+# Actions artifact or printed to the log.
+#
+# Menu photos live in Supabase Storage, not in the database, and are not in
+# this dump. They can be uploaded again from the originals.
+#
+# Restore and the restore drill: packages/db/scripts/restore-drill.sh and
+# docs/GO-LIVE.md. Until SUPABASE_DB_URL is set the job does nothing and passes.
+#
+# Environment `backup` (no required reviewers, or the nightly run would wait):
+#   secrets   SUPABASE_DB_URL         session pooler connection string, with the password
+#             BACKUP_S3_ACCESS_KEY_ID, BACKUP_S3_SECRET_ACCESS_KEY  write-only key for the bucket
+#   variables BACKUP_S3_ENDPOINT      e.g. https://<account>.r2.cloudflarestorage.com
+#             BACKUP_S3_BUCKET        bucket name (turn on a lifecycle rule there, e.g. delete after 30 days)
+#             BACKUP_AGE_RECIPIENT    the age public key (age1...)
+name: db-backup
+
+on:
+  schedule:
+    - cron: '0 1 * * *' # 01:00 UTC, 04:00 Baghdad, after the 00:30 housekeeping job
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    environment: backup
+    timeout-minutes: 30
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.BACKUP_S3_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.BACKUP_S3_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      BACKUP_S3_ENDPOINT: ${{ vars.BACKUP_S3_ENDPOINT }}
+      BACKUP_S3_BUCKET: ${{ vars.BACKUP_S3_BUCKET }}
+      BACKUP_AGE_RECIPIENT: ${{ vars.BACKUP_AGE_RECIPIENT }}
+    steps:
+      - name: Settings are present
+        id: setup
+        run: |
+          set -euo pipefail
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "::notice::No hosted database yet (SUPABASE_DB_URL unset in the backup environment). Nothing to back up."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          missing=""
+          for name in AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY BACKUP_S3_ENDPOINT BACKUP_S3_BUCKET BACKUP_AGE_RECIPIENT; do
+            [ -n "${!name}" ] || missing="$missing $name"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error title=Backup not set up::Missing in the backup environment:$missing (docs/GO-LIVE.md)."
+            exit 1
+          fi
+          case "$BACKUP_AGE_RECIPIENT" in
+            age1*) ;;
+            *) echo "::error::BACKUP_AGE_RECIPIENT must be an age public key (age1...)."; exit 1 ;;
+          esac
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
+        if: steps.setup.outputs.ready == 'true'
+        with:
+          version: 3.2.0
+
+      - name: Install age
+        if: steps.setup.outputs.ready == 'true'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq age
+
+      - name: Dump, check, encrypt
+        if: steps.setup.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          umask 077
+          stamp=$(date -u +%Y-%m-%dT%H%MZ)
+          work=$(mktemp -d)
+          supabase db dump --remote="$SUPABASE_DB_URL" --role-only -f "$work/roles.sql" --yes
+          supabase db dump --remote="$SUPABASE_DB_URL" -f "$work/schema.sql" --yes
+          supabase db dump --remote="$SUPABASE_DB_URL" --data-only --use-copy -f "$work/data.sql" --yes
+          # A dump that silently lost the money tables is not a backup.
+          for table in venues staff tabs payments refunds stock_movements audit_log; do
+            grep -q "\"public\".\"$table\"" "$work/schema.sql" || { echo "::error::schema.sql has no public.$table"; exit 1; }
+          done
+          tar -C "$work" -czf - roles.sql schema.sql data.sql \
+            | age -r "$BACKUP_AGE_RECIPIENT" -o "$RUNNER_TEMP/lilan-db-$stamp.tar.gz.age"
+          rm -rf "$work"
+          echo "FILE=$RUNNER_TEMP/lilan-db-$stamp.tar.gz.age" >> "$GITHUB_ENV"
+          echo "NAME=lilan-db-$stamp.tar.gz.age" >> "$GITHUB_ENV"
+          ls -l "$RUNNER_TEMP"/lilan-db-*.age
+
+      - name: Upload to the bucket
+        if: steps.setup.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          aws s3 cp "$FILE" "s3://$BACKUP_S3_BUCKET/db/$NAME" --endpoint-url "$BACKUP_S3_ENDPOINT" --only-show-errors
+          rm -f "$FILE"
+          echo "Uploaded db/$NAME."
