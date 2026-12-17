@@ -25,6 +25,7 @@ import {
   columnCount,
   groupByArea,
   gridPlacement,
+  billIsPrinted,
   isLongOpen,
   isMine,
   minutesOpen,
@@ -142,6 +143,12 @@ export function FloorScreen() {
               <span className="rop-dot" />
               {tr('floor.summarySeated', { count: summary.seated })}
             </span>
+            {summary.billed > 0 && (
+              <span className="floor__count" data-tone="billed">
+                <Icon name="print" size={16} />
+                {tr('floor.summaryBilled', { count: summary.billed })}
+              </span>
+            )}
             {summary.long > 0 && (
               <span className="floor__count" data-tone="long">
                 <Icon name="clock" size={16} />
@@ -178,6 +185,7 @@ export function FloorScreen() {
               const { hours, minutes } = splitMinutes(mins);
               const long = !free && isLongOpen(mins);
               const mine = !free && isMine(row, staff?.id);
+              const billed = billIsPrinted(row);
               const calledAt = calling.get(row.table_id);
               const callMinutes = calledAt ? Math.floor(waitedSeconds(calledAt, now.getTime()) / 60) : 0;
               const time =
@@ -190,6 +198,7 @@ export function FloorScreen() {
                 hours > 0
                   ? tr('floor.openHours', { hours, minutes })
                   : tr('floor.openMinutes', { minutes }),
+                ...(billed ? [tr('floor.billPrinted')] : []),
                 ...(mine ? [tr('floor.yours')] : []),
                 ...(long ? [tr('floor.longOpen')] : []),
               ].join(', ');
@@ -202,6 +211,7 @@ export function FloorScreen() {
                   className="floor__table"
                   data-state={free ? 'free' : 'occupied'}
                   data-mine={mine || undefined}
+                  data-billed={billed || undefined}
                   data-long={long || undefined}
                   style={gridPlacement(row)}
                   aria-label={callLabel ? `${tileLabel}, ${callLabel}` : tileLabel}
@@ -243,6 +253,12 @@ export function FloorScreen() {
                           row.waiter_name && <span>{row.waiter_name}</span>
                         )}
                       </span>
+                      {billed && (
+                        <span className="rop-badge floor__billed">
+                          <Icon name="print" />
+                          {tr('floor.billPrinted')}
+                        </span>
+                      )}
                       <span className="floor__due">
                         <span className="floor__due-label">{tr('tab.due')}</span>
                         <Money amount={row.due ?? 0} />

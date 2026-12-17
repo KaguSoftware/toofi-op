@@ -284,4 +284,5 @@ export const RPC_MATRIX: readonly RpcRule[] = [
     allow: ALL_STAFF,
     note: 'LINE_NOT_FOUND (waiter and cashier then need a PIN grant)',
   },
+  { fn: 'mark_bill_printed', args: { p_tab_id: NO_ROW }, allow: ALL_STAFF, note: 'TAB_NOT_FOUND' },
 ];

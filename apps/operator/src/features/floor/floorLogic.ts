@@ -22,6 +22,8 @@ export interface FloorRow {
   opened_at: string | null;
   total: number | null;
   due: number | null;
+  /** The bill was printed after the tab's latest order: the guests are about to pay. */
+  bill_printed?: boolean | null;
 }
 
 export interface AreaGroup {
@@ -33,6 +35,9 @@ export const MIN_COVERS = 1;
 export const MAX_COVERS = 99;
 
 export const tableIsFree = (r: FloorRow): boolean => r.tab_id === null;
+
+/** Seated, with the bill printed and nothing ordered since. */
+export const billIsPrinted = (r: FloorRow): boolean => r.tab_id !== null && r.bill_printed === true;
 
 /** Areas in their sort order, each with its tables in reading order (row, then column). */
 export function groupByArea(areas: readonly FloorArea[], rows: readonly FloorRow[]): AreaGroup[] {
@@ -80,16 +85,19 @@ export const isMine = (r: Pick<FloorRow, 'waiter_id'>, staffId: string | null | 
 export interface FloorSummary {
   free: number;
   seated: number;
+  /** Seated tables whose bill is printed (not counted in seated). */
+  billed: number;
   long: number;
 }
 
-/** Counts for the floor header: free tables, seated tables, and seated tables open too long. */
+/** Counts for the floor header: free, seated, bill printed, and occupied tables open too long. */
 export function summarize(rows: readonly FloorRow[], now: Date): FloorSummary {
-  const out: FloorSummary = { free: 0, seated: 0, long: 0 };
+  const out: FloorSummary = { free: 0, seated: 0, billed: 0, long: 0 };
   for (const r of rows) {
     if (tableIsFree(r)) out.free += 1;
     else {
-      out.seated += 1;
+      if (billIsPrinted(r)) out.billed += 1;
+      else out.seated += 1;
       if (r.opened_at && isLongOpen(minutesOpen(r.opened_at, now))) out.long += 1;
     }
   }

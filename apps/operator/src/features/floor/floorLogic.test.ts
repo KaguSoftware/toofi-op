@@ -112,9 +112,19 @@ describe('summarize', () => {
       row({ table_id: 'd', tab_id: 'y', opened_at: '2026-11-21T18:30:00Z' }),
       row({ table_id: 'e', tab_id: 'z', opened_at: null }),
     ];
-    expect(summarize(rows, now)).toEqual({ free: 2, seated: 3, long: 1 });
+    expect(summarize(rows, now)).toEqual({ free: 2, seated: 3, billed: 0, long: 1 });
+  });
+  it('counts a table whose bill is printed apart from seated, still flagging a long one', () => {
+    const now = new Date('2026-11-21T20:00:00Z');
+    const rows = [
+      row({ table_id: 'a', tab_id: 'x', opened_at: '2026-11-21T19:30:00Z', bill_printed: true }),
+      row({ table_id: 'b', tab_id: 'y', opened_at: '2026-11-21T18:00:00Z', bill_printed: true }),
+      row({ table_id: 'c', tab_id: 'z', opened_at: '2026-11-21T19:30:00Z', bill_printed: false }),
+      row({ table_id: 'd', bill_printed: true }),
+    ];
+    expect(summarize(rows, now)).toEqual({ free: 1, seated: 1, billed: 2, long: 1 });
   });
   it('is all zeros with no tables', () => {
-    expect(summarize([], new Date())).toEqual({ free: 0, seated: 0, long: 0 });
+    expect(summarize([], new Date())).toEqual({ free: 0, seated: 0, billed: 0, long: 0 });
   });
 });

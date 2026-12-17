@@ -249,6 +249,9 @@ export type Database = {
         isOneToOne: true
         isSetofReturn: false
       } },
+"mark_bill_printed":
+{ Args: { "p_tab_id": string }; Returns: Json
+                           },
 "merge_tabs":
 { Args: { "p_from": string,"p_into": string }; Returns: Json
                            },
@@ -1505,14 +1508,14 @@ isOneToOne: false
                   ]
                 },"tabs": {
                   Row: {
-                    "closed_at": string | null,"covers": number,"created_at": string,"customer_name": string | null,"customer_phone": string | null,"day_session_id": string,"delivery_address": string | null,"id": string,"idempotency_key": string,"kind": Database["public"]['Enums']["tab_kind"],"merged_into_tab_id": string | null,"note": string | null,"opened_at": string,"status": Database["public"]['Enums']["tab_status"],"table_id": string | null,"ticket_no": number | null,"venue_id": string,"waiter_id": string
+                    "bill_printed_at": string | null,"closed_at": string | null,"covers": number,"created_at": string,"customer_name": string | null,"customer_phone": string | null,"day_session_id": string,"delivery_address": string | null,"id": string,"idempotency_key": string,"kind": Database["public"]['Enums']["tab_kind"],"merged_into_tab_id": string | null,"note": string | null,"opened_at": string,"status": Database["public"]['Enums']["tab_status"],"table_id": string | null,"ticket_no": number | null,"venue_id": string,"waiter_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "closed_at"?: string | null,"covers"?: number,"created_at"?: string,"customer_name"?: string | null,"customer_phone"?: string | null,"day_session_id": string,"delivery_address"?: string | null,"id"?: string,"idempotency_key": string,"kind"?: Database["public"]['Enums']["tab_kind"],"merged_into_tab_id"?: string | null,"note"?: string | null,"opened_at"?: string,"status"?: Database["public"]['Enums']["tab_status"],"table_id"?: string | null,"ticket_no"?: number | null,"venue_id"?: string,"waiter_id": string
+                    "bill_printed_at"?: string | null,"closed_at"?: string | null,"covers"?: number,"created_at"?: string,"customer_name"?: string | null,"customer_phone"?: string | null,"day_session_id": string,"delivery_address"?: string | null,"id"?: string,"idempotency_key": string,"kind"?: Database["public"]['Enums']["tab_kind"],"merged_into_tab_id"?: string | null,"note"?: string | null,"opened_at"?: string,"status"?: Database["public"]['Enums']["tab_status"],"table_id"?: string | null,"ticket_no"?: number | null,"venue_id"?: string,"waiter_id": string
                   }
                   Update: {
-                    "closed_at"?: string | null,"covers"?: number,"created_at"?: string,"customer_name"?: string | null,"customer_phone"?: string | null,"day_session_id"?: string,"delivery_address"?: string | null,"id"?: string,"idempotency_key"?: string,"kind"?: Database["public"]['Enums']["tab_kind"],"merged_into_tab_id"?: string | null,"note"?: string | null,"opened_at"?: string,"status"?: Database["public"]['Enums']["tab_status"],"table_id"?: string | null,"ticket_no"?: number | null,"venue_id"?: string,"waiter_id"?: string
+                    "bill_printed_at"?: string | null,"closed_at"?: string | null,"covers"?: number,"created_at"?: string,"customer_name"?: string | null,"customer_phone"?: string | null,"day_session_id"?: string,"delivery_address"?: string | null,"id"?: string,"idempotency_key"?: string,"kind"?: Database["public"]['Enums']["tab_kind"],"merged_into_tab_id"?: string | null,"note"?: string | null,"opened_at"?: string,"status"?: Database["public"]['Enums']["tab_status"],"table_id"?: string | null,"ticket_no"?: number | null,"venue_id"?: string,"waiter_id"?: string
                   }
                   Relationships: [
                     {
@@ -1700,7 +1703,7 @@ isOneToOne: false
           Views: {
             "v_floor_status": {
                   Row: {
-                    "area_id": string,"covers": number | null,"due": number | null,"grid_x": number,"grid_y": number,"label": string,"opened_at": string | null,"seats": number,"tab_id": string | null,"table_id": string,"total": number | null,"waiter_id": string | null,"waiter_name": string | null
+                    "area_id": string,"bill_printed": boolean | null,"covers": number | null,"due": number | null,"grid_x": number,"grid_y": number,"label": string,"opened_at": string | null,"seats": number,"tab_id": string | null,"table_id": string,"total": number | null,"waiter_id": string | null,"waiter_name": string | null
                   }
                   ComputedFields: never
                   Relationships: [

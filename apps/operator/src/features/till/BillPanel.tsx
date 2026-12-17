@@ -4,6 +4,8 @@ import type { StaffRole } from '@rop/core';
 import { formatDateTime, formatIQD } from '@rop/i18n';
 import { Button, DataTable, ErrorState, Icon, Loading, Money, useToast, type Column } from '../../components';
 import { useLocale } from '../../lib/i18n';
+import { appRpc } from '../../lib/appRpc';
+import { errorMessage } from '../../lib/errors';
 import { printReceipt } from '../../lib/print';
 import { QK, refreshTabs } from '../../lib/queryKeys';
 import { DiscountControl } from './DiscountControl';
@@ -74,6 +76,18 @@ export function BillPanel({ tabId, role, shiftOpen, onBack, backLabel }: BillPan
     });
     const r = await printReceipt(html);
     toast(r.ok ? tr('till.settled.printSent') : tr('till.settled.printFailed'), r.ok ? 'success' : 'error');
+    return r.ok;
+  }
+
+  /** The bill for a tab still open: printed, then the floor shows the table as "bill printed". */
+  async function printBill(b: Bill) {
+    if (!(await print(b))) return;
+    try {
+      await appRpc('mark_bill_printed', { p_tab_id: b.tabId });
+      refresh();
+    } catch (err) {
+      toast(errorMessage(err, locale), 'error');
+    }
   }
 
   const lineName = (l: BillLine) => (locale === 'ar' ? l.nameAr : l.nameEn);
@@ -138,6 +152,10 @@ export function BillPanel({ tabId, role, shiftOpen, onBack, backLabel }: BillPan
           {isOpen ? (
             <>
               <div className="rop-till-actions">
+                <Button onClick={() => void printBill(bill)}>
+                  <Icon name="print" size={20} />
+                  {tr('till.bill.printBill')}
+                </Button>
                 <DiscountControl tabId={tabId} role={role} onApplied={refresh} />
                 {totals.due > 0 && (
                   <Button aria-expanded={splitOpen} aria-controls="till-split" onClick={() => setSplitOpen((o) => !o)}>
