@@ -14,6 +14,9 @@ const ticket: ClaimedTicket = {
   id: 't1',
   station: 'kitchen',
   table_label: 'T5',
+  order_kind: 'dine_in',
+  ticket_no: null,
+  customer_name: null,
   placed_by: 'Sara <Ali>',
   placed_at: '2026-12-17T17:30:00Z',
   reprints: 0,
@@ -111,5 +114,22 @@ describe('ticketState', () => {
     expect(ticketState({ printed_at: 'x', last_error: 'e' })).toBe('printed');
     expect(ticketState({ printed_at: null, last_error: 'e' })).toBe('failed');
     expect(ticketState({ printed_at: null, last_error: null })).toBe('waiting');
+  });
+});
+
+describe('takeaway and delivery tickets', () => {
+  it('prints the order number and the customer name in place of a table', () => {
+    const html = buildTicketHtml(
+      { ...ticket, table_label: null, order_kind: 'delivery', ticket_no: 7, customer_name: 'Omar & Co' },
+      'en',
+    );
+    expect(html).toContain('Delivery 7');
+    expect(html).toContain('Omar &amp; Co');
+    expect(html).not.toContain('No table');
+  });
+
+  it('says takeaway in Arabic', () => {
+    const html = buildTicketHtml({ ...ticket, table_label: null, order_kind: 'takeaway', ticket_no: 3 }, 'ar');
+    expect(html).toContain('سفري 3');
   });
 });

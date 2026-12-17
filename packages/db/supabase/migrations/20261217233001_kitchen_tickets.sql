@@ -17,6 +17,9 @@
 --    waiting for over a minute (printer off, paper out, no printer set).
 --  * A manager reprints a ticket with reprint_kitchen_ticket (audited).
 --
+-- Takeaway and delivery tickets carry the order number and the customer name
+-- in place of a table.
+--
 -- Tickets older than three hours are left alone: food that late is not cooked
 -- from a ticket. Tickets hold no money, so they are not an append-only ledger.
 
@@ -48,6 +51,9 @@ create table kitchen_tickets (
   tab_id       uuid not null references tabs (id),
   station      print_station not null,
   table_label  text,                       -- NULL: no table
+  order_kind   tab_kind not null default 'dine_in',
+  ticket_no    int,                        -- takeaway and delivery number
+  customer_name text,
   placed_by    text not null,              -- staff full name at Send
   placed_at    timestamptz not null,
   lines        jsonb not null check (jsonb_typeof(lines) = 'array' and jsonb_array_length(lines) > 0),
@@ -97,9 +103,11 @@ create trigger kitchen_tickets_reprint_rt after update of printed_at on kitchen_
 create or replace function app.make_order_tickets() returns trigger
 language plpgsql security definer set search_path = public as $make_order_tickets$
 begin
-  insert into kitchen_tickets (venue_id, order_id, tab_id, station, table_label, placed_by, placed_at, lines)
+  insert into kitchen_tickets (venue_id, order_id, tab_id, station, table_label, order_kind, ticket_no,
+                               customer_name, placed_by, placed_at, lines)
   select new.venue_id, new.id, new.tab_id, s.station,
-         (select dt.label from tabs t join dining_tables dt on dt.id = t.table_id where t.id = new.tab_id),
+         (select dt.label from dining_tables dt where dt.id = tb.table_id),
+         tb.kind, tb.ticket_no, tb.customer_name,
          coalesce((select st.full_name from staff st where st.id = new.placed_by), ''),
          new.placed_at, s.lines
     from (
@@ -117,6 +125,7 @@ begin
        where oi.order_id = new.id
        group by mc.print_station
     ) s
+    join tabs tb on tb.id = new.tab_id
   on conflict (order_id, station) do nothing;
   return null;
 end $make_order_tickets$;
@@ -166,6 +175,7 @@ begin
   )
   select coalesce(jsonb_agg(jsonb_build_object(
            'id', c.id, 'station', c.station, 'table_label', c.table_label,
+           'order_kind', c.order_kind, 'ticket_no', c.ticket_no, 'customer_name', c.customer_name,
            'placed_by', c.placed_by, 'placed_at', c.placed_at, 'lines', c.lines,
            'reprints', c.reprints,
            'printer', jsonb_build_object('host', p.host, 'port', p.port))

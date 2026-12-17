@@ -1,7 +1,7 @@
 // Pure: kitchen and bar tickets. The ticket page the till prints, and the printer
 // warning shown on every screen. The server decides which lines go to which station
 // (app.make_order_tickets) and which till prints them (app.claim_kitchen_tickets).
-import { countPhrase, formatTime, makeT, type Locale } from '@rop/i18n';
+import { countPhrase, formatTime, makeT, type Locale, type MessageKey, type TParams } from '@rop/i18n';
 import { printLogoSvg } from '../../lib/printLogo';
 import { RECEIPT_CSP } from '../till/receiptLogic';
 
@@ -21,11 +21,25 @@ export interface TicketLine {
   modifiers: TicketModifier[];
 }
 
+export type OrderKind = 'dine_in' | 'takeaway' | 'delivery';
+
+/** Where the food goes: the table, or the takeaway or delivery number. */
+export function ticketWhere(
+  t: { table_label: string | null; order_kind: OrderKind; ticket_no: number | null },
+  tr: (key: MessageKey, params?: TParams) => string,
+): string {
+  if (t.order_kind !== 'dine_in') return tr(`tickets.paper.${t.order_kind}`, { no: t.ticket_no ?? '' });
+  return t.table_label ? tr('tickets.paper.table', { label: t.table_label }) : tr('tickets.paper.noTable');
+}
+
 /** One ticket as app.claim_kitchen_tickets returns it. */
 export interface ClaimedTicket {
   id: string;
   station: Station;
   table_label: string | null;
+  order_kind: OrderKind;
+  ticket_no: number | null;
+  customer_name: string | null;
   placed_by: string;
   placed_at: string;
   lines: TicketLine[];
@@ -53,6 +67,7 @@ body{width:72mm;margin:0 auto;padding:3mm 0 6mm;font:15px/1.3 system-ui,sans-ser
 h1{font-size:26px;text-align:center;margin:0;letter-spacing:.04em}
 .re{text-align:center;font-weight:bold;font-size:17px;border:2px solid #000;margin:1mm 0}
 .tbl{font-size:24px;font-weight:bold;text-align:center;margin:1mm 0}
+.who{font-size:18px;font-weight:bold;text-align:center;margin:0 0 1mm}
 .meta{display:flex;justify-content:space-between;font-size:14px}
 hr{border:0;border-top:2px dashed #000;margin:2mm 0}
 ul{list-style:none;margin:0;padding:0}
@@ -90,7 +105,8 @@ export function buildTicketHtml(t: ClaimedTicket, locale: Locale): string {
 ${printLogoSvg(locale, 10)}
 <h1>${esc(tr(`tickets.paper.title.${t.station}`))}</h1>
 ${t.reprints > 0 ? `<p class="re">${esc(tr('tickets.paper.reprint'))}</p>` : ''}
-<p class="tbl">${t.table_label ? esc(tr('tickets.paper.table', { label: t.table_label })) : esc(tr('tickets.paper.noTable'))}</p>
+<p class="tbl">${esc(ticketWhere(t, tr))}</p>
+${t.order_kind !== 'dine_in' && t.customer_name ? `<p class="who">${esc(t.customer_name)}</p>` : ''}
 <p class="meta"><span>${esc(formatTime(new Date(t.placed_at), locale))}</span><span>${esc(t.placed_by)}</span></p>
 <hr>
 <ul>${lines}</ul>

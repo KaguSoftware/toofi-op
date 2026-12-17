@@ -1,7 +1,7 @@
 // Kitchen and bar ticket reads and writes. All writes are app.* functions.
 import { appRpc } from '../../lib/appRpc';
 import { selectRows } from '../manage/shared';
-import type { ClaimedTicket, Station, StationStatus, TicketLine } from './ticketLogic';
+import type { ClaimedTicket, OrderKind, Station, StationStatus, TicketLine } from './ticketLogic';
 
 /** The warning bar re-reads this often; a missed realtime signal is caught here too. */
 export const STATUS_REFETCH_MS = 15_000;
@@ -38,6 +38,8 @@ export interface RecentTicket {
   id: string;
   station: Station;
   table_label: string | null;
+  order_kind: OrderKind;
+  ticket_no: number | null;
   placed_by: string;
   created_at: string;
   lines: TicketLine[];
@@ -49,7 +51,7 @@ export interface RecentTicket {
 export function fetchRecentTickets(): Promise<RecentTicket[]> {
   return selectRows<RecentTicket>(
     'kitchen_tickets',
-    'id, station, table_label, placed_by, created_at, lines, printed_at, last_error, reprints',
+    'id, station, table_label, order_kind, ticket_no, placed_by, created_at, lines, printed_at, last_error, reprints',
     { order: 'created_at', desc: true, limit: 40 },
   );
 }

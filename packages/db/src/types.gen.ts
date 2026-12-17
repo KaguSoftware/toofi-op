@@ -889,14 +889,14 @@ isOneToOne: false
                   ]
                 },"kitchen_tickets": {
                   Row: {
-                    "attempts": number,"claimed_at": string | null,"claimed_by": string | null,"created_at": string,"id": string,"last_error": string | null,"lines": Json,"order_id": string,"placed_at": string,"placed_by": string,"printed_at": string | null,"printed_by": string | null,"reprints": number,"station": Database["public"]['Enums']["print_station"],"tab_id": string,"table_label": string | null,"venue_id": string
+                    "attempts": number,"claimed_at": string | null,"claimed_by": string | null,"created_at": string,"customer_name": string | null,"id": string,"last_error": string | null,"lines": Json,"order_id": string,"order_kind": Database["public"]['Enums']["tab_kind"],"placed_at": string,"placed_by": string,"printed_at": string | null,"printed_by": string | null,"reprints": number,"station": Database["public"]['Enums']["print_station"],"tab_id": string,"table_label": string | null,"ticket_no": number | null,"venue_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "attempts"?: number,"claimed_at"?: string | null,"claimed_by"?: string | null,"created_at"?: string,"id"?: string,"last_error"?: string | null,"lines": Json,"order_id": string,"placed_at": string,"placed_by": string,"printed_at"?: string | null,"printed_by"?: string | null,"reprints"?: number,"station": Database["public"]['Enums']["print_station"],"tab_id": string,"table_label"?: string | null,"venue_id": string
+                    "attempts"?: number,"claimed_at"?: string | null,"claimed_by"?: string | null,"created_at"?: string,"customer_name"?: string | null,"id"?: string,"last_error"?: string | null,"lines": Json,"order_id": string,"order_kind"?: Database["public"]['Enums']["tab_kind"],"placed_at": string,"placed_by": string,"printed_at"?: string | null,"printed_by"?: string | null,"reprints"?: number,"station": Database["public"]['Enums']["print_station"],"tab_id": string,"table_label"?: string | null,"ticket_no"?: number | null,"venue_id": string
                   }
                   Update: {
-                    "attempts"?: number,"claimed_at"?: string | null,"claimed_by"?: string | null,"created_at"?: string,"id"?: string,"last_error"?: string | null,"lines"?: Json,"order_id"?: string,"placed_at"?: string,"placed_by"?: string,"printed_at"?: string | null,"printed_by"?: string | null,"reprints"?: number,"station"?: Database["public"]['Enums']["print_station"],"tab_id"?: string,"table_label"?: string | null,"venue_id"?: string
+                    "attempts"?: number,"claimed_at"?: string | null,"claimed_by"?: string | null,"created_at"?: string,"customer_name"?: string | null,"id"?: string,"last_error"?: string | null,"lines"?: Json,"order_id"?: string,"order_kind"?: Database["public"]['Enums']["tab_kind"],"placed_at"?: string,"placed_by"?: string,"printed_at"?: string | null,"printed_by"?: string | null,"reprints"?: number,"station"?: Database["public"]['Enums']["print_station"],"tab_id"?: string,"table_label"?: string | null,"ticket_no"?: number | null,"venue_id"?: string
                   }
                   Relationships: [
                     {

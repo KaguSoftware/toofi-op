@@ -1108,6 +1108,8 @@ const enLiteral = {
       reprint: 'REPRINT',
       table: 'Table {label}',
       noTable: 'No table',
+      takeaway: 'Takeaway {no}',
+      delivery: 'Delivery {no}',
       note: 'Note',
       items: {
         zero: 'No items',

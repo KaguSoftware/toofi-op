@@ -1101,6 +1101,8 @@ export const ar: Messages = {
       reprint: 'إعادة طباعة',
       table: 'طاولة {label}',
       noTable: 'بدون طاولة',
+      takeaway: 'سفري {no}',
+      delivery: 'توصيل {no}',
       note: 'ملاحظة',
       items: {
         zero: 'لا أصناف',

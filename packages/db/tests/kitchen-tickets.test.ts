@@ -12,6 +12,7 @@ import {
   endDb,
   sql,
   stackAvailable,
+  testIdemKey,
   type TestStaff,
 } from './helpers';
 import { addItems, makeMenu, openFreshDay, openTab, type Menu } from './money-fixtures';
@@ -22,6 +23,9 @@ interface Claimed {
   id: string;
   station: 'kitchen' | 'bar';
   table_label: string | null;
+  order_kind: 'dine_in' | 'takeaway' | 'delivery';
+  ticket_no: number | null;
+  customer_name: string | null;
   placed_by: string;
   lines: { qty: number; name_en: string; note: string | null; modifiers: { name_en: string }[] }[];
   reprints: number;
@@ -86,6 +90,29 @@ describe.skipIf(!up)('kitchen and bar tickets', () => {
   async function clearQueue() {
     await sql(`update kitchen_tickets set printed_at = now(), printed_by = 'TEST' where printed_at is null`);
   }
+
+  it('a takeaway ticket carries its number and the customer name, with no table', async () => {
+    await clearQueue();
+    const { data, error } = await appRpc(waiter.client, 'open_takeaway_tab', {
+      p_kind: 'takeaway',
+      p_customer_name: 'Omar',
+      p_customer_phone: null,
+      p_delivery_address: null,
+      p_idempotency_key: testIdemKey('kt-away'),
+    });
+    expect(error).toBeNull();
+    const opened = data as { tab_id: string; ticket_no: number };
+    await addItems(waiter, opened.tab_id, [{ menu_item_id: menu.burger, qty: 1 }]);
+    const got = (await claim('TILL-T1')).filter((t) => t.station === 'kitchen');
+    expect(got).toHaveLength(1);
+    expect(got[0]).toMatchObject({
+      table_label: null,
+      order_kind: 'takeaway',
+      ticket_no: opened.ticket_no,
+      customer_name: 'Omar',
+    });
+    await clearQueue();
+  });
 
   it('Send makes one ticket per station with the lines, the table and the waiter', async () => {
     await clearQueue();

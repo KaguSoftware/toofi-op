@@ -17,7 +17,7 @@ import {
   type PrinterRow,
   type RecentTicket,
 } from './ticketData';
-import { STATIONS, isPrinterHost, parsePort, ticketState, type Station, type StationStatus } from './ticketLogic';
+import { STATIONS, isPrinterHost, parsePort, ticketState, ticketWhere, type Station, type StationStatus } from './ticketLogic';
 import '../manage/manage.css';
 import './tickets.css';
 
@@ -104,7 +104,7 @@ export function TicketsScreen() {
       cell: (t) => <time dateTime={t.created_at}>{formatTime(new Date(t.created_at), locale)}</time>,
     },
     { key: 'station', header: tr('tickets.screen.colStation'), cell: (t) => tr(`tickets.station.${t.station}`) },
-    { key: 'table', header: tr('tickets.screen.colTable'), cell: (t) => t.table_label ?? tr('tickets.paper.noTable') },
+    { key: 'table', header: tr('tickets.screen.colTable'), cell: (t) => ticketWhere(t, tr) },
     { key: 'by', header: tr('tickets.screen.colBy'), cell: (t) => t.placed_by },
     {
       key: 'items',
@@ -140,7 +140,7 @@ export function TicketsScreen() {
           busy={busy}
           aria-label={tr('tickets.screen.reprintFor', {
             station: tr(`tickets.station.${t.station}`),
-            table: t.table_label ?? tr('tickets.paper.noTable'),
+            table: ticketWhere(t, tr),
           })}
           onClick={() => void run(() => reprintTicket(t.id), 'tickets.screen.reprinted')}
         >
