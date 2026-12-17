@@ -26,6 +26,7 @@
 | Answer a waiter call, accept or decline a guest order | ✓ | ✓ | ✓ | ✓ |
 | Print table QR cards, switch guest calls or guest ordering on and off (whole venue or one table) | | | ✓ | ✓ |
 | Replace a table's QR code | | | | ✓ |
+| Record expenses, staff wages and hours; see the profit report | | | | ✓ |
 
 "PIN" means the action needs a **manager PIN** (from a manager or owner) through `verify_manager_pin` → `consume_pin_grant`. When the actor is a manager or owner, the function records them as the authorizer with no extra PIN.
 
@@ -116,12 +117,19 @@ Unless noted, every table has `id uuid pk default gen_random_uuid()`, `venue_id 
   - `app.guest_sessions` (id, table_id, last_activity_at, expires_at, closed_at). The id is the guest's bearer credential. A session lives 90 minutes from its last activity.
   - `waiter_calls` (table_id, day_session_id, guest_session_id null, reason, called_at, answered_at, answered_by, idempotency_key; unique on table + day session where `answered_at` is null; unique on guest session + idempotency key).
   - `guest_orders` (table_id, day_session_id, guest_session_id null, status, items jsonb, quote jsonb, quoted_total iqd, sent_at, decided_at, decided_by, tab_id null, order_id null, idempotency_key; unique on guest session + idempotency key). `items` has the same shape as `add_items` input.
+- **Costs and profit** (added in `20261217230000_costs_profit.sql`; owner only, reads and writes):
+  - `expenses` (spent_on date, category `expense_category`, amount iqd, note, recorded_by, idempotency_key, voided_at/voided_by/void_reason). Categories: rent, utilities, salaries, supplies, maintenance, marketing, fees, other.
+  - `staff_wages` (staff_id, hourly_wage iqd, set_by, idempotency_key). Append-only: the newest row is the wage.
+  - `staff_hours` (staff_id, work_date, minutes 1–1440, hourly_wage snapshot, cost iqd, note, recorded_by, idempotency_key, void columns).
+  - An entry is never edited or deleted; it is cancelled once, with a reason (`app.void_expense`, `app.void_staff_hours`).
+  - `app.analytics_profit(from, to)`: sales (payments less refunds) − tax − food cost − stock losses − staff wages − expenses. Till paid-outs are shown but not taken off; stock deliveries reach profit through food cost.
 
 Every table has RLS enabled and a select policy for any active staff at the venue (`app.staff_role() is not null`), except:
 - `audit_log` and `till_shifts` of other staff: manager and above.
 - `ingredients` cost columns: these are readable by all staff in v1, which is accepted.
 - `table_links.token`: not client-readable (a column grant leaves it out, like `staff.pin_hash`). Managers and owners read tokens only through `app.table_qr_tokens()`.
 - `app.guest_sessions`: no client grants at all, like `app.pin_grants`.
+- `expenses`, `staff_wages`, `staff_hours`: the owner only.
 
 **Storage, the one client write.** The public bucket `menu-photos` (1 MB, WebP or JPEG) holds dish photos. Anyone may read it. A manager or owner uploads, replaces and deletes objects straight through the Storage API, only under their own venue's folder (`{venue_id}/…`), because a file cannot go through a SQL function. `app.set_menu_item_photo` then records the path, and `app.set_menu_category_icon` sets a category's icon; both are manager and owner, audited.
 
