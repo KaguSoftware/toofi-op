@@ -138,7 +138,11 @@ jobs:
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          OPERATOR_MENU_URL: ${{ vars.OPERATOR_MENU_URL }}
         run: |
+          if [ -z "$OPERATOR_MENU_URL" ]; then
+            echo "::warning::OPERATOR_MENU_URL is unset, so this release cannot print table QR cards. Set it once the guest menu site has its final address."
+          fi
           if [ -z "$OPERATOR_SUPABASE_URL" ] || [ -z "$OPERATOR_SUPABASE_ANON_KEY" ]; then
             echo "::error::OPERATOR_SUPABASE_URL / OPERATOR_SUPABASE_ANON_KEY are missing — the renderer would crash at startup by design"
             exit 1
@@ -244,6 +248,9 @@ jobs:
           VITE_SUPABASE_URL: ${{ secrets.OPERATOR_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.OPERATOR_SUPABASE_ANON_KEY }}
           VITE_APP_VERSION: ${{ needs.prepare.outputs.version }}
+          # The guest menu address printed into every table's QR code. Without it a
+          # release build refuses to print table cards (QrCodesPanel).
+          VITE_MENU_URL: ${{ vars.OPERATOR_MENU_URL }}
         run: pnpm --filter @rop/operator build
 
       # SUPABASE_URL is baked into the shell's CSP connect-src (esbuild.config.mjs).
@@ -377,6 +384,9 @@ jobs:
           VITE_SUPABASE_URL: ${{ secrets.OPERATOR_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.OPERATOR_SUPABASE_ANON_KEY }}
           VITE_APP_VERSION: ${{ needs.prepare.outputs.version }}
+          # The guest menu address printed into every table's QR code. Without it a
+          # release build refuses to print table cards (QrCodesPanel).
+          VITE_MENU_URL: ${{ vars.OPERATOR_MENU_URL }}
         run: pnpm --filter @rop/operator build
 
       # SUPABASE_URL is baked into the shell's CSP connect-src (esbuild.config.mjs).
