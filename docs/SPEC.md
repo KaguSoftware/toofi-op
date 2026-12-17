@@ -122,7 +122,7 @@ Unless noted, every table has `id uuid pk default gen_random_uuid()`, `venue_id 
   - `staff_wages` (staff_id, hourly_wage iqd, set_by, idempotency_key). Append-only: the newest row is the wage.
   - `staff_hours` (staff_id, work_date, minutes 1–1440, hourly_wage snapshot, cost iqd, note, recorded_by, idempotency_key, void columns).
   - An entry is never edited or deleted; it is cancelled once, with a reason (`app.void_expense`, `app.void_staff_hours`).
-  - `app.analytics_profit(from, to)`: sales (payments less refunds) − tax − food cost − stock losses − staff wages − expenses. Till paid-outs are shown but not taken off; stock deliveries reach profit through food cost.
+  - `app.analytics_profit(from, to)`: sales (payments less refunds) − tax − food cost − food cost of dishes given on the house − stock losses − staff wages − expenses. Till paid-outs are shown but not taken off; stock deliveries reach profit through food cost.
 
 Every table has RLS enabled and a select policy for any active staff at the venue (`app.staff_role() is not null`), except:
 - `audit_log` and `till_shifts` of other staff: manager and above.

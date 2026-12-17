@@ -66,6 +66,7 @@ describe('profitLines', () => {
       tax: 50_000,
       food_cost: 300_000,
       uncosted_sales: 0,
+      comps: 0,
       stock_losses: 10_000,
       wages: 120_000,
       wage_minutes: 2400,
@@ -77,5 +78,11 @@ describe('profitLines', () => {
     const lines = profitLines(p);
     expect(lines.map((l) => l.key)).toEqual(['sales', 'tax', 'food_cost', 'stock_losses', 'wages', 'expenses']);
     expect(lines.reduce((s, l) => s + l.amount, 0)).toBe(p.profit);
+  });
+  it('shows dishes given on the house after food cost when there were some', () => {
+    const p = { sales: 100_000, tax: 0, food_cost: 30_000, comps: 4_000, stock_losses: 0, wages: 0, expenses: { total: 0, by_category: [] }, profit: 66_000 } as unknown as Profit;
+    const lines = profitLines(p);
+    expect(lines.map((l) => l.key)).toEqual(['sales', 'tax', 'food_cost', 'comps', 'stock_losses', 'wages', 'expenses']);
+    expect(lines.reduce((s, l) => s + l.amount, 0)).toBe(66_000);
   });
 });

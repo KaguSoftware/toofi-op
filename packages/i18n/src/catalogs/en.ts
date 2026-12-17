@@ -796,7 +796,7 @@ const enLiteral = {
     tabs: { label: 'Report sections', overview: 'Overview', sales: 'Sales', menu: 'Menu', stock: 'Stock', staff: 'Staff', profit: 'Profit' },
     profit: {
       title: 'Profit',
-      hint: 'Sales, less tax, food cost, stock losses, staff wages and expenses for the same days.',
+      hint: 'Sales, less tax, food cost (including dishes given on the house), stock losses, staff wages and expenses for the same days.',
       profit: 'Profit',
       sales: 'Sales',
       margin: '{pct} of sales after tax',
@@ -805,6 +805,7 @@ const enLiteral = {
         sales: 'Sales (payments less refunds)',
         tax: 'Tax collected',
         food_cost: 'Food cost',
+        comps: 'Food cost of dishes on the house',
         stock_losses: 'Stock losses',
         wages: 'Staff wages',
         expenses: 'Expenses',

@@ -65,6 +65,8 @@ export interface Profit {
   tax: number;
   food_cost: number;
   uncosted_sales: number;
+  /** Food cost of dishes given on the house: off the bill, but the stock was used. */
+  comps: number;
   stock_losses: number;
   wages: number;
   wage_minutes: number;
@@ -112,16 +114,18 @@ export function activeTotal<T extends { voided_at: string | null }>(rows: readon
 /** A note is needed when the category alone does not say what the money was for. */
 export const noteNeeded = (category: string, note: string): boolean => category === 'other' && note.trim() === '';
 
-export type ProfitLineKey = 'sales' | 'tax' | 'food_cost' | 'stock_losses' | 'wages' | 'expenses';
+export type ProfitLineKey = 'sales' | 'tax' | 'food_cost' | 'comps' | 'stock_losses' | 'wages' | 'expenses';
 
-/** The profit report's lines, top to bottom: sales first, then each cost taken off it. */
+/** The profit report's lines, top to bottom: sales first, then each cost taken off it. On-the-house shows only when there was some. */
 export function profitLines(p: Profit): { key: ProfitLineKey; amount: number }[] {
-  return [
+  const lines: { key: ProfitLineKey; amount: number }[] = [
     { key: 'sales', amount: p.sales },
     { key: 'tax', amount: -p.tax },
     { key: 'food_cost', amount: -p.food_cost },
+    { key: 'comps', amount: -p.comps },
     { key: 'stock_losses', amount: -p.stock_losses },
     { key: 'wages', amount: -p.wages },
     { key: 'expenses', amount: -p.expenses.total },
   ];
+  return lines.filter((l) => l.key !== 'comps' || l.amount !== 0);
 }
