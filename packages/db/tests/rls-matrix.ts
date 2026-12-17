@@ -319,4 +319,27 @@ export const RPC_MATRIX: readonly RpcRule[] = [
   },
   { fn: 'cost_entries', args: { p_from: '2000-01-02', p_to: '2000-01-01' }, allow: OWNER_ONLY, note: 'INVALID_RANGE' },
   { fn: 'analytics_profit', args: { p_from: '2000-01-02', p_to: '2000-01-01' }, allow: OWNER_ONLY, note: 'INVALID_RANGE' },
+
+  // --- kitchen and bar tickets (20261217+) ---
+  { fn: 'claim_kitchen_tickets', args: { p_device: 'rls matrix' }, allow: ALL_STAFF, note: 'INVALID_DEVICE' },
+  {
+    fn: 'finish_kitchen_ticket',
+    args: { p_ticket_id: NO_ROW, p_device: 'RLS-MATRIX', p_error: null },
+    allow: ALL_STAFF,
+    note: 'returns {ok:false}',
+  },
+  { fn: 'reprint_kitchen_ticket', args: { p_ticket_id: NO_ROW }, allow: MANAGER_UP, note: 'TICKET_NOT_FOUND' },
+  {
+    fn: 'set_ticket_printer',
+    args: { p_station: 'grill', p_host: '', p_port: 9100 },
+    allow: MANAGER_UP,
+    note: 'INVALID_STATION',
+  },
+  {
+    fn: 'set_menu_category_station',
+    args: { p_category_id: NO_ROW, p_station: 'bar' },
+    allow: MANAGER_UP,
+    note: 'CATEGORY_NOT_FOUND',
+  },
+  { fn: 'ticket_print_status', args: {}, allow: ALL_STAFF, note: 'read only' },
 ];

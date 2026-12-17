@@ -149,6 +149,9 @@ export type Database = {
 "cancel_tab":
 { Args: { "p_reason": string,"p_tab_id": string }; Returns: Json
                            },
+"claim_kitchen_tickets":
+{ Args: { "p_device": string }; Returns: Json
+                           },
 "claim_replay":
 { Args: { "p_key": string }; Returns: Json
                            },
@@ -187,6 +190,9 @@ export type Database = {
                            },
 "finalize_count":
 { Args: { "p_count_id": string }; Returns: Json
+                           },
+"finish_kitchen_ticket":
+{ Args: { "p_device": string,"p_error"?: string,"p_ticket_id": string }; Returns: Json
                            },
 "finish_replay":
 { Args: { "p_key": string,"p_result": Json }; Returns: Json
@@ -324,6 +330,9 @@ export type Database = {
 "report_item_margins":
 { Args: { "p_from": string,"p_to": string }; Returns: Json
                            },
+"reprint_kitchen_ticket":
+{ Args: { "p_ticket_id": string }; Returns: Json
+                           },
 "revoke_user_sessions":
 { Args: { "p_user_id": string }; Returns: number
                            },
@@ -362,6 +371,9 @@ export type Database = {
 "set_menu_category_icon":
 { Args: { "p_category_id": string,"p_icon": string }; Returns: Json
                            },
+"set_menu_category_station":
+{ Args: { "p_category_id": string,"p_station": string }; Returns: Json
+                           },
 "set_menu_item_active":
 { Args: { "p_active": boolean,"p_id": string }; Returns: undefined
                            },
@@ -395,6 +407,9 @@ export type Database = {
 "set_table_guest_enabled":
 { Args: { "p_enabled": boolean,"p_table_id": string }; Returns: Json
                            },
+"set_ticket_printer":
+{ Args: { "p_host": string,"p_port"?: number,"p_station": string }; Returns: Json
+                           },
 "settle_tab":
 { Args: { "p_amount": number,"p_device_id": string,"p_idempotency_key": string,"p_method": Database["public"]['Enums']["payment_method"],"p_tab_id": string,"p_tendered": number }; Returns: Json
                            },
@@ -425,6 +440,9 @@ export type Database = {
             }[]
                            },
 "table_qr_tokens":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"ticket_print_status":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
 "till_shift_status":
@@ -869,16 +887,50 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"menu_categories": {
+                },"kitchen_tickets": {
                   Row: {
-                    "created_at": string,"icon": string,"id": string,"is_active": boolean,"name_ar": string,"name_en": string,"sort": number,"venue_id": string
+                    "attempts": number,"claimed_at": string | null,"claimed_by": string | null,"created_at": string,"id": string,"last_error": string | null,"lines": Json,"order_id": string,"placed_at": string,"placed_by": string,"printed_at": string | null,"printed_by": string | null,"reprints": number,"station": Database["public"]['Enums']["print_station"],"tab_id": string,"table_label": string | null,"venue_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"icon"?: string,"id"?: string,"is_active"?: boolean,"name_ar": string,"name_en": string,"sort"?: number,"venue_id"?: string
+                    "attempts"?: number,"claimed_at"?: string | null,"claimed_by"?: string | null,"created_at"?: string,"id"?: string,"last_error"?: string | null,"lines": Json,"order_id": string,"placed_at": string,"placed_by": string,"printed_at"?: string | null,"printed_by"?: string | null,"reprints"?: number,"station": Database["public"]['Enums']["print_station"],"tab_id": string,"table_label"?: string | null,"venue_id": string
                   }
                   Update: {
-                    "created_at"?: string,"icon"?: string,"id"?: string,"is_active"?: boolean,"name_ar"?: string,"name_en"?: string,"sort"?: number,"venue_id"?: string
+                    "attempts"?: number,"claimed_at"?: string | null,"claimed_by"?: string | null,"created_at"?: string,"id"?: string,"last_error"?: string | null,"lines"?: Json,"order_id"?: string,"placed_at"?: string,"placed_by"?: string,"printed_at"?: string | null,"printed_by"?: string | null,"reprints"?: number,"station"?: Database["public"]['Enums']["print_station"],"tab_id"?: string,"table_label"?: string | null,"venue_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "kitchen_tickets_order_id_fkey"
+      columns: ["order_id"]
+isOneToOne: false
+      referencedRelation: "orders"
+      referencedColumns: ["id"]
+    },
+                    {
+      foreignKeyName: "kitchen_tickets_tab_id_fkey"
+      columns: ["tab_id"]
+isOneToOne: false
+      referencedRelation: "tabs"
+      referencedColumns: ["id"]
+    },
+                    {
+      foreignKeyName: "kitchen_tickets_venue_id_fkey"
+      columns: ["venue_id"]
+isOneToOne: false
+      referencedRelation: "venues"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"menu_categories": {
+                  Row: {
+                    "created_at": string,"icon": string,"id": string,"is_active": boolean,"name_ar": string,"name_en": string,"print_station": Database["public"]['Enums']["print_station"],"sort": number,"venue_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"icon"?: string,"id"?: string,"is_active"?: boolean,"name_ar": string,"name_en": string,"print_station"?: Database["public"]['Enums']["print_station"],"sort"?: number,"venue_id"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"icon"?: string,"id"?: string,"is_active"?: boolean,"name_ar"?: string,"name_en"?: string,"print_station"?: Database["public"]['Enums']["print_station"],"sort"?: number,"venue_id"?: string
                   }
                   Relationships: [
                     {
@@ -1711,6 +1763,33 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"ticket_printers": {
+                  Row: {
+                    "host": string,"port": number,"station": Database["public"]['Enums']["print_station"],"updated_at": string,"updated_by": string,"venue_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "host": string,"port"?: number,"station": Database["public"]['Enums']["print_station"],"updated_at"?: string,"updated_by": string,"venue_id"?: string
+                  }
+                  Update: {
+                    "host"?: string,"port"?: number,"station"?: Database["public"]['Enums']["print_station"],"updated_at"?: string,"updated_by"?: string,"venue_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "ticket_printers_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "staff"
+      referencedColumns: ["id"]
+    },
+                    {
+      foreignKeyName: "ticket_printers_venue_id_fkey"
+      columns: ["venue_id"]
+isOneToOne: false
+      referencedRelation: "venues"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"till_shifts": {
                   Row: {
                     "closed_at": string | null,"closed_by": string | null,"counted_cash": number | null,"created_at": string,"device_id": string,"expected_cash": number | null,"id": string,"opened_at": string,"opening_float": number,"staff_id": string,"variance": number | null,"venue_id": string
@@ -1924,7 +2003,7 @@ isOneToOne: false
             [_ in never]: never
           }
           Enums: {
-            "adjustment_kind": "discount_percent"|"discount_amount","cash_movement_kind": "paid_out"|"pay_in"|"drop","expense_category": "rent"|"utilities"|"salaries"|"supplies"|"maintenance"|"marketing"|"fees"|"other","guest_order_status": "pending"|"accepted"|"declined","movement_kind": "delivery"|"sale"|"void_return"|"waste"|"count_adjust","payment_method": "cash"|"card","staff_role": "waiter"|"cashier"|"manager"|"owner","stock_unit": "g"|"ml"|"pc","tab_kind": "dine_in"|"takeaway"|"delivery","tab_status": "open"|"settled"|"void","waiter_call_reason": "order"|"bill"|"water"|"help"
+            "adjustment_kind": "discount_percent"|"discount_amount","cash_movement_kind": "paid_out"|"pay_in"|"drop","expense_category": "rent"|"utilities"|"salaries"|"supplies"|"maintenance"|"marketing"|"fees"|"other","guest_order_status": "pending"|"accepted"|"declined","movement_kind": "delivery"|"sale"|"void_return"|"waste"|"count_adjust","payment_method": "cash"|"card","print_station": "kitchen"|"bar","staff_role": "waiter"|"cashier"|"manager"|"owner","stock_unit": "g"|"ml"|"pc","tab_kind": "dine_in"|"takeaway"|"delivery","tab_status": "open"|"settled"|"void","waiter_call_reason": "order"|"bill"|"water"|"help"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -2044,7 +2123,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "adjustment_kind": ["discount_percent", "discount_amount"],"cash_movement_kind": ["paid_out", "pay_in", "drop"],"expense_category": ["rent", "utilities", "salaries", "supplies", "maintenance", "marketing", "fees", "other"],"guest_order_status": ["pending", "accepted", "declined"],"movement_kind": ["delivery", "sale", "void_return", "waste", "count_adjust"],"payment_method": ["cash", "card"],"staff_role": ["waiter", "cashier", "manager", "owner"],"stock_unit": ["g", "ml", "pc"],"tab_kind": ["dine_in", "takeaway", "delivery"],"tab_status": ["open", "settled", "void"],"waiter_call_reason": ["order", "bill", "water", "help"]
+            "adjustment_kind": ["discount_percent", "discount_amount"],"cash_movement_kind": ["paid_out", "pay_in", "drop"],"expense_category": ["rent", "utilities", "salaries", "supplies", "maintenance", "marketing", "fees", "other"],"guest_order_status": ["pending", "accepted", "declined"],"movement_kind": ["delivery", "sale", "void_return", "waste", "count_adjust"],"payment_method": ["cash", "card"],"print_station": ["kitchen", "bar"],"staff_role": ["waiter", "cashier", "manager", "owner"],"stock_unit": ["g", "ml", "pc"],"tab_kind": ["dine_in", "takeaway", "delivery"],"tab_status": ["open", "settled", "void"],"waiter_call_reason": ["order", "bill", "water", "help"]
           }
         }
 } as const

@@ -514,6 +514,24 @@ export const ERROR_CODE_KEYS = {
     en: 'This hours entry is no longer here. Refresh the list.',
     ar: 'قيد الساعات هذا لم يعد موجوداً. حدّث القائمة.',
   },
+
+  // --- kitchen and bar tickets (20261217+) ---
+  INVALID_DEVICE: {
+    en: 'This till has no station name yet. Set it up again on the till.',
+    ar: 'هذا الصندوق بلا اسم محطة بعد. أعد إعداده على الصندوق.',
+  },
+  TICKET_NOT_FOUND: {
+    en: 'That kitchen ticket no longer exists.',
+    ar: 'تذكرة المطبخ هذه لم تعد موجودة.',
+  },
+  INVALID_PRINTER: {
+    en: 'Enter the printer address as four numbers, like 192.168.1.50, on the restaurant network.',
+    ar: 'أدخل عنوان الطابعة بأربعة أرقام، مثل 192.168.1.50، على شبكة المطعم.',
+  },
+  INVALID_STATION: {
+    en: 'Pick kitchen or bar.',
+    ar: 'اختر المطبخ أو البار.',
+  },
 } as const satisfies Record<string, ErrorText>;
 
 export type ErrorCode = keyof typeof ERROR_CODE_KEYS;

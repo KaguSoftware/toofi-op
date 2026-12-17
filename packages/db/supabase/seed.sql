@@ -110,6 +110,8 @@ select md5('cat:' || c.k)::uuid, c.en, c.ar, c.sort, c.icon
     ('cold',      'Cold Drinks',  'مشروبات باردة',  7, 'cold_drink')
   ) as c (k, en, ar, sort, icon)
 on conflict (id) do nothing;
+-- Drinks print at the bar, everything else in the kitchen.
+update menu_categories set print_station = 'bar' where icon in ('hot_drink', 'cold_drink');
 
 -- ---------------------------------------------------------------------------
 -- Menu items (price in IQD, tax-inclusive)
