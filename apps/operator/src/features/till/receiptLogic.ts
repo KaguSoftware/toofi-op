@@ -1,6 +1,7 @@
 // Pure: the receipt as a small 80 mm-friendly HTML document. Every figure is a server
 // figure (compute_tab_totals / payments); nothing is recomputed here.
 import { formatDateTime, formatIQD, makeT, type Locale } from '@rop/i18n';
+import { printLogoSvg } from '../../lib/printLogo';
 import type { Method, Totals } from './tillLogic';
 
 export interface ReceiptSettings {
@@ -47,6 +48,7 @@ const esc = (s: string): string =>
 const STYLE = `@page{size:80mm auto;margin:0}
 body{width:72mm;margin:0 auto;padding:4mm 0;font:13px/1.35 system-ui,sans-serif;color:#000}
 h1{font-size:16px;text-align:center;margin:0 0 2mm}
+.logo{display:block;margin:0 auto 2mm;width:auto}
 p{margin:0}.c{text-align:center}
 table{width:100%;border-collapse:collapse}
 td{padding:1px 0;vertical-align:top}td.n{text-align:end;white-space:nowrap}
@@ -97,6 +99,7 @@ export function buildReceiptHtml(i: ReceiptInput): string {
 <html lang="${locale}" dir="${locale === 'ar' ? 'rtl' : 'ltr'}">
 <head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${RECEIPT_CSP}"><title>${esc(tr('till.receipt.title'))}</title><style>${STYLE}</style></head>
 <body>
+${printLogoSvg(locale)}
 ${header ? `<h1>${esc(header)}</h1>` : ''}
 ${i.tab.tableLabel ? `<p>${esc(tr('till.receipt.table'))}: ${esc(i.tab.tableLabel)}</p>` : ''}
 <p>${esc(formatDateTime(when, locale))}</p>

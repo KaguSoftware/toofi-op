@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildReceiptHtml, type ReceiptInput } from './receiptLogic';
+import { BRAND_MARK, BRAND_WORDMARK } from '../../lib/brandShapes';
 
 const input: ReceiptInput = {
   settings: {
@@ -49,6 +50,15 @@ describe('buildReceiptHtml', () => {
     expect(html).toContain('شاي');
     expect(html).not.toContain('Cafe');
     expect(html).toContain('الباقي');
+  });
+
+  it('prints the Lilan logo: the wordmark in English, the Arabic logo in Arabic', () => {
+    const en = buildReceiptHtml(input);
+    const ar = buildReceiptHtml({ ...input, locale: 'ar' });
+    expect(en).toContain(`<svg class="logo" viewBox="${BRAND_WORDMARK.viewBox}"`);
+    expect(ar).toContain(`<svg class="logo" viewBox="${BRAND_MARK.viewBox}"`);
+    // Inline shapes only: nothing for the receipt CSP to block.
+    expect(en).not.toMatch(/<img|href=|src=/);
   });
 
   it('omits the discount row, change and empty header when there are none', () => {
