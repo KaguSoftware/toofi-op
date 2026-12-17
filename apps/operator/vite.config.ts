@@ -40,11 +40,11 @@ function cspPlugin(supabaseUrl: string | undefined): Plugin {
   };
 }
 
-/** Puts the product name from brand.config.json in the document title. */
+/** Puts the display name from brand.config.json in the document title. */
 function titlePlugin(): Plugin {
   return {
     name: 'rop:title',
-    transformIndexHtml: (html) => html.replace('<title>Operator</title>', `<title>${brand.productName}</title>`),
+    transformIndexHtml: (html) => html.replace('<title>Operator</title>', `<title>${brand.displayName}</title>`),
   };
 }
 
@@ -52,8 +52,8 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_');
   return {
     plugins: [react(), cspPlugin(env.VITE_SUPABASE_URL), titlePlugin()],
-    // The product name is a placeholder kept in brand.config.json; nothing else spells it out.
-    define: { __PRODUCT_NAME__: JSON.stringify(brand.productName) },
+    // The name people see (displayName) lives in brand.config.json; nothing else spells it out.
+    define: { __PRODUCT_NAME__: JSON.stringify(brand.displayName) },
     // The built SPA is loaded from file:// inside the Electron shell.
     base: './',
     server: { port: 5174, strictPort: true },

@@ -73,7 +73,7 @@ const config = {
   // binaries); package.json keeps the caret range for pnpm. Bump together.
   electronVersion: '33.4.11',
   // One 1024px png; electron-builder derives icon.ico / icon.icns from it.
-  // Placeholder artwork until the client's brand files land (assets/icon.svg).
+  // The Lilan Arabic logo on burgundy (assets/icon.svg).
   icon: 'assets/icon.png',
   directories: {
     output: 'release',

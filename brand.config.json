@@ -1,5 +1,6 @@
 {
   "productName": "Kagu Restaurant",
+  "displayName": "Lilan",
   "appId": "com.kagu.restaurant.operator",
   "packageScope": "@rop",
   "releasesOwner": "KaguSoftware",

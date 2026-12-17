@@ -66,7 +66,7 @@ function reportFatalStartup(error: unknown): void {
     logFile = ''; // userData unwritable: the dialog still carries the message
   }
   dialog.showErrorBox(
-    `${brand.productName} could not start`,
+    `${brand.displayName} could not start`,
     `${detail}${logFile ? `\n\nSaved to ${logFile}` : ''}`,
   );
   app.exit(1);

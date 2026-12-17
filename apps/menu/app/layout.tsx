@@ -11,7 +11,7 @@ import { requestLocale } from '@/lib/server/locale';
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await requestLocale();
-  return { title: brand.productName, description: t(locale, 'guest.meta.description'), robots: { index: false, follow: false } };
+  return { title: brand.displayName, description: t(locale, 'guest.meta.description'), robots: { index: false, follow: false } };
 }
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' };

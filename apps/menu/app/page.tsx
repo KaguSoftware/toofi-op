@@ -40,7 +40,7 @@ export default async function MenuPage({ searchParams }: { searchParams: Promise
     <GuestScreen
       copy={guestCopy(locale)}
       locale={locale}
-      venueName={result.menu?.venueName || brand.productName}
+      venueName={result.menu?.venueName || brand.displayName}
       menuState={result.status}
       menu={result.menu ? toMenuView(result.menu, locale) : null}
       initialStatus={status}

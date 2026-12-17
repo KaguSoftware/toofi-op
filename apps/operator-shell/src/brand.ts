@@ -3,6 +3,9 @@
 // path to the file and a rename stays a one-file change.
 
 export interface Brand {
+  /** The name people see (window title, dialogs). */
+  displayName: string;
+  /** The installed app's name. Kept as it is so installed tills keep their userData (station.json) and updates. */
   productName: string;
   appId: string;
   releasesOwner: string;
