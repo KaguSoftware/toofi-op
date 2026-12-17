@@ -98,7 +98,7 @@ describe.skipIf(!up)('kitchen and bar tickets', () => {
       p_customer_name: 'Omar',
       p_customer_phone: null,
       p_delivery_address: null,
-      p_idempotency_key: testIdemKey('kt-away'),
+      p_idempotency_key: testIdemKey('kt_away'),
     });
     expect(error).toBeNull();
     const opened = data as { tab_id: string; ticket_no: number };
