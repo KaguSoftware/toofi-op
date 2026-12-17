@@ -49,12 +49,12 @@
   background: var(--rop-success-tint); color: var(--rop-success); font-weight: 600;
 }
 
-/* Seated: deep forest with a copper star, led by the amount due. */
+/* Seated: wine with the identity's ornament in the corner, one shade lighter, led by the amount due. */
 .floor__table[data-state='occupied'] {
-  background: var(--rop-zakhrafa-on-dark) right -18px bottom -18px / 72px no-repeat, var(--rop-grad-brand);
+  background: var(--rop-zakhrafa-corner) right -10px bottom -2px / 5.5rem auto no-repeat, var(--rop-grad-brand);
   border-color: transparent; color: var(--rop-on-brand); box-shadow: var(--rop-shadow-brand);
 }
-[dir='rtl'] .floor__table[data-state='occupied'] { background-position: left -18px bottom -18px, 0 0; }
+[dir='rtl'] .floor__table[data-state='occupied'] { background-position: left -10px bottom -2px, 0 0; }
 .floor__table[data-state='occupied']:hover { border-color: transparent; }
 .floor__table[data-state='occupied'] .floor__meta { color: var(--rop-on-brand-muted); }
 .floor__table[data-state='occupied'] .floor__meta--seats { display: none; }
@@ -68,7 +68,7 @@
 .floor__table[data-long='true'] .floor__time { background: var(--rop-warning); color: var(--rop-on-warning); font-weight: 600; }
 .floor__table[data-long='true'] .floor__time .rop-icon { animation: rop-beat 1.6s ease-in-out infinite; }
 
-/* Your own table: a copper ring and a copper "Your table" chip. */
+/* Your own table: a peach ring and a peach "Your table" chip. */
 .floor__table[data-mine='true'] { box-shadow: 0 0 0 3px var(--rop-copper), var(--rop-shadow-brand); }
 .floor__table[data-mine='true'][data-long='true'] { box-shadow: 0 0 0 3px var(--rop-warning), 0 0 0 6px var(--rop-copper), var(--rop-shadow-brand); }
 .floor__mine { display: inline-flex; align-items: center; gap: 2px; padding-inline: var(--rop-space-2); border-radius: 999px; background: var(--rop-copper); color: var(--rop-brand-deep); font-weight: 600; }

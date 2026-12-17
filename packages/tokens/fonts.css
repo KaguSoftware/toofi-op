@@ -1,8 +1,12 @@
-/* IBM Plex Sans and IBM Plex Sans Arabic, 400/500/600, bundled locally: both apps allow
-   fonts from 'self' only (no font CDN). Latin and Arabic subsets. */
-@import '@fontsource/ibm-plex-sans/latin-400.css';
-@import '@fontsource/ibm-plex-sans/latin-500.css';
-@import '@fontsource/ibm-plex-sans/latin-600.css';
-@import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
-@import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
-@import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
+/* The Lilan identity sets Latin in Garamond and Arabic in Rawasi Display. The app bundles EB Garamond
+   (the open-licence Garamond) and, until TAQ Studio's licensed Rawasi Display files arrive,
+   Noto Naskh Arabic. 400/500/600/700, bundled locally: both apps allow fonts from 'self' only
+   (no font CDN). Latin and Arabic subsets. */
+@import '@fontsource/eb-garamond/latin-400.css';
+@import '@fontsource/eb-garamond/latin-500.css';
+@import '@fontsource/eb-garamond/latin-600.css';
+@import '@fontsource/eb-garamond/latin-700.css';
+@import '@fontsource/noto-naskh-arabic/arabic-400.css';
+@import '@fontsource/noto-naskh-arabic/arabic-500.css';
+@import '@fontsource/noto-naskh-arabic/arabic-600.css';
+@import '@fontsource/noto-naskh-arabic/arabic-700.css';

@@ -1,5 +1,5 @@
 /* Global styles and the kit's shared rules. The tokens (every --rop-* value), the font faces
-   and the zakhrafa assets live in @rop/tokens, imported first so everything below can use them. */
+   and the ornament assets live in @rop/tokens, imported first so everything below can use them. */
 @import '@rop/tokens/fonts.css';
 @import '@rop/tokens/tokens.css';
 
@@ -7,24 +7,19 @@
 *, *::before, *::after { box-sizing: border-box; }
 body {
   margin: 0; min-block-size: 100dvh;
-  /* Two soft glows, terra cotta and forest, so the cream never reads as flat. */
-  background:
-    radial-gradient(60rem 28rem at 100% -6rem, oklch(0.9 0.04 60 / 0.6), transparent 70%),
-    radial-gradient(44rem 26rem at -8rem 110%, oklch(0.88 0.035 150 / 0.45), transparent 70%),
-    var(--rop-bg);
+  background: var(--rop-bg);
   color: var(--rop-text);
   font: var(--rop-font) / var(--rop-leading) var(--rop-font-family);
-  font-variant-numeric: tabular-nums;
+  /* Garamond's default figures are old-style; money and counts need lining, fixed-width ones. */
+  font-variant-numeric: lining-nums tabular-nums;
   -webkit-text-size-adjust: 100%;
 }
-/* Woven eight-point stars behind the content. Fixed, so it stays still while a screen scrolls. The mask is
-   inlined because the desktop app loads from file://, where a mask file would be blocked. */
+/* Big diamonds behind the content, the identity's diamond pattern scaled up so only a few show.
+   Fixed, so it stays still while a screen scrolls. Drawn in CSS: no file to load under file://. */
 body::before {
   content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: var(--rop-zakhrafa-page);
-  --mask: url('@rop/tokens/zakhrafa-page.svg?inline') 0 0 / 300px;
-  -webkit-mask: var(--mask); mask: var(--mask);
-  mask-mode: luminance;
+  background: conic-gradient(from 45deg, var(--rop-zakhrafa-page) 25%, transparent 0 50%, var(--rop-zakhrafa-page) 0 75%, transparent 0)
+    0 0 / var(--rop-zakhrafa-page-size) var(--rop-zakhrafa-page-size);
 }
 @media print { body::before { display: none; } }
 h1 { font-size: var(--rop-font-xl); font-weight: 600; line-height: 1.2; margin-block: 0 var(--rop-space-4); }
@@ -34,7 +29,7 @@ p { margin-block: 0 var(--rop-space-2); }
 a { color: var(--rop-brand); text-underline-offset: 0.2em; }
 strong, b { font-weight: 600; }
 :focus-visible { outline: 3px solid var(--rop-terra); outline-offset: 2px; }
-/* On forest surfaces terra cotta is too close in lightness; the ring turns copper (4:1 there). */
+/* On burgundy and wine surfaces crimson is too close in lightness; the ring turns peach there. */
 .rop-side :focus-visible, .floor__table[data-state='occupied']:focus-visible { outline-color: var(--rop-copper); }
 
 .rop-sr-only {
@@ -44,8 +39,8 @@ strong, b { font-weight: 600; }
 .rop-skip { position: absolute; inset-inline-start: var(--rop-space-2); inset-block-start: -4rem; z-index: 20; }
 .rop-skip:focus { inset-block-start: var(--rop-space-2); }
 
-/* Buttons. Secondary is raised paper that lifts under the pointer; primary is lapis and
-   appears once per screen; danger is outlined red. Every press gives a small squeeze. */
+/* Buttons. Secondary is raised paper that lifts under the pointer; primary is crimson and
+   appears once per screen; danger is outlined brick red. Every press gives a small squeeze. */
 .rop-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--rop-space-2);
   min-block-size: var(--rop-target); min-inline-size: var(--rop-target);
@@ -65,7 +60,7 @@ strong, b { font-weight: 600; }
 .rop-btn--primary:active:not(:disabled) { background: var(--rop-grad-terra-hover); }
 @media (hover: hover) {
   .rop-btn:hover:not(:disabled) { box-shadow: var(--rop-shadow-md); }
-  .rop-btn--primary:hover:not(:disabled) { box-shadow: 0 12px 24px -10px oklch(0.5 0.14 36 / 0.65), inset 0 1px 0 oklch(1 0 0 / 0.2); }
+  .rop-btn--primary:hover:not(:disabled) { box-shadow: 0 12px 24px -10px oklch(0.38 0.13 18 / 0.6), inset 0 1px 0 oklch(1 0 0 / 0.12); }
 }
 .rop-btn--danger { border-color: var(--rop-danger-border); color: var(--rop-danger); }
 /* Tabs and pressed toggles: quiet until chosen, then a tint plus weight (never colour alone). */
@@ -78,7 +73,7 @@ strong, b { font-weight: 600; }
 .rop-segmented {
   display: inline-flex; flex-wrap: wrap; gap: 2px; max-inline-size: 100%;
   padding: 3px; border-radius: calc(var(--rop-radius) + 3px); background: var(--rop-panel-sunk);
-  box-shadow: inset 0 1px 2px oklch(0.25 0.04 167 / 0.1);
+  box-shadow: inset 0 1px 2px oklch(0.27 0.09 16 / 0.1);
 }
 .rop-segmented > .rop-btn, .rop-segmented > a {
   flex: 1 0 auto; background: transparent; border-color: transparent; color: var(--rop-text-muted); white-space: nowrap; box-shadow: none;
@@ -151,7 +146,7 @@ legend { padding-inline: var(--rop-space-1); font-weight: 500; }
 
 /* States, tables, money, pad */
 .rop-state { padding: var(--rop-space-5) var(--rop-space-4); text-align: center; color: var(--rop-text-muted); }
-/* Loading: a lapis ring turns beside the words. */
+/* Loading: a crimson ring turns beside the words. */
 p.rop-state[role='status'] { display: flex; align-items: center; justify-content: center; gap: var(--rop-space-2); }
 p.rop-state[role='status']::before {
   content: ''; inline-size: 1.25rem; block-size: 1.25rem; border-radius: 50%;
@@ -163,7 +158,7 @@ p.rop-state[role='status']::before {
 .rop-main > .rop-state:not(.rop-state--error), .rop-main > section > .rop-state:not(.rop-state--error) {
   border-radius: var(--rop-radius-xl); background: var(--rop-panel); box-shadow: var(--rop-shadow-md);
 }
-.rop-state--empty::before { content: ''; display: block; inline-size: 2.5rem; block-size: 2.5rem; margin: 0 auto var(--rop-space-3); background: var(--rop-zakhrafa-star) center / contain no-repeat; opacity: 0.9; }
+.rop-state--empty::before { content: ''; display: block; inline-size: 3rem; block-size: 4rem; margin: 0 auto var(--rop-space-3); background: var(--rop-zakhrafa-motif) center / contain no-repeat; }
 .rop-state--error { color: var(--rop-text); background: var(--rop-panel-danger); border: 1px solid var(--rop-danger-border); border-radius: var(--rop-radius); }
 .rop-state--error h2 { color: var(--rop-danger); }
 .rop-table-wrap { overflow-x: auto; }
@@ -181,7 +176,7 @@ p.rop-state[role='status']::before {
 .rop-pad__value {
   font-size: var(--rop-font-2xl); font-weight: 600; line-height: 1.2; text-align: end; color: var(--rop-brand-ink);
   padding: var(--rop-space-2) var(--rop-space-3); background: var(--rop-brand-tint); border-radius: var(--rop-radius);
-  box-shadow: inset 0 1px 3px oklch(0.25 0.04 167 / 0.12);
+  box-shadow: inset 0 1px 3px oklch(0.27 0.09 16 / 0.12);
 }
 .rop-pad__keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--rop-space-2); }
 .rop-pad__keys .rop-btn { min-block-size: 3.5rem; font-size: var(--rop-font-lg); font-weight: 400; }
@@ -239,31 +234,25 @@ p.rop-state[role='status']::before {
 }
 .rop-page-head__meta > * { display: inline-flex; align-items: center; gap: var(--rop-space-1); }
 .rop-page-head__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rop-space-2); }
-/* Header badge, the doorplate: a charcoal rounded square set in a thin metal frame with a fainter
-   hairline inside it, like the brand mark. Metal is olive on service screens, copper on business and setup screens. */
+/* Header badge: a burgundy tile with one arched corner, the shape of the identity's cutlery sleeve and cards,
+   with a peach icon. Business and setup screens (data-tone accent) use crimson. */
 .rop-page-head__badge {
-  --metal: var(--rop-olive-bright);
+  --tile: var(--rop-grad-charcoal);
   position: relative; display: inline-grid; place-items: center; flex: none;
   inline-size: 3.5rem; block-size: 3.5rem;
-  filter: drop-shadow(0 8px 12px oklch(0.15 0.005 286 / 0.3));
+  filter: drop-shadow(0 8px 12px oklch(0.22 0.08 16 / 0.28));
 }
-.rop-page-head__badge[data-tone='accent'] { --metal: var(--rop-copper); }
-.rop-page-head__badge::before {
-  content: ''; position: absolute; inset: 0; border-radius: var(--rop-radius-lg); background: var(--metal);
-}
+.rop-page-head__badge[data-tone='accent'] { --tile: var(--rop-grad-terra); }
 .rop-page-head__icon {
-  position: absolute; inset: 2px; display: grid; place-items: center;
-  border-radius: calc(var(--rop-radius-lg) - 2px); background: var(--rop-grad-charcoal); color: var(--metal);
-}
-.rop-page-head__icon::after {
-  content: ''; position: absolute; inset: 3px; border-radius: calc(var(--rop-radius-lg) - 5px);
-  border: 1px solid var(--metal); opacity: 0.45;
+  position: absolute; inset: 0; display: grid; place-items: center;
+  border-radius: var(--rop-radius-sm); border-start-end-radius: 1.75rem;
+  background: var(--tile); color: var(--rop-copper);
 }
 .rop-page-head__icon .rop-icon { position: relative; inline-size: 1.5rem; block-size: 1.5rem; }
-/* An ornament strip closes every page header: a copper star between two fine rules, repeated. */
+/* An ornament strip closes every page header: the identity's motif on its side between two fine rules, repeated. */
 .rop-page-head::after {
-  content: ''; block-size: 14px; margin-block-start: calc(-1 * var(--rop-space-1));
-  background: var(--rop-zakhrafa-strip) center / auto 14px repeat-x; opacity: 0.7;
+  content: ''; block-size: 18px; margin-block-start: calc(-1 * var(--rop-space-1));
+  background: var(--rop-zakhrafa-strip) center / auto 18px repeat-x; opacity: 0.75;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
@@ -280,19 +269,16 @@ p.rop-state[role='status']::before {
   position: sticky; inset-block-start: 0; z-index: 5;
   display: flex; align-items: center; gap: var(--rop-space-3);
   min-block-size: var(--rop-bar); padding-inline: var(--rop-space-3);
-  background: var(--rop-grad-rail); color: var(--rop-on-brand); box-shadow: 0 4px 16px -8px oklch(0.2 0.04 167 / 0.6);
+  background: var(--rop-zakhrafa-on-dark) 0 0 / 64px 88px, var(--rop-grad-rail); color: var(--rop-on-brand);
+  box-shadow: 0 4px 16px -8px oklch(0.2 0.07 16 / 0.6);
 }
-.rop-brand { display: flex; align-items: center; gap: var(--rop-space-2); margin: 0; font-weight: 600; white-space: nowrap; }
-.rop-brand__mark {
-  display: inline-grid; place-items: center; inline-size: 2.25rem; block-size: 2.25rem; flex: none;
-  background: none; box-shadow: none; border-radius: 0;
-}
-.rop-brand .rop-brand__mark { inline-size: 2.5rem; block-size: 3rem; filter: drop-shadow(0 4px 8px oklch(0.1 0.005 286 / 0.6)); }
-.rop-mark__frame { stroke: var(--rop-copper); }
-.rop-mark__line { stroke: var(--rop-olive-bright); }
-.rop-mark__frame--inner { opacity: 0.55; }
-.rop-mark__line { fill: oklch(0.72 0.1 118 / 0.16); }
-.rop-mark__bud { fill: var(--rop-terra); }
+/* The brand: the Arabic logo, then the LILAN wordmark after a hairline, as the identity's lockup pairs them.
+   Both are peach on burgundy. On the icon rail the logo sits alone on a crimson block. */
+.rop-brand { display: flex; align-items: center; gap: var(--rop-space-3); margin: 0; color: var(--rop-copper); white-space: nowrap; }
+.rop-brand__mark { display: block; flex: none; inline-size: auto; block-size: 2.75rem; }
+.rop-mark { fill: currentColor; }
+.rop-brand__name { display: inline-flex; align-items: center; padding-inline-start: var(--rop-space-3); border-inline-start: 1px solid oklch(0.84 0.063 54 / 0.45); }
+.rop-brand__word { display: block; inline-size: auto; block-size: 2.75rem; fill: currentColor; }
 .rop-nav { display: flex; align-items: center; gap: 2px; min-inline-size: 0; overflow-x: auto; flex: 1; scrollbar-width: none; }
 .rop-nav__group { display: contents; }
 .rop-nav__heading, .rop-shell .rop-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
@@ -307,14 +293,15 @@ p.rop-state[role='status']::before {
 .rop-nav a:hover { background: oklch(1 0 0 / 0.09); color: var(--rop-on-brand); }
 .rop-nav a:hover .rop-icon { transform: translateY(-1px); }
 .rop-nav a:active { transform: scale(0.96); }
-.rop-nav a[aria-current='page'] { background: var(--rop-raised); color: var(--rop-brand-ink); font-weight: 600; box-shadow: 0 6px 16px -6px oklch(0.1 0.03 167 / 0.7), inset 0 -2px 0 var(--rop-olive); }
-.rop-nav a[aria-current='page'] .rop-icon { color: var(--rop-terra); }
+/* The current page is a peach pill with burgundy ink. */
+.rop-nav a[aria-current='page'] { background: var(--rop-copper); color: var(--rop-brand-deep); font-weight: 600; box-shadow: 0 6px 16px -6px oklch(0.15 0.06 16 / 0.7); }
+.rop-nav a[aria-current='page'] .rop-icon { color: var(--rop-brand-deep); }
 .rop-topbar { display: flex; align-items: center; gap: 2px; margin-inline-start: auto; }
 .rop-topbar__user { display: flex; align-items: center; gap: var(--rop-space-2); margin: 0; margin-inline-end: var(--rop-space-2); line-height: 1.25; }
 .rop-avatar {
   display: inline-grid; place-items: center; inline-size: 2.25rem; block-size: 2.25rem; flex: none; border-radius: 50%;
   background: var(--rop-copper-tint); color: var(--rop-brand-deep); font-size: var(--rop-font-sm); font-weight: 700;
-  box-shadow: 0 0 0 2px var(--rop-olive-bright);
+  box-shadow: 0 0 0 2px var(--rop-copper);
 }
 .rop-topbar__who { display: grid; font-size: var(--rop-font-xs); }
 .rop-topbar__who strong { font-size: var(--rop-font-sm); font-weight: 600; }
@@ -337,7 +324,7 @@ p.rop-state[role='status']::before {
   .rop-shell[data-nav='rail'] .rop-nav {
     position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 5;
     min-block-size: var(--rop-tabbar); padding: var(--rop-space-1) var(--rop-space-2) calc(var(--rop-space-1) + env(safe-area-inset-bottom, 0px));
-    background: var(--rop-raised); border-block-start: 1px solid var(--rop-border); box-shadow: 0 -8px 24px -12px oklch(0.25 0.04 167 / 0.3);
+    background: var(--rop-raised); border-block-start: 1px solid var(--rop-border); box-shadow: 0 -8px 24px -12px oklch(0.27 0.09 16 / 0.3);
   }
   .rop-shell[data-nav='rail'] .rop-nav a { color: var(--rop-text-muted); }
   .rop-shell[data-nav='rail'] .rop-nav {
@@ -345,8 +332,8 @@ p.rop-state[role='status']::before {
     mask-image: linear-gradient(90deg, transparent, var(--rop-text) 0.75rem, var(--rop-text) calc(100% - 1.5rem), transparent);
   }
   .rop-shell[data-nav='rail'] .rop-nav a:hover { background: var(--rop-brand-tint); color: var(--rop-brand-ink); }
-  .rop-shell[data-nav='rail'] .rop-nav a[aria-current='page'] { background: var(--rop-grad-charcoal); color: var(--rop-on-charcoal); box-shadow: var(--rop-shadow-charcoal), inset 0 -2px 0 var(--rop-olive-bright); }
-  .rop-shell[data-nav='rail'] .rop-nav a[aria-current='page'] .rop-icon { color: var(--rop-olive-bright); }
+  .rop-shell[data-nav='rail'] .rop-nav a[aria-current='page'] { background: var(--rop-grad-charcoal); color: var(--rop-on-charcoal); box-shadow: var(--rop-shadow-charcoal); }
+  .rop-shell[data-nav='rail'] .rop-nav a[aria-current='page'] .rop-icon { color: var(--rop-copper); }
   .rop-shell[data-nav='rail'] .rop-nav a {
     flex: 1 0 4.75rem; flex-direction: column; justify-content: center; gap: 2px;
     min-block-size: 3.5rem; padding-inline: var(--rop-space-1); font-size: var(--rop-font-xs);
@@ -361,9 +348,15 @@ p.rop-state[role='status']::before {
     flex: none; inline-size: var(--rop-rail); block-size: 100dvh; overflow-y: auto;
     flex-direction: column; align-items: stretch; gap: var(--rop-space-3);
     padding: var(--rop-space-3) var(--rop-space-2);
-    border-block-end: 0; box-shadow: 4px 0 24px -12px oklch(0.2 0.04 167 / 0.7);
+    border-block-end: 0; box-shadow: 4px 0 24px -12px oklch(0.2 0.07 16 / 0.7);
+    /* The motif staggered left and right down the rail, so it runs diagonally. */
+    background: var(--rop-zakhrafa-rail) 0 7rem / 100% auto repeat-y, var(--rop-grad-rail);
   }
-  .rop-shell[data-nav='rail'] .rop-brand { justify-content: center; padding-block: var(--rop-space-1); }
+  .rop-shell[data-nav='rail'] .rop-brand {
+    justify-content: center; margin-inline: calc(-1 * var(--rop-space-2)); margin-block-start: calc(-1 * var(--rop-space-3));
+    padding: var(--rop-space-3) var(--rop-space-2); background: var(--rop-terra);
+  }
+  .rop-shell[data-nav='rail'] .rop-brand__mark { inline-size: 4rem; block-size: auto; }
   .rop-shell[data-nav='rail'] .rop-brand__name { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .rop-shell[data-nav='rail'] .rop-nav { flex-direction: column; align-items: stretch; gap: var(--rop-space-2); overflow: visible; flex: none; }
   .rop-shell[data-nav='rail'] .rop-nav__group { display: grid; gap: 2px; }
@@ -390,6 +383,7 @@ p.rop-state[role='status']::before {
 /* Short landscape screens (a till at 768px tall): tighter rail rows so every destination fits. */
 @media (min-width: 64rem) and (max-height: 52rem) {
   .rop-shell[data-nav='rail'] .rop-side { gap: var(--rop-space-2); padding-block: var(--rop-space-2); }
+  .rop-shell[data-nav='rail'] .rop-brand { margin-block-start: calc(-1 * var(--rop-space-2)); padding-block: var(--rop-space-2); }
   .rop-shell[data-nav='rail'] .rop-nav a { min-block-size: var(--rop-target); gap: 2px; }
   .rop-shell[data-nav='rail'] .rop-nav a .rop-icon { inline-size: 1.25rem; block-size: 1.25rem; }
 }
@@ -403,11 +397,11 @@ p.rop-state[role='status']::before {
   border-radius: var(--rop-radius-xl); background: var(--rop-panel); box-shadow: var(--rop-shadow-lg);
   animation: rop-rise var(--rop-slow) var(--rop-ease) backwards;
 }
-.rop-login__panel { position: relative; overflow: hidden; padding-block-start: calc(var(--rop-space-5) + 4.5rem); }
+.rop-login__panel { position: relative; overflow: hidden; padding-block-start: calc(var(--rop-space-5) + 6rem); }
+/* A burgundy band with the identity's ornament large and one shade lighter, rising from its bottom edge. */
 .rop-login__panel::before {
-  content: ''; position: absolute; inset: 0 0 auto; block-size: 4.5rem;
-  background: var(--rop-zakhrafa-on-dark) center / 56px, var(--rop-grad-rail);
-  box-shadow: inset 0 -2px 0 var(--rop-copper);
+  content: ''; position: absolute; inset: 0 0 auto; block-size: 6rem;
+  background: var(--rop-zakhrafa-rise) center bottom -1px / 8.5rem auto no-repeat, var(--rop-grad-rail);
 }
 .rop-login h1 { margin: 0; color: var(--rop-brand-ink); }
 .rop-login .rop-btn--primary { min-block-size: 3.5rem; inline-size: 100%; }

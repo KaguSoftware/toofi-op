@@ -15,7 +15,7 @@
   background: var(--rop-panel); border-color: var(--rop-border); color: var(--rop-text); box-shadow: var(--rop-shadow-sm);
 }
 .tab__category.rop-btn[role='tab']:hover { border-color: var(--rop-brand-tint-2); background: var(--rop-brand-tint); color: var(--rop-brand-ink); }
-.tab__category.rop-btn[role='tab'][aria-selected='true'] { background: var(--rop-grad-charcoal); border-color: transparent; color: var(--rop-on-charcoal); box-shadow: var(--rop-shadow-charcoal), inset 0 -2px 0 var(--rop-olive-bright); }
+.tab__category.rop-btn[role='tab'][aria-selected='true'] { background: var(--rop-grad-charcoal); border-color: transparent; color: var(--rop-on-charcoal); box-shadow: var(--rop-shadow-charcoal), inset 0 -2px 0 var(--rop-copper); }
 
 .tab__items { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--rop-space-2); align-content: start; }
 .tab__item {
@@ -53,12 +53,12 @@
 .tab__side { display: flex; flex-direction: column; min-inline-size: 0; border: 0; border-radius: var(--rop-radius-xl); overflow: hidden; box-shadow: var(--rop-shadow-md); }
 .basket__count { animation: rop-pop-in var(--rop-slow) var(--rop-ease); }
 .basket { background: var(--rop-panel); display: grid; gap: var(--rop-space-3); padding: var(--rop-space-3) var(--rop-space-4) var(--rop-space-4); }
-/* The ticket opens with a charcoal band, like the top of a printed guest check. */
+/* The ticket opens with a burgundy band carrying the identity's ornament, like the top of a printed guest check. */
 .basket__header {
   display: flex; align-items: center; gap: var(--rop-space-2); min-block-size: 3.25rem;
   margin: calc(-1 * var(--rop-space-3)) calc(-1 * var(--rop-space-4)) 0; padding-inline: var(--rop-space-4);
-  background: var(--rop-zakhrafa-on-dark) 0 0 / 56px, var(--rop-grad-charcoal); color: var(--rop-on-charcoal);
-  box-shadow: inset 0 -2px 0 var(--rop-olive-bright);
+  background: var(--rop-zakhrafa-on-dark) 0 0 / 64px 88px, var(--rop-grad-charcoal); color: var(--rop-on-charcoal);
+  box-shadow: inset 0 -2px 0 var(--rop-copper);
 }
 .basket__header h2, .tab__sent h2 { margin: 0; font-size: var(--rop-font); font-weight: 600; }
 .basket__empty {
