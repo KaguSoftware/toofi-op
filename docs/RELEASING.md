@@ -20,7 +20,7 @@ A tag `operator-v<semver>` builds and publishes an auto-updating installer to ev
 ### Variables (environment `release`)
 
 - `OPERATOR_MENU_URL`: the guest menu site's final address (`https://...`). It is printed into every table's QR code; without it the release cannot print table cards.
-- `WIN_SIGN_PUBLISHER_NAME`: certificate subject CN (comma-separated to list an old and a renewed cert). **Required.**
+- `WIN_SIGN_PUBLISHER_NAME`: certificate subject CN, the restaurant's company name exactly as issued (comma-separated to list an old and a renewed cert). **Required.**
 - Azure route also: `AZURE_CODE_SIGNING_ENDPOINT`, `AZURE_CODE_SIGNING_ACCOUNT_NAME`, `AZURE_CERTIFICATE_PROFILE_NAME`.
 - `WIN_SIGN_DRY_RUN=1` only to count eSigner signings. Leave unset for real releases.
 

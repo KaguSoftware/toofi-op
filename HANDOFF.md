@@ -92,7 +92,7 @@ The step-by-step version, with who does each step and the scripts and workflows 
 - [ ] Confirm `pg_cron` runs `rop-purge-housekeeping` (migration 0123 header) and that the `postgres` role can revoke sessions (`app.revoke_user_sessions`).
 
 **Desktop app and releases:**
-- [ ] Code-signing certificate, plus `WIN_SIGN_PUBLISHER_NAME`. Unsigned releases are refused by design.
+- [ ] Code-signing certificate in the restaurant's name (decided 2026-12-18), plus `WIN_SIGN_PUBLISHER_NAME`. Unsigned releases are refused by design.
 - [ ] GitHub: a public releases repo, the `release` environment with required reviewers, a tag ruleset on `operator-v*`, secrets moved into the environment (see `docs/RELEASING.md`).
 - [ ] Final product name, icon and app ID in `brand.config.json`.
 

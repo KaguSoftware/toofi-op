@@ -8,11 +8,11 @@ The detail behind each area: `HANDOFF.md` (pre-launch list), `docs/RELEASING.md`
 
 - [ ] **Supabase project** in the Kagu organisation, on the **Pro** plan. The Free plan has no backups and pauses idle projects, so it can't hold a restaurant's money. Pick the region closest to the restaurant. Note the project ref, the database password, and the **session pooler** connection string (Project > Connect).
 - [ ] **Point-in-time recovery** add-on (optional, paid). Without it Supabase keeps one backup a day for 7 days, so up to a day of sales could be lost. With it, any moment can be restored.
-- [ ] **Code-signing certificate** for Windows. The release workflow supports three routes (`docs/RELEASING.md`):
-  - **SSL.com eSigner** (OV or EV, cloud signing, available to companies outside the US). The route is built and tested in `scripts/sign-win.cjs`.
-  - **Azure Trusted Signing**, if the company is eligible.
+- [ ] **Code-signing certificate** for Windows, **in the restaurant's name**. Windows shows the certificate's company name as the publisher when the installer runs and when it updates, so the tills show the restaurant, not Kagu. The restaurant's registered company buys it, and the certificate authority checks that company's registration papers. Before paying, confirm the authority can validate a company registered where the restaurant is. The release workflow supports three routes (`docs/RELEASING.md`):
+  - **SSL.com eSigner** (OV or EV, cloud signing, available to companies outside the US). The route is built and tested in `scripts/sign-win.cjs`. The eSigner account is the restaurant's; its four sign-in values go into the `release` environment, so Kagu can cut releases without holding the certificate itself.
+  - **Azure Trusted Signing**, only if the restaurant's company is eligible.
   - **PFX file**: new certificates are issued on hardware tokens only, so this route mostly applies to old certificates.
-  The certificate is issued to a registered company, and its name is what Windows shows as the publisher when the installer runs.
+  `WIN_SIGN_PUBLISHER_NAME` must be the certificate's subject name (CN) exactly as issued, the restaurant's legal company name, which may differ from "Lilan". When the certificate is renewed under a new name, list both names, comma-separated, so tills already installed still accept updates.
 - [ ] **A bucket for off-site backups** in any S3-compatible storage (Cloudflare R2, Backblaze B2 or AWS S3), with a lifecycle rule that deletes files after 30 days, and an access key that can only write to that bucket.
 - [ ] **A backup key pair.** On your Mac: `brew install age && age-keygen -o ~/lilan-backup-key.txt`. The line starting `age1` is the public key (it goes into GitHub). The file is the private key: keep it in your password manager and one offline copy. Without it no backup can be read, by anyone.
 - [ ] **The releases repo**: create the public repo named in `brand.config.json` (`KaguSoftware/restaurant-operator-releases`), empty. The tills download updates from it. Make a fine-grained token with contents write on that repo only (`RELEASES_GH_TOKEN`).
@@ -80,7 +80,7 @@ A hosted database starts with no venue and nobody who can sign in.
 
 ## 7. The signed installer (Owner sets secrets, Repo builds)
 
-- [ ] Signing secrets and `WIN_SIGN_PUBLISHER_NAME` in the `release` environment (`docs/RELEASING.md`).
+- [ ] Signing secrets and `WIN_SIGN_PUBLISHER_NAME` (the restaurant's company name exactly as on the certificate) in the `release` environment (`docs/RELEASING.md`).
 - [ ] `RELEASES_GH_TOKEN` in `release`.
 - [ ] `OPERATOR_MENU_URL` variable in `release`, once the guest menu site has its final address (step 9). Until then a release can't print table QR cards, and the release run shows a warning.
 - [ ] Tag a green `main` commit: `git tag operator-v1.0.0 && git push origin operator-v1.0.0`. Approve the `release` prompts. The installer appears in the releases repo, and every installed till updates from there.
