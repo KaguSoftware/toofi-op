@@ -16,13 +16,13 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "ulid": "^2.3.0"
+    "ulid": "^2.4.0"
   },
   "devDependencies": {
     "@rop/config": "workspace:*",
-    "eslint": "^9.15.0",
-    "typescript": "^5.7.2",
-    "vitest": "^2.1.8",
-    "@types/node": "^22.10.0"
+    "eslint": "^9.39.5",
+    "typescript": "^5.9.3",
+    "vitest": "^2.1.9",
+    "@types/node": "^22.20.8"
   }
 }
