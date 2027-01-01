@@ -26,13 +26,13 @@
   "devDependencies": {
     "@rop/config": "workspace:*",
     "@rop/core": "workspace:*",
-    "@supabase/supabase-js": "^2.47.0",
-    "@types/node": "^22.10.0",
-    "@types/pg": "^8.11.10",
-    "dotenv": "^16.4.7",
-    "eslint": "^9.15.0",
-    "pg": "^8.13.1",
-    "typescript": "^5.7.2",
-    "vitest": "^2.1.8"
+    "@supabase/supabase-js": "^2.121.0",
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "dotenv": "^16.6.1",
+    "eslint": "^9.39.5",
+    "pg": "^8.23.1",
+    "typescript": "^5.9.3",
+    "vitest": "^2.1.9"
   }
 }
